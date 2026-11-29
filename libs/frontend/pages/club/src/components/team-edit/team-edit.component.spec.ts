@@ -1,4 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AuthService } from '@app/frontend-modules-auth/service';
 import { Player, Team, TeamPlayerMembership } from '@app/models';
@@ -17,12 +18,36 @@ jest.mock('@app/models', () => ({
 }));
 
 describe('TeamEditComponent add-member dialog', () => {
+  const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+
+  beforeAll(() => {
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: (query: string): MediaQueryList => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: jest.fn(),
+        removeListener: jest.fn(),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+        dispatchEvent: jest.fn(() => true),
+      }),
+    });
+  });
+
+  afterAll(() => {
+    if (originalMatchMedia) Object.defineProperty(window, 'matchMedia', originalMatchMedia);
+    else Reflect.deleteProperty(window, 'matchMedia');
+  });
+
   async function render() {
     const mutate = jest.fn();
     await TestBed.configureTestingModule({
       imports: [TeamEditComponent, TranslateModule.forRoot()],
       providers: [
         provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: Apollo, useValue: { mutate } },
         { provide: AuthService, useValue: { hasAnyPermission: () => false } },
         { provide: DynamicDialogConfig, useValue: { data: { team: Object.assign(new Team(), { id: 'example-team', name: 'Example team' }) } } },
@@ -48,6 +73,54 @@ describe('TeamEditComponent add-member dialog', () => {
     if (!button) throw new Error(`Missing native footer button: ${label}`);
     return button;
   }
+
+  it.each(['pointer', 'keyboard'] as const)('names filtered options and preserves the selected player through %s selection', async (selection) => {
+    const { fixture, dialog, mutate } = await render();
+    const component = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    const player = Object.assign(new Player(), { id: 'example-player', fullName: 'Example Player', gender: 'M' });
+    component.teamForm.patchValue({ type: 'M' });
+    component.teamPlayerMemberships.set([Object.assign(new TeamPlayerMembership(), { playerId: 'existing-player' })]);
+    const input = dialog.querySelector<HTMLInputElement>('#team-add-member-player');
+    if (!input) throw new Error('Missing player input');
+    input.value = 'Example';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    http.expectOne('/api/v1/search?types=players&query=Example').flush([
+      { hit: player, score: 1 },
+      { hit: { id: 'existing-player', fullName: 'Existing Player', gender: 'M' }, score: 1 },
+      { hit: { id: 'other-player', fullName: 'Other Player', gender: 'F' }, score: 1 },
+    ]);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(component.playerSuggestions()).toEqual([player]);
+    const options = document.querySelectorAll<HTMLElement>('.p-autocomplete-option');
+    expect(options).toHaveLength(1);
+    expect(options[0].getAttribute('aria-label')).toBe(player.fullName);
+    expect(options[0].textContent).toContain(player.fullName);
+
+    if (selection === 'pointer') options[0].click();
+    else {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', code: 'ArrowDown', bubbles: true }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+    }
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(input.value).toBe(player.fullName);
+    expect(component.selectedPlayerToAdd()).toEqual(player);
+    expect(footerButton(dialog, 'all.common.save').disabled).toBe(false);
+    expect(component.teamForm.pristine).toBe(true);
+    expect(mutate).not.toHaveBeenCalled();
+    footerButton(dialog, 'all.common.cancel').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(component.selectedPlayerToAdd()).toBeNull();
+    expect(component.teamForm.pristine).toBe(true);
+    expect(mutate).not.toHaveBeenCalled();
+    http.verify();
+  });
 
   it('associates visible field labels and names the native dropdown and close buttons', async () => {
     const { fixture, dialog } = await render();

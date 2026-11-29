@@ -5,6 +5,29 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-081 [Mounted club add-member player labels](work-items/DR-081-add-member-player-labels.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken > Lid toevoegen.
+Scope only native option accessible names and selected player text; preserve search/filter/object selection and gates.
+Exclude captain/outer-editor styling, shared/global changes, dependencies and live membership mutations.
+No extraction is warranted for one native input binding without repeated domain structure.
+Only the nested obsolete `field` is replaced with native `optionLabel`; all classes and handlers are unchanged.
+Ten focused tests pass with the existing zoneless setup override; two new cases fail before the fix on object labels.
+Club lint/build pass: 12 tasks, 10 cached; 37 existing warnings and zero errors.
+Default club Jest reproduces DR-059 missing zone.js; no infrastructure/dependency changes.
+Light/dark 390px/1440px option names and geometry pass; dialog/input dimensions match before/after.
+Settled native keyboard selection, Escape overlay and Cancel checks pass in all four combinations.
+Synthetic search preserves gender/existing-member filters, short-query gates and empty feedback.
+Safe light-narrow/dark-wide crops inspected; no live mutations, full contrast/locale/permissions/persistence/SSR pass.
+Browser restored home/dark/1571 x 1272, zero dialogs; handlers removed and separate Task Group finalized.
+User selected `Approve DR-081 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: only template/tests/brief/backlog on existing `main`; no push.
+Exact next invocation: separately scope DR-082 mounted captain option-label verification; it is not started.
+No new branch/worktree or second slice; DR-059 and inherited findings remain open.
+
+### Previous focus: Mounted club add-member pending and error feedback (DR-080)
+
 DR-080 [Mounted club add-member pending and error feedback](work-items/DR-080-add-member-feedback.md)
 is Done by explicit approval on existing `main`, 2026-11-27, starting with a clean worktree.
 Fresh source/browser evidence confirms Team bewerken > Lid toevoegen on `/clubs/smash-for-fun`.
@@ -4458,7 +4481,8 @@ and linked from their registry rows.
 | [DR-078](work-items/DR-078-planning-narrow-overflow.md)               | Tournament admin Planning narrow content overflow                            | Done    |
 | [DR-079](work-items/DR-079-add-member-footer.md)                      | Mounted club add-member dialog missing footer actions                        | Done    |
 | [DR-080](work-items/DR-080-add-member-feedback.md)                    | Mounted club add-member pending and error feedback                           | Done    |
-| DR-081                                                                | Mounted club add-member player option and selection labels                   | Backlog |
+| [DR-081](work-items/DR-081-add-member-player-labels.md)               | Mounted club add-member player option and selection labels                   | Done    |
+| DR-082                                                                | Mounted club captain option-label API verification                           | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md
@@ -4504,7 +4528,21 @@ and linked from their registry rows.
 - Mounted consumer: `/clubs/smash-for-fun` > Team bewerken > Lid toevoegen; existing AutoComplete uses `field="fullName"`.
 - Scope separately after DR-080 review: confirm installed option-label API, preserve search/filter/selection/mutation gates,
   and verify native option names and selected text with synthetic data.
-- No implementation started; do not redesign the outer editor, introduce consumers, or submit live membership operations.
+- Scoped in [the brief](work-items/DR-081-add-member-player-labels.md); current mounted consumer confirmed fresh.
+- Implemented on existing `main`: native `optionLabel` only, with two focused pointer/keyboard regression cases.
+- Ten focused tests and club lint/build pass; default Jest reproduces DR-059.
+- Settled light/dark narrow/wide geometry, names, selection, Cancel, Escape and short-query checks pass.
+- Done by explicit approval with disclosed limits; workspace lint retains twelve dependency-check failures.
+- No live membership operations or second slice. See brief for exact commands and unchecked limits.
+
+### DR-082: Mounted club captain option-label API verification
+
+- DR-081 source inspection shows the outer TeamEditComponent captain AutoComplete also uses `field="fullName"`;
+  the installed native input is `optionLabel`. Mounted consumer is the same club overview Team bewerken dialog.
+- Current selected captain is supplied as display text; no broken captain option name has been reproduced here.
+- Separately scope synthetic search/option-name verification after DR-081 review.
+  Preserve captain ID assignment, clear behavior, dirty form, gender filtering and mutation semantics.
+- No implementation started; do not redesign the outer editor or submit live team operations for verification.
 
 ### DR-078: Tournament admin Planning narrow content overflow
 

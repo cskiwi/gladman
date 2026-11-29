@@ -74,6 +74,21 @@ describe('TeamEditComponent add-member dialog', () => {
     return button;
   }
 
+  it('associates the visible captain label with the native input without changing the team', async () => {
+    const { fixture, mutate } = await render();
+    fixture.componentInstance.cancelAddMember();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    const input = element.querySelector<HTMLInputElement>('p-autocomplete input');
+    const label = element.querySelector<HTMLLabelElement>('label[for="captain"]');
+    expect(label?.control).toBe(input);
+    expect(input?.labels?.[0]?.textContent?.trim()).toBe('all.team.edit.captain.label');
+    expect(element.querySelectorAll('[id="captain"]')).toHaveLength(1);
+    expect(fixture.componentInstance.teamForm.pristine).toBe(true);
+    expect(mutate).not.toHaveBeenCalled();
+  });
+
   it.each(['pointer', 'keyboard'] as const)(
     'names captain options and preserves captain IDs through %s selection and clearing',
     async (selection) => {
@@ -88,7 +103,7 @@ describe('TeamEditComponent add-member dialog', () => {
       fixture.detectChanges();
       await fixture.whenStable();
       const element: HTMLElement = fixture.nativeElement;
-      const input = element.querySelector<HTMLInputElement>('p-autocomplete#captain input');
+      const input = element.querySelector<HTMLInputElement>('p-autocomplete input#captain');
       if (!input) throw new Error('Missing captain input');
       expect(input.value).toBe(currentCaptain.fullName);
       const http = TestBed.inject(HttpTestingController);
@@ -129,7 +144,7 @@ describe('TeamEditComponent add-member dialog', () => {
         expect.objectContaining({ teamId: 'example-team', input: expect.objectContaining({ captainId: player.id }) }),
       );
       component.teamForm.markAsPristine();
-      const clear = element.querySelector('p-autocomplete#captain .p-autocomplete-clear-icon');
+      const clear = input.closest('p-autocomplete')?.querySelector('.p-autocomplete-clear-icon');
       if (!clear) throw new Error('Missing native captain clear control');
       clear.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       fixture.detectChanges();

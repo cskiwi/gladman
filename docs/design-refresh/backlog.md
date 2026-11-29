@@ -5,6 +5,30 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-076 [Shared page-header subtitle contrast](work-items/DR-076-page-header-subtitle-contrast.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Scope one semantic subtitle foreground utility in the existing shared presentation-only header.
+Fresh source confirms mounted player edit, player head-to-head and admin consumers.
+Exclude global theme/styles, consumer behavior, unused competition sub-events and live operational mutations.
+Verify actual subtitle contrast >=4.5:1 in light/dark at 390px/1440px across all three mounted routes.
+Preserve geometry, projection, names, disabled gates and safe keyboard behavior; no component extraction warranted.
+Changed only `text-muted-color` to `text-muted-color-emphasis`; all layout classes/markup remain unchanged.
+Twelve before/after light/dark 390px/1440px samples cover all three mounted routes.
+Actual subtitle contrast improves 4.4579 to 7.7414:1 light and 8.7369 to 11.5149:1 dark.
+Projected spans, header geometry, names and observed editor gates match; twelve safe keyboard checks pass.
+Safe admin header crops inspected; no player/admin mutation submitted or full state/locale/permissions/SSR pass claimed.
+Shared/consumer lint/build: 16 tasks pass, 12 cached; focused shared-heading suite: seven tests pass.
+First equals-form boolean Jest selector accidentally ran all suites, reproducing six recorded bracket failures.
+Corrected `--args` selector passes; no unrelated bracket or test-infrastructure changes.
+Browser restored home/dark/1446 x 1272; Browser Task Group finalized with claimed tab restored home.
+User selected `Approve DR-076 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: only shared header template/brief/backlog on existing `main`; no push.
+Exact next invocation: separately scope one mounted admin-indexing localization child under DR-055; not started.
+DR-059, DR-066, existing bracket-test failures and inherited findings remain open; no second slice.
+
+### Previous focus: Mounted club captain visible-label association (DR-083)
+
 DR-083 [Mounted club captain visible-label association](work-items/DR-083-captain-label-association.md)
 is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
 Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
@@ -4526,7 +4550,7 @@ and linked from their registry rows.
 | [DR-073](work-items/DR-073-sync-menu-focus.md)                        | Shared sync menu Escape focus restoration                                    | Done    |
 | [DR-074](work-items/DR-074-toast-contrast.md)                         | Native Toast dark detail-text contrast audit                                 | Done    |
 | [DR-075](work-items/DR-075-toast-light-summary-contrast.md)           | Native Toast light summary-text contrast                                     | Done    |
-| DR-076                                                                | Shared page-header subtitle contrast on the app canvas                       | Backlog |
+| [DR-076](work-items/DR-076-page-header-subtitle-contrast.md)          | Shared page-header subtitle contrast on the app canvas                       | Done    |
 | [DR-077](work-items/DR-077-add-member-control-names.md)               | Mounted club team-edit add-member dialog control names                       | Done    |
 | [DR-078](work-items/DR-078-planning-narrow-overflow.md)               | Tournament admin Planning narrow content overflow                            | Done    |
 | [DR-079](work-items/DR-079-add-member-footer.md)                      | Mounted club add-member dialog missing footer actions                        | Done    |

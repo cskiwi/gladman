@@ -5,6 +5,31 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-082 [Mounted club captain option labels](work-items/DR-082-captain-option-labels.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
+Scope native option labels only, preserving selection/clear, gender filtering, dirty form and mutation variables.
+Exclude outer-editor styling, shared/global changes, dependencies and live team/membership operations.
+Replaced only obsolete captain `field` with native `optionLabel`; all classes, templates and handlers remain.
+Before: `[object Object]` option names; after: correct fixture names in both themes at 390px/1440px.
+Selected text already worked; native selection, clearing, short-query gates, Escape and keyboard Cancel still pass.
+Input geometry is unchanged; safe captain-input-only dark-wide/light-narrow crops inspected.
+Twelve focused zoneless tests pass, including selected/null captain mutation IDs and M/F filtering with mocks.
+Club lint/build pass: 12 tasks, 10 cached; 37 existing warnings, zero errors.
+Default Jest freshly reproduces DR-059 missing zone.js; no infrastructure changes.
+No full contrast/screen-reader/keyboard-clear/locale/permissions/live-persistence/outer-editor/SSR pass claimed.
+All searches synthetic/intercepted; matrices observe zero mutation attempts; handlers removed.
+Browser restored home/dark/1810 x 1272 with zero dialogs; no Browser Task Group opened.
+Recorded separate DR-083 visible captain label association; do not fix it in this slice.
+No extraction is warranted for one native binding without repeated domain structure.
+User selected `Approve DR-082 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: template/tests/brief/backlog only on existing `main`; no push.
+Exact next invocation: separately scope DR-083 visible captain label association; it is not started.
+No new branch/worktree or second slice; DR-059 and inherited findings remain open.
+
+### Previous focus: Mounted club add-member player labels (DR-081)
+
 DR-081 [Mounted club add-member player labels](work-items/DR-081-add-member-player-labels.md)
 is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
 Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken > Lid toevoegen.
@@ -4482,7 +4507,8 @@ and linked from their registry rows.
 | [DR-079](work-items/DR-079-add-member-footer.md)                      | Mounted club add-member dialog missing footer actions                        | Done    |
 | [DR-080](work-items/DR-080-add-member-feedback.md)                    | Mounted club add-member pending and error feedback                           | Done    |
 | [DR-081](work-items/DR-081-add-member-player-labels.md)               | Mounted club add-member player option and selection labels                   | Done    |
-| DR-082                                                                | Mounted club captain option-label API verification                           | Backlog |
+| [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
+| DR-083                                                                | Mounted club captain visible-label association                               | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md
@@ -4542,7 +4568,22 @@ and linked from their registry rows.
 - Current selected captain is supplied as display text; no broken captain option name has been reproduced here.
 - Separately scope synthetic search/option-name verification after DR-081 review.
   Preserve captain ID assignment, clear behavior, dirty form, gender filtering and mutation semantics.
-- No implementation started; do not redesign the outer editor or submit live team operations for verification.
+- Scoped in [the brief](work-items/DR-082-captain-option-labels.md) on 2026-11-29 with fresh mounted consumer checks.
+  Native option-name correction and synthetic verification are complete; user approved with disclosed limits.
+- Twelve focused zoneless tests and club lint/build pass; default Jest reproduces DR-059.
+  Four before/after matrices confirm names and unchanged dimensions with no live mutations.
+- Do not redesign the outer editor or submit live team operations for verification.
+
+### DR-083: Mounted club captain visible-label association
+
+- DR-082 freshly confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
+  The visible Teamkapitein label points to the host `id="captain"`, not the native input.
+- Native input has empty ID, zero associated labels and no aria-label/aria-labelledby.
+  The observed combobox name comes from its placeholder rather than the visible field label.
+- Separately scope native input label association after DR-082 approval, preserving layout, selection/clear,
+  search/gender filtering, dirty form, permissions and mutation semantics.
+- Native clear SVG has no role; treat further keyboard-clear investigation separately rather than assume it passed.
+- No implementation started; do not restyle the outer editor or submit live team operations.
 
 ### DR-078: Tournament admin Planning narrow content overflow
 

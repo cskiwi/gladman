@@ -74,6 +74,77 @@ describe('TeamEditComponent add-member dialog', () => {
     return button;
   }
 
+  it.each(['pointer', 'keyboard'] as const)(
+    'names captain options and preserves captain IDs through %s selection and clearing',
+    async (selection) => {
+      const { fixture, mutate } = await render();
+      const component = fixture.componentInstance;
+      component.cancelAddMember();
+      const gender = selection === 'pointer' ? 'M' : 'F';
+      const player = Object.assign(new Player(), { id: 'example-captain', fullName: 'Example Captain', gender });
+      const currentCaptain = Object.assign(new Player(), { id: 'current-captain', fullName: 'Current Captain' });
+      component.selectedCaptain.set(currentCaptain);
+      component.teamForm.patchValue({ type: gender });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const element: HTMLElement = fixture.nativeElement;
+      const input = element.querySelector<HTMLInputElement>('p-autocomplete#captain input');
+      if (!input) throw new Error('Missing captain input');
+      expect(input.value).toBe(currentCaptain.fullName);
+      const http = TestBed.inject(HttpTestingController);
+      component.searchCaptain({ query: 'E' });
+      http.expectNone((request) => request.url.startsWith('/api/v1/search'));
+      input.value = 'Example';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      http.expectOne('/api/v1/search?types=players&query=Example').flush([
+        { hit: player, score: 1 },
+        { hit: { id: 'other-captain', fullName: 'Other Captain', gender: gender === 'M' ? 'F' : 'M' }, score: 1 },
+      ]);
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(component.captainSuggestions()).toEqual([player]);
+      expect(component.selectedCaptain()).toBe(currentCaptain);
+      expect(component.teamForm.pristine).toBe(true);
+      const options = document.querySelectorAll<HTMLElement>('.p-autocomplete-option');
+      expect(options).toHaveLength(1);
+      expect(options[0].getAttribute('aria-label')).toBe(player.fullName);
+      expect(options[0].textContent).toContain(player.fullName);
+      if (selection === 'pointer') options[0].click();
+      else {
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', code: 'ArrowDown', bubbles: true }));
+        input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+      }
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(input.value).toBe(player.fullName);
+      expect(component.selectedCaptain()).toEqual(player);
+      expect(component.teamForm.dirty).toBe(true);
+      expect(mutate).not.toHaveBeenCalled();
+      mutate.mockReturnValue(of({ data: { updateTeam: Object.assign(new Team(), { id: 'example-team' }) } }));
+      await component.onSave();
+      expect(mutate.mock.calls[0][0].variables).toEqual(
+        expect.objectContaining({ teamId: 'example-team', input: expect.objectContaining({ captainId: player.id }) }),
+      );
+      component.teamForm.markAsPristine();
+      const clear = element.querySelector('p-autocomplete#captain .p-autocomplete-clear-icon');
+      if (!clear) throw new Error('Missing native captain clear control');
+      clear.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(input.value).toBe('');
+      expect(component.selectedCaptain()).toBeNull();
+      expect(component.teamForm.dirty).toBe(true);
+      await component.onSave();
+      expect(mutate.mock.calls[1][0].variables).toEqual(
+        expect.objectContaining({ teamId: 'example-team', input: expect.objectContaining({ captainId: null }) }),
+      );
+      http.verify();
+    },
+  );
+
   it.each(['pointer', 'keyboard'] as const)('names filtered options and preserves the selected player through %s selection', async (selection) => {
     const { fixture, dialog, mutate } = await render();
     const component = fixture.componentInstance;

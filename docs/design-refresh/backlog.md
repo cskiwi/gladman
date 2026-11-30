@@ -5,6 +5,31 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-055a [Admin indexing static copy](work-items/DR-055a-indexing-static-copy.md) is Done by explicit approval
+on existing `main`, 2026-11-30; the user requested `commit` after disclosure of verification limits.
+Fresh source and browser confirm `/admin?tab=0` mounts the indexing form and information list.
+Scope static instructions, four checkbox names and four information descriptions in en/nl_BE/fr_BE.
+Preserve all styling, native controls, form keys/enum values, selection, routes and operational behavior.
+No dumb/smart extraction warranted for this one-consumer copy slice; reuse meaningful translation keys.
+Exclude sync tab, global/shared changes, dependencies, live index rebuilds and operational feedback (DR-055b).
+Static pipes and nine new strings per locale are implemented; five focused source regressions added.
+All 19 class attributes/41 utility tokens are identical; no handler or style changes.
+Admin lint/build pass: twelve tasks, ten cached. Default Jest reproduces missing zone.js.
+Zoneless/no-cache/CJS/full-program diagnostic variants stop before assertions on unresolved component resources.
+Record separate DR-084; no dependency/configuration changes and no test assertion pass claimed.
+After-browser reload returned SSR TimeoutError; subsequent home snapshots returned PAGE_CHANGED.
+No after-theme/locale/viewport/keyboard/contrast/SSR review claimed; no indexing mutation submitted.
+Claimed tab URL restored to original player route and Browser Task Group finalized; temporary diagnostics removed.
+Unchecked browser/locale/accessibility/SSR and focused-test criteria remain unchecked; approval is not a test pass.
+Required pre-commit `npx nx run-many --target=lint --output-style=static`: 22 of 34 pass;
+twelve reproduce existing dependency-check failures. No unrelated fixes.
+Generated translation types contain only the nine new DR-055a keys and are included with the approved slice.
+Exact next invocation: scope DR-055b operational feedback localization as one child; not started.
+DR-059/DR-084 and the recorded verification limits remain open independently.
+Parent DR-055 remains open until both children are complete; no second implementation slice.
+
+### Previous focus: Shared page-header subtitle contrast (DR-076)
+
 DR-076 [Shared page-header subtitle contrast](work-items/DR-076-page-header-subtitle-contrast.md)
 is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
 Scope one semantic subtitle foreground utility in the existing shared presentation-only header.
@@ -4527,7 +4552,9 @@ and linked from their registry rows.
 | DR-052                                                                | Shared French action and tournament-administration tab terminology           | Backlog |
 | DR-053                                                                | Draw operational result feedback, selection and post-write focus             | Backlog |
 | DR-054                                                                | Scheduling date-option stability and focus across read-state remounts        | Backlog |
-| DR-055                                                                | Admin indexing tab hard-coded English copy and toast messages                | Backlog |
+| [DR-055](work-items/DR-055-indexing-localization.md)                  | Admin indexing localization parent                                           | Backlog |
+| [DR-055a](work-items/DR-055a-indexing-static-copy.md)                 | Mounted indexing static instructions and type descriptions                   | Done    |
+| DR-055b                                                               | Indexing pending and operational feedback localization; depends on DR-055a   | Backlog |
 | DR-056                                                                | Admin page dead `@if (false)` access-denied branch                           | Backlog |
 | DR-057                                                                | Native PrimeNG paginator aria-labels stay English in nl/fr                   | Backlog |
 | DR-058                                                                | Native InputNumber spinner icon contrast audit                               | Backlog |
@@ -4558,6 +4585,7 @@ and linked from their registry rows.
 | [DR-081](work-items/DR-081-add-member-player-labels.md)               | Mounted club add-member player option and selection labels                   | Done    |
 | [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
 | [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
+| DR-084                                                                | Admin source Jest unresolved template/style resources with zoneless setup    | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

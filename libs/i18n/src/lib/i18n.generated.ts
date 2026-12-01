@@ -14,15 +14,28 @@ export type I18nTranslations = {
                 "information": {
                     "availableTypes": string;
                     "title": string;
+                    "types": {
+                        "players": string;
+                        "clubs": string;
+                        "competitionEvents": string;
+                        "tournamentEvents": string;
+                    };
                 };
                 "searchIndex": {
                     "completed": string;
                     "description": string;
+                    "instructions": string;
                     "selectAll": string;
                     "selectNone": string;
                     "selectTypes": string;
                     "startIndexing": string;
                     "title": string;
+                    "types": {
+                        "players": string;
+                        "clubs": string;
+                        "competitionEvents": string;
+                        "tournamentEvents": string;
+                    };
                 };
                 "sync": {
                     "title": string;

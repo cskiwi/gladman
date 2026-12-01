@@ -6,16 +6,29 @@
       "description": "Manage system administration features and settings",
       "information": {
         "availableTypes": "Available Types",
-        "title": "Information"
+        "title": "Information",
+        "types": {
+          "players": "All competitive players in the system",
+          "clubs": "All registered clubs and organizations",
+          "competitionEvents": "Official competition events",
+          "tournamentEvents": "Tournament and championship events"
+        }
       },
       "searchIndex": {
         "completed": "Indexing completed",
         "description": "Management index",
+        "instructions": "Select the types of data you want to index for search functionality. This operation will rebuild the search index for the selected types.",
         "selectAll": "Select All",
         "selectNone": "Select None",
         "selectTypes": "Select Types to Index",
         "startIndexing": "Start Indexing",
-        "title": "Indexing"
+        "title": "Indexing",
+        "types": {
+          "players": "Players",
+          "clubs": "Clubs",
+          "competitionEvents": "Competition Events",
+          "tournamentEvents": "Tournament Events"
+        }
       },
       "sync": {
         "title": "Synchronization"

@@ -30,8 +30,7 @@
           <!-- Index Management Card -->
           <p-panel class="h-fit" [header]="'all.admin.panel.searchIndex.title' | translate">
             <p class="text-muted-color mb-4">
-              Select the types of data you want to index for search functionality. This operation will rebuild the search index for the selected
-              types.
+              {{ 'all.admin.panel.searchIndex.instructions' | translate }}
             </p>
 
             <form [formGroup]="indexForm" (ngSubmit)="onSubmit()" class="space-y-4">
@@ -43,7 +42,7 @@
                   <div class="flex items-center gap-2">
                     <p-checkbox [formControlName]="indexType.key" [inputId]="indexType.key" [binary]="true" />
                     <label [for]="indexType.key" class="text-color cursor-pointer">
-                      {{ indexType.label }}
+                      {{ indexType.label | translate }}
                     </label>
                   </div>
                 }
@@ -92,10 +91,22 @@
               <div>
                 <h4 class="font-medium mb-2">{{ 'all.admin.panel.information.availableTypes' | translate }}</h4>
                 <ul class="text-muted-color text-sm space-y-1">
-                  <li><strong>Players:</strong> All competitive players in the system</li>
-                  <li><strong>Clubs:</strong> All registered clubs and organizations</li>
-                  <li><strong>Competition Events:</strong> Official competition events</li>
-                  <li><strong>Tournament Events:</strong> Tournament and championship events</li>
+                  <li>
+                    <strong>{{ 'all.admin.panel.searchIndex.types.players' | translate }}:</strong>
+                    {{ 'all.admin.panel.information.types.players' | translate }}
+                  </li>
+                  <li>
+                    <strong>{{ 'all.admin.panel.searchIndex.types.clubs' | translate }}:</strong>
+                    {{ 'all.admin.panel.information.types.clubs' | translate }}
+                  </li>
+                  <li>
+                    <strong>{{ 'all.admin.panel.searchIndex.types.competitionEvents' | translate }}:</strong>
+                    {{ 'all.admin.panel.information.types.competitionEvents' | translate }}
+                  </li>
+                  <li>
+                    <strong>{{ 'all.admin.panel.searchIndex.types.tournamentEvents' | translate }}:</strong>
+                    {{ 'all.admin.panel.information.types.tournamentEvents' | translate }}
+                  </li>
                 </ul>
               </div>
             </div>

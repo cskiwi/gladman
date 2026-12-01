@@ -6,16 +6,29 @@
       "description": "Gérer les fonctions et les paramètres d'administration du système",
       "information": {
         "availableTypes": "Types disponibles",
-        "title": "Informations"
+        "title": "Informations",
+        "types": {
+          "players": "Tous les joueurs de compétition du système",
+          "clubs": "Tous les clubs et organisations enregistrés",
+          "competitionEvents": "Compétitions officielles",
+          "tournamentEvents": "Tournois et championnats"
+        }
       },
       "searchIndex": {
         "completed": "Indexation terminée",
         "description": "Indice de gestion",
+        "instructions": "Sélectionnez les types de données à indexer pour la recherche. Cette opération reconstruit l'index de recherche pour les types sélectionnés.",
         "selectAll": "Sélectionner tout",
         "selectNone": "Ne rien choisir",
         "selectTypes": "Sélectionner les types à indexer",
         "startIndexing": "Début de l'indexation",
-        "title": "Indexation"
+        "title": "Indexation",
+        "types": {
+          "players": "Joueurs",
+          "clubs": "Clubs",
+          "competitionEvents": "Compétitions",
+          "tournamentEvents": "Tournois"
+        }
       },
       "sync": {
         "title": "Synchronisation"

@@ -5,6 +5,128 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-055a [Admin indexing static copy](work-items/DR-055a-indexing-static-copy.md) is Done by explicit approval
+on existing `main`, 2026-11-30; the user requested `commit` after disclosure of verification limits.
+Fresh source and browser confirm `/admin?tab=0` mounts the indexing form and information list.
+Scope static instructions, four checkbox names and four information descriptions in en/nl_BE/fr_BE.
+Preserve all styling, native controls, form keys/enum values, selection, routes and operational behavior.
+No dumb/smart extraction warranted for this one-consumer copy slice; reuse meaningful translation keys.
+Exclude sync tab, global/shared changes, dependencies, live index rebuilds and operational feedback (DR-055b).
+Static pipes and nine new strings per locale are implemented; five focused source regressions added.
+All 19 class attributes/41 utility tokens are identical; no handler or style changes.
+Admin lint/build pass: twelve tasks, ten cached. Default Jest reproduces missing zone.js.
+Zoneless/no-cache/CJS/full-program diagnostic variants stop before assertions on unresolved component resources.
+Record separate DR-084; no dependency/configuration changes and no test assertion pass claimed.
+After-browser reload returned SSR TimeoutError; subsequent home snapshots returned PAGE_CHANGED.
+No after-theme/locale/viewport/keyboard/contrast/SSR review claimed; no indexing mutation submitted.
+Claimed tab URL restored to original player route and Browser Task Group finalized; temporary diagnostics removed.
+Unchecked browser/locale/accessibility/SSR and focused-test criteria remain unchecked; approval is not a test pass.
+Required pre-commit `npx nx run-many --target=lint --output-style=static`: 22 of 34 pass;
+twelve reproduce existing dependency-check failures. No unrelated fixes.
+Generated translation types contain only the nine new DR-055a keys and are included with the approved slice.
+Exact next invocation: scope DR-055b operational feedback localization as one child; not started.
+DR-059/DR-084 and the recorded verification limits remain open independently.
+Parent DR-055 remains open until both children are complete; no second implementation slice.
+
+### Previous focus: Shared page-header subtitle contrast (DR-076)
+
+DR-076 [Shared page-header subtitle contrast](work-items/DR-076-page-header-subtitle-contrast.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Scope one semantic subtitle foreground utility in the existing shared presentation-only header.
+Fresh source confirms mounted player edit, player head-to-head and admin consumers.
+Exclude global theme/styles, consumer behavior, unused competition sub-events and live operational mutations.
+Verify actual subtitle contrast >=4.5:1 in light/dark at 390px/1440px across all three mounted routes.
+Preserve geometry, projection, names, disabled gates and safe keyboard behavior; no component extraction warranted.
+Changed only `text-muted-color` to `text-muted-color-emphasis`; all layout classes/markup remain unchanged.
+Twelve before/after light/dark 390px/1440px samples cover all three mounted routes.
+Actual subtitle contrast improves 4.4579 to 7.7414:1 light and 8.7369 to 11.5149:1 dark.
+Projected spans, header geometry, names and observed editor gates match; twelve safe keyboard checks pass.
+Safe admin header crops inspected; no player/admin mutation submitted or full state/locale/permissions/SSR pass claimed.
+Shared/consumer lint/build: 16 tasks pass, 12 cached; focused shared-heading suite: seven tests pass.
+First equals-form boolean Jest selector accidentally ran all suites, reproducing six recorded bracket failures.
+Corrected `--args` selector passes; no unrelated bracket or test-infrastructure changes.
+Browser restored home/dark/1446 x 1272; Browser Task Group finalized with claimed tab restored home.
+User selected `Approve DR-076 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: only shared header template/brief/backlog on existing `main`; no push.
+Exact next invocation: separately scope one mounted admin-indexing localization child under DR-055; not started.
+DR-059, DR-066, existing bracket-test failures and inherited findings remain open; no second slice.
+
+### Previous focus: Mounted club captain visible-label association (DR-083)
+
+DR-083 [Mounted club captain visible-label association](work-items/DR-083-captain-label-association.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
+Scope native input label association only; preserve layout, selection/clear, search/filtering, dirty form and mutations.
+Exclude outer-editor styling, shared/global changes, dependencies and live operational mutations.
+Replaced only host `id` with native `inputId`; one new regression and two directly dependent test selectors.
+Before: no native ID/associated labels and label-click focus false. After: one associated label and focus true.
+Settled light/dark 390px/1440px names, input dimensions, keyboard selection/Escape/Cancel and Save gates pass.
+Native label focus now scrolls the narrow editor to reveal the input; no class or styling changes.
+Thirteen focused zoneless tests pass, including existing selected/null captain ID and gender-filter regressions.
+Club lint/build pass: 12 tasks, 10 cached; 37 existing warnings, zero errors.
+Default Jest freshly reproduces DR-059 missing zone.js; no infrastructure changes.
+Safe dark-wide/light-narrow crops inspected; no full contrast/screen-reader/locale/permissions/live-persistence/SSR pass.
+Eight matrix searches intercepted, zero mutation attempts; no live team/membership operations.
+Browser restored home/dark/1810 x 1272 with zero dialogs; scoped formatting/whitespace checks pass.
+No extraction is warranted for one native binding without repeated domain structure.
+User selected `Approve DR-083 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: template/tests/brief/backlog only on existing `main`; no push.
+Exact next invocation: separately scope DR-076 shared page-header subtitle contrast with fresh mounted-consumer evidence.
+DR-076 is a candidate, not started; native captain clear-control accessibility remains separately deferred.
+No new branch/worktree or second slice; DR-059 and inherited findings remain open.
+
+### Previous focus: Mounted club captain option labels (DR-082)
+
+DR-082 [Mounted club captain option labels](work-items/DR-082-captain-option-labels.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
+Scope native option labels only, preserving selection/clear, gender filtering, dirty form and mutation variables.
+Exclude outer-editor styling, shared/global changes, dependencies and live team/membership operations.
+Replaced only obsolete captain `field` with native `optionLabel`; all classes, templates and handlers remain.
+Before: `[object Object]` option names; after: correct fixture names in both themes at 390px/1440px.
+Selected text already worked; native selection, clearing, short-query gates, Escape and keyboard Cancel still pass.
+Input geometry is unchanged; safe captain-input-only dark-wide/light-narrow crops inspected.
+Twelve focused zoneless tests pass, including selected/null captain mutation IDs and M/F filtering with mocks.
+Club lint/build pass: 12 tasks, 10 cached; 37 existing warnings, zero errors.
+Default Jest freshly reproduces DR-059 missing zone.js; no infrastructure changes.
+No full contrast/screen-reader/keyboard-clear/locale/permissions/live-persistence/outer-editor/SSR pass claimed.
+All searches synthetic/intercepted; matrices observe zero mutation attempts; handlers removed.
+Browser restored home/dark/1810 x 1272 with zero dialogs; no Browser Task Group opened.
+Recorded separate DR-083 visible captain label association; do not fix it in this slice.
+No extraction is warranted for one native binding without repeated domain structure.
+User selected `Approve DR-082 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: template/tests/brief/backlog only on existing `main`; no push.
+Exact next invocation: separately scope DR-083 visible captain label association; it is not started.
+No new branch/worktree or second slice; DR-059 and inherited findings remain open.
+
+### Previous focus: Mounted club add-member player labels (DR-081)
+
+DR-081 [Mounted club add-member player labels](work-items/DR-081-add-member-player-labels.md)
+is Done by explicit approval on existing `main`, 2026-11-29, starting with a clean worktree.
+Fresh source/browser evidence confirms `/clubs/smash-for-fun` > Team bewerken > Lid toevoegen.
+Scope only native option accessible names and selected player text; preserve search/filter/object selection and gates.
+Exclude captain/outer-editor styling, shared/global changes, dependencies and live membership mutations.
+No extraction is warranted for one native input binding without repeated domain structure.
+Only the nested obsolete `field` is replaced with native `optionLabel`; all classes and handlers are unchanged.
+Ten focused tests pass with the existing zoneless setup override; two new cases fail before the fix on object labels.
+Club lint/build pass: 12 tasks, 10 cached; 37 existing warnings and zero errors.
+Default club Jest reproduces DR-059 missing zone.js; no infrastructure/dependency changes.
+Light/dark 390px/1440px option names and geometry pass; dialog/input dimensions match before/after.
+Settled native keyboard selection, Escape overlay and Cancel checks pass in all four combinations.
+Synthetic search preserves gender/existing-member filters, short-query gates and empty feedback.
+Safe light-narrow/dark-wide crops inspected; no live mutations, full contrast/locale/permissions/persistence/SSR pass.
+Browser restored home/dark/1571 x 1272, zero dialogs; handlers removed and separate Task Group finalized.
+User selected `Approve DR-081 with documented limits and commit`, and `Nothing else`; unchecked limits stay unchecked.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce documented dependency-check failures.
+Approved commit scope: only template/tests/brief/backlog on existing `main`; no push.
+Exact next invocation: separately scope DR-082 mounted captain option-label verification; it is not started.
+No new branch/worktree or second slice; DR-059 and inherited findings remain open.
+
+### Previous focus: Mounted club add-member pending and error feedback (DR-080)
+
 DR-080 [Mounted club add-member pending and error feedback](work-items/DR-080-add-member-feedback.md)
 is Done by explicit approval on existing `main`, 2026-11-27, starting with a clean worktree.
 Fresh source/browser evidence confirms Team bewerken > Lid toevoegen on `/clubs/smash-for-fun`.
@@ -4430,7 +4552,9 @@ and linked from their registry rows.
 | DR-052                                                                | Shared French action and tournament-administration tab terminology           | Backlog |
 | DR-053                                                                | Draw operational result feedback, selection and post-write focus             | Backlog |
 | DR-054                                                                | Scheduling date-option stability and focus across read-state remounts        | Backlog |
-| DR-055                                                                | Admin indexing tab hard-coded English copy and toast messages                | Backlog |
+| [DR-055](work-items/DR-055-indexing-localization.md)                  | Admin indexing localization parent                                           | Backlog |
+| [DR-055a](work-items/DR-055a-indexing-static-copy.md)                 | Mounted indexing static instructions and type descriptions                   | Done    |
+| DR-055b                                                               | Indexing pending and operational feedback localization; depends on DR-055a   | Backlog |
 | DR-056                                                                | Admin page dead `@if (false)` access-denied branch                           | Backlog |
 | DR-057                                                                | Native PrimeNG paginator aria-labels stay English in nl/fr                   | Backlog |
 | DR-058                                                                | Native InputNumber spinner icon contrast audit                               | Backlog |
@@ -4453,12 +4577,15 @@ and linked from their registry rows.
 | [DR-073](work-items/DR-073-sync-menu-focus.md)                        | Shared sync menu Escape focus restoration                                    | Done    |
 | [DR-074](work-items/DR-074-toast-contrast.md)                         | Native Toast dark detail-text contrast audit                                 | Done    |
 | [DR-075](work-items/DR-075-toast-light-summary-contrast.md)           | Native Toast light summary-text contrast                                     | Done    |
-| DR-076                                                                | Shared page-header subtitle contrast on the app canvas                       | Backlog |
+| [DR-076](work-items/DR-076-page-header-subtitle-contrast.md)          | Shared page-header subtitle contrast on the app canvas                       | Done    |
 | [DR-077](work-items/DR-077-add-member-control-names.md)               | Mounted club team-edit add-member dialog control names                       | Done    |
 | [DR-078](work-items/DR-078-planning-narrow-overflow.md)               | Tournament admin Planning narrow content overflow                            | Done    |
 | [DR-079](work-items/DR-079-add-member-footer.md)                      | Mounted club add-member dialog missing footer actions                        | Done    |
 | [DR-080](work-items/DR-080-add-member-feedback.md)                    | Mounted club add-member pending and error feedback                           | Done    |
-| DR-081                                                                | Mounted club add-member player option and selection labels                   | Backlog |
+| [DR-081](work-items/DR-081-add-member-player-labels.md)               | Mounted club add-member player option and selection labels                   | Done    |
+| [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
+| [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
+| DR-084                                                                | Admin source Jest unresolved template/style resources with zoneless setup    | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md
@@ -4504,7 +4631,41 @@ and linked from their registry rows.
 - Mounted consumer: `/clubs/smash-for-fun` > Team bewerken > Lid toevoegen; existing AutoComplete uses `field="fullName"`.
 - Scope separately after DR-080 review: confirm installed option-label API, preserve search/filter/selection/mutation gates,
   and verify native option names and selected text with synthetic data.
-- No implementation started; do not redesign the outer editor, introduce consumers, or submit live membership operations.
+- Scoped in [the brief](work-items/DR-081-add-member-player-labels.md); current mounted consumer confirmed fresh.
+- Implemented on existing `main`: native `optionLabel` only, with two focused pointer/keyboard regression cases.
+- Ten focused tests and club lint/build pass; default Jest reproduces DR-059.
+- Settled light/dark narrow/wide geometry, names, selection, Cancel, Escape and short-query checks pass.
+- Done by explicit approval with disclosed limits; workspace lint retains twelve dependency-check failures.
+- No live membership operations or second slice. See brief for exact commands and unchecked limits.
+
+### DR-082: Mounted club captain option-label API verification
+
+- DR-081 source inspection shows the outer TeamEditComponent captain AutoComplete also uses `field="fullName"`;
+  the installed native input is `optionLabel`. Mounted consumer is the same club overview Team bewerken dialog.
+- Current selected captain is supplied as display text; no broken captain option name has been reproduced here.
+- Separately scope synthetic search/option-name verification after DR-081 review.
+  Preserve captain ID assignment, clear behavior, dirty form, gender filtering and mutation semantics.
+- Scoped in [the brief](work-items/DR-082-captain-option-labels.md) on 2026-11-29 with fresh mounted consumer checks.
+  Native option-name correction and synthetic verification are complete; user approved with disclosed limits.
+- Twelve focused zoneless tests and club lint/build pass; default Jest reproduces DR-059.
+  Four before/after matrices confirm names and unchanged dimensions with no live mutations.
+- Do not redesign the outer editor or submit live team operations for verification.
+
+### DR-083: Mounted club captain visible-label association
+
+- DR-082 freshly confirms `/clubs/smash-for-fun` > Team bewerken mounts the captain AutoComplete.
+  The visible Teamkapitein label points to the host `id="captain"`, not the native input.
+- Native input has empty ID, zero associated labels and no aria-label/aria-labelledby.
+  The observed combobox name comes from its placeholder rather than the visible field label.
+- Separately scope native input label association after DR-082 approval, preserving layout, selection/clear,
+  search/gender filtering, dirty form, permissions and mutation semantics.
+- Native clear SVG has no role; treat further keyboard-clear investigation separately rather than assume it passed.
+- Scoped in [the brief](work-items/DR-083-captain-label-association.md) on 2026-11-29 with fresh mounted consumer evidence.
+  Native `inputId` now associates the visible label and restores label-click focus without styling changes.
+- Thirteen focused zoneless tests and club lint/build pass; default Jest reproduces DR-059.
+  Light/dark 390px/1440px names, dimensions and safe keyboard interactions pass.
+- Done by explicit user approval with disclosed limits; unperformed checks remain unchecked.
+  Required workspace lint retains twelve dependency-check failures; no live operations or second slice.
 
 ### DR-078: Tournament admin Planning narrow content overflow
 

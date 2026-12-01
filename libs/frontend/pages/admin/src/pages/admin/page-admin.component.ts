@@ -100,10 +100,10 @@ export class PageAdminComponent implements OnInit {
 
   // Available index types with labels
   indexTypes = [
-    { key: 'players', label: 'Players', type: IndexType.PLAYERS },
-    { key: 'clubs', label: 'Clubs', type: IndexType.CLUBS },
-    { key: 'competitionEvents', label: 'Competition Events', type: IndexType.COMPETITION_EVENTS },
-    { key: 'tournamentEvents', label: 'Tournament Events', type: IndexType.TOURNAMENT_EVENTS },
+    { key: 'players', label: 'all.admin.panel.searchIndex.types.players', type: IndexType.PLAYERS },
+    { key: 'clubs', label: 'all.admin.panel.searchIndex.types.clubs', type: IndexType.CLUBS },
+    { key: 'competitionEvents', label: 'all.admin.panel.searchIndex.types.competitionEvents', type: IndexType.COMPETITION_EVENTS },
+    { key: 'tournamentEvents', label: 'all.admin.panel.searchIndex.types.tournamentEvents', type: IndexType.TOURNAMENT_EVENTS },
   ];
 
   selectAll() {

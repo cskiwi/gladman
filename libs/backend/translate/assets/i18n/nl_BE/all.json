@@ -6,16 +6,29 @@
       "description": "Beheer systeemadministratie functies en instellingen",
       "information": {
         "availableTypes": "Beschikbare types",
-        "title": "Informatie"
+        "title": "Informatie",
+        "types": {
+          "players": "Alle competitiespelers in het systeem",
+          "clubs": "Alle geregistreerde clubs en organisaties",
+          "competitionEvents": "Officiële competities",
+          "tournamentEvents": "Toernooien en kampioenschappen"
+        }
       },
       "searchIndex": {
         "completed": "Indexering voltooid",
         "description": "Beheer index",
+        "instructions": "Selecteer de gegevenstypes die je doorzoekbaar wilt maken. Deze bewerking bouwt de zoekindex voor de geselecteerde types opnieuw op.",
         "selectAll": "Alles selecteren",
         "selectNone": "Niets selecteren",
         "selectTypes": "Selecteer types om te indexeren",
         "startIndexing": "Indexering starten",
-        "title": "Indexering"
+        "title": "Indexering",
+        "types": {
+          "players": "Spelers",
+          "clubs": "Clubs",
+          "competitionEvents": "Competities",
+          "tournamentEvents": "Toernooien"
+        }
       },
       "sync": {
         "title": "Synchronisatie"

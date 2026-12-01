@@ -125,7 +125,7 @@
         <div class="flex flex-col gap-1">
           <label for="captain" class="font-medium">{{ 'all.team.edit.captain.label' | translate }}</label>
           <p-autocomplete
-            id="captain"
+            inputId="captain"
             [ngModel]="displayCaptain()"
             (ngModelChange)="onCaptainInputChange($event)"
             [ngModelOptions]="{ standalone: true }"
@@ -133,7 +133,7 @@
             (completeMethod)="searchCaptain($event)"
             (onSelect)="onCaptainSelect($event)"
             (onClear)="onCaptainClear()"
-            field="fullName"
+            optionLabel="fullName"
             [placeholder]="'all.team.edit.captain.placeholder.text' | translate"
             [dropdown]="false"
             [showClear]="true"
@@ -239,7 +239,7 @@
         [disabled]="addingMember()"
         [suggestions]="playerSuggestions()"
         (completeMethod)="searchPlayer($event)"
-        field="fullName"
+        optionLabel="fullName"
         [dropdown]="true"
         [dropdownAriaLabel]="'all.team.edit.members.player' | translate"
         [showEmptyMessage]="true"

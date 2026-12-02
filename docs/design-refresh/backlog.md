@@ -5,6 +5,33 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-086b [Player-chip fixture isolation](work-items/DR-086b-player-chip-fixture-isolation.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Fresh source confirms mounted `/clubs/:clubId`, its permission-gated team-builder tab and direct player-chip consumers.
+Scope only the player-chip spec and repository handoff, preserving all six original behavior tests and native controls.
+Exclude production UI, component extraction, dependencies, shared Jest setup/transforms, other failing suites,
+global/shared styles, browser/server changes and live operations. No new branch/worktree or second slice.
+Default uncached baseline reproduces the backend GraphQL ESM import failure before assertions.
+Acceptance: preserve concrete player names, membership events, warning/survey content, locale updates and focus behavior;
+run focused default tests with both caches disabled, club lint/build and a full-suite comparison.
+Implemented a spec-local Player fixture retaining fullName semantics; no original assertions removed or weakened.
+Unblocked execution exposed a stale P-BUTTON tooltip lookup; target the actual native membership button instead.
+All six original tests pass with default setup and both caches disabled, including names, events, warnings and focus.
+Full uncached comparison: eleven suites pass, five fail the same backend model imports; all forty-six executed tests pass.
+Club lint/build pass: twelve tasks, eleven cached; thirty-seven existing lint warnings, zero errors.
+No production markup/styles changed; no new component abstraction warranted for a one-spec test boundary.
+Browser/theme/viewport/accessibility/SSR checks not applicable to this test-only slice; inherited limits stay unchecked.
+Repository formatter ran on all four changed files; backlog registry alignment is formatter-only outside this slice.
+User selected `Approve DR-086b and commit`, and `Nothing else`, after disclosure of the five remaining import failures.
+Approval closes only this child, not parent DR-086 or inherited visual verification limits.
+Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded
+`@nx/dependency-checks` failures. Club lint passes; no unrelated fixes.
+Approved commit scope: only player-chip spec, both DR-086 briefs and backlog on existing `main`; no push.
+Exact next invocation: separately scope builder-team-card fixture isolation with fresh mounted-consumer/runtime evidence.
+Parent remains open; no second implementation slice started and no full-suite-green claim.
+
+### Previous focus: Calculator fixture isolation (DR-086a)
+
 DR-086a [Calculator fixture isolation](work-items/DR-086a-calculator-fixture-isolation.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Parent DR-086 is now split into bounded test-isolation children; DR-059 is a completed prerequisite.
@@ -4722,6 +4749,7 @@ and linked from their registry rows.
 | [DR-085](work-items/DR-085-admin-indexing-test-isolation.md)          | Admin indexing rendered-copy fixture isolation from sync child               | Done        |
 | [DR-086](work-items/DR-086-club-builder-model-import-isolation.md)    | Club builder model-import test isolation; depends on DR-059                  | In progress |
 | [DR-086a](work-items/DR-086a-calculator-fixture-isolation.md)         | Builder calculator fixture isolation; child of DR-086                        | Done        |
+| [DR-086b](work-items/DR-086b-player-chip-fixture-isolation.md)        | Builder player-chip fixture isolation; child of DR-086                       | Done        |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

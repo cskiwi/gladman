@@ -27,7 +27,9 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 
 - [DR-086a: Calculator fixture isolation](DR-086a-calculator-fixture-isolation.md):
   independently verify team-validation and interpolation regressions.
-- Remaining six suites need separate bounded scoping: club-team-builder-tab, player-chip, builder-team-card,
+- [DR-086b: Player-chip fixture isolation](DR-086b-player-chip-fixture-isolation.md):
+  preserve concrete names, membership events, warnings, survey content, locale updates and native overlay focus.
+- Remaining five suites need separate bounded scoping: club-team-builder-tab, builder-team-card,
   import-survey-dialog, edit-survey-dialog and sub-event-dialog.
   Do not assume one fixture repair meets every component's runtime requirements.
 
@@ -36,6 +38,7 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 - [x] Record original seven-suite failure and completed zoneless prerequisite in DR-059.
 - [x] Split out one independently reviewable child with a confirmed application consumer.
 - [x] Complete and review DR-086a.
+- [x] Complete and review DR-086b by explicit approval with disclosed limits.
 - [ ] Scope, repair and review the remaining mounted-consumer suites.
 - [ ] Full club suite passes with default setup and both Nx/Jest caches disabled.
 
@@ -48,9 +51,19 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   the user approved completion and commit on 2026-12-02. The extra explicit name expectation passes.
 - Default uncached full-suite comparison: ten suites pass, six fail imports, forty executed tests pass.
   Club lint/build pass (twelve tasks, eleven cached; thirty-seven existing lint warnings, zero errors).
-- The six remaining suites are unchanged. No full-suite-green or production/browser validation claim.
+- At DR-086a handoff the six remaining suites were unchanged. DR-086b now repairs player-chip; five remain.
+  No full-suite-green or production/browser validation claim.
 - No production/UI/style changes are authorized by this parent. Inherited visual verification limits remain open.
 - Pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded dependency-check failures.
   No unrelated repairs; child approval does not close parent or inherited verification limits.
-- Exact next action: separately scope player-chip spec isolation with fresh consumer evidence.
-  No second implementation slice started; complete results are in the child brief.
+- DR-086b selected on 2026-12-02 with fresh mounted-consumer evidence and the same uncached import failure.
+- DR-086b retains all six original tests and assertions. A spec-local Player getter mock isolates backend decorators;
+  the now-executing test also required correcting its stale tooltip selector to the actual native membership button.
+- DR-086b uncached focused result: six tests pass. Full comparison: eleven suites pass, five fail imports;
+  all forty-six executed tests pass. Club lint/build pass with thirty-seven existing warnings, zero errors.
+- User approved DR-086b and its commit on 2026-12-02 after disclosure of the five remaining import failures.
+  Approval closes only the child; inherited visual checks and full-suite green remain unchecked.
+- Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce the recorded
+  dependency-check failures. Club lint passes; no unrelated repairs.
+- Exact next action: separately scope builder-team-card with fresh mounted-consumer/runtime evidence.
+  DR-086b is Done by approval; parent remains open. No second implementation slice started.

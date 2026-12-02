@@ -8,6 +8,18 @@ import { Tooltip } from 'primeng/tooltip';
 import { TeamBuilderPlayer } from '../../pages/detail/tabs/team-builder/types/team-builder.types';
 import { PlayerChipComponent } from './player-chip.component';
 
+// UI fixtures need player names, not backend ORM/GraphQL decorators.
+jest.mock('@app/models', () => ({
+  Player: class {
+    declare firstName: string;
+    declare lastName: string;
+
+    get fullName(): string {
+      return `${this.firstName} ${this.lastName}`;
+    }
+  },
+}));
+
 describe('PlayerChipComponent', () => {
   const prefix = 'all.club.teamBuilder.player.';
 
@@ -65,7 +77,7 @@ describe('PlayerChipComponent', () => {
     const buttons = element.querySelectorAll('button');
     const membershipTooltip = fixture.debugElement
       .queryAll(By.directive(Tooltip))
-      .find((target) => target.nativeElement.tagName === 'P-BUTTON')
+      .find((target) => target.nativeElement === buttons[1])
       ?.injector.get(Tooltip);
     expect(buttons[0].getAttribute('aria-label')).toBe('View Details: Example Player');
     buttons[0].click();

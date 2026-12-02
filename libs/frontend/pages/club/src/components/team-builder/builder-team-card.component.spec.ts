@@ -9,6 +9,20 @@ import { TeamBuilderPlayer, TeamBuilderTeam } from '../../pages/detail/tabs/team
 import { BuilderTeamCardComponent } from './builder-team-card.component';
 import { PlayerChipComponent } from './player-chip.component';
 
+// UI fixtures need player names, not backend ORM/GraphQL decorators.
+jest.mock('@app/models', () => ({
+  Player: class {
+    declare firstName: string;
+    declare lastName: string;
+
+    get fullName(): string {
+      return `${this.firstName} ${this.lastName}`;
+    }
+  },
+  Team: class {},
+  CompetitionSubEvent: class {},
+}));
+
 describe('BuilderTeamCardComponent', () => {
   const prefix = 'all.club.teamBuilder.card.';
 
@@ -159,6 +173,12 @@ describe('BuilderTeamCardComponent', () => {
     fixture.componentInstance.playerClicked.subscribe(clicked);
     const chips = () => fixture.debugElement.queryAll(By.directive(PlayerChipComponent));
     expect(chips().map((chip) => chip.componentInstance.player().id)).toEqual(['A', 'B', 'C', 'Z']);
+    expect(chips().map((chip) => chip.nativeElement.querySelector('button[aria-haspopup="dialog"]')?.textContent.trim())).toEqual([
+      'Example A',
+      'Example B',
+      'Example C',
+      'Example Z',
+    ]);
     expect(chips().every((chip) => chip.componentInstance.showMixedRanking() && chip.componentInstance.showMembershipToggle())).toBe(true);
     expect(fixture.debugElement.queryAll(By.directive(CdkDrag)).map((drag) => drag.injector.get(CdkDrag).data)).toEqual(
       ['A', 'B', 'C', 'Z'].map((playerId) => ({ playerId, fromTeamId: team.id })),

@@ -29,7 +29,9 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   independently verify team-validation and interpolation regressions.
 - [DR-086b: Player-chip fixture isolation](DR-086b-player-chip-fixture-isolation.md):
   preserve concrete names, membership events, warnings, survey content, locale updates and native overlay focus.
-- Remaining five suites need separate bounded scoping: club-team-builder-tab, builder-team-card,
+- [DR-086c: Builder team-card fixture isolation](DR-086c-team-card-fixture-isolation.md):
+  preserve index boundaries, native actions, locale updates, player grouping, drag/drop and chip events.
+- Remaining four suites need separate bounded scoping: club-team-builder-tab,
   import-survey-dialog, edit-survey-dialog and sub-event-dialog.
   Do not assume one fixture repair meets every component's runtime requirements.
 
@@ -39,6 +41,7 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 - [x] Split out one independently reviewable child with a confirmed application consumer.
 - [x] Complete and review DR-086a.
 - [x] Complete and review DR-086b by explicit approval with disclosed limits.
+- [x] Complete and review DR-086c by explicit approval with disclosed limits.
 - [ ] Scope, repair and review the remaining mounted-consumer suites.
 - [ ] Full club suite passes with default setup and both Nx/Jest caches disabled.
 
@@ -51,7 +54,8 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   the user approved completion and commit on 2026-12-02. The extra explicit name expectation passes.
 - Default uncached full-suite comparison: ten suites pass, six fail imports, forty executed tests pass.
   Club lint/build pass (twelve tasks, eleven cached; thirty-seven existing lint warnings, zero errors).
-- At DR-086a handoff the six remaining suites were unchanged. DR-086b now repairs player-chip; five remain.
+- At DR-086a handoff the six remaining suites were unchanged. DR-086b repairs player-chip and DR-086c
+  repairs builder-team-card; four import failures remain.
   No full-suite-green or production/browser validation claim.
 - No production/UI/style changes are authorized by this parent. Inherited visual verification limits remain open.
 - Pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded dependency-check failures.
@@ -65,5 +69,15 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   Approval closes only the child; inherited visual checks and full-suite green remain unchecked.
 - Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce the recorded
   dependency-check failures. Club lint passes; no unrelated repairs.
-- Exact next action: separately scope builder-team-card with fresh mounted-consumer/runtime evidence.
-  DR-086b is Done by approval; parent remains open. No second implementation slice started.
+- DR-086c selected on 2026-12-02 with a clean worktree and fresh mounted team-card consumer evidence.
+  Its default uncached baseline reproduces the backend GraphQL ESM import failure before assertions.
+- DR-086c retains all four original tests/assertions, real child chips, PrimeNG and CDK controls.
+  Local model fixtures retain Player.fullName; added literal rendered-name evidence passes for all four chips.
+- DR-086c default uncached focused result: four tests pass. Full comparison: twelve suites pass, four fail imports;
+  all fifty executed tests pass. Club lint/build pass with thirty-seven existing warnings, zero errors.
+- User approved DR-086c with documented limits and its commit on 2026-12-02.
+  Approval closes only the child; four import failures and inherited visual limits remain unchecked.
+- Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded
+  dependency-check failures. Club lint passes; no unrelated repairs.
+- Exact next action: separately scope import-survey-dialog isolation with fresh consumer/runtime evidence.
+  Parent remains open; full-suite green stays unchecked. No second implementation slice started.

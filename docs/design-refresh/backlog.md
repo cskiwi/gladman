@@ -5,6 +5,33 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-059 [Club zoneless Jest setup](work-items/DR-059-club-zoneless-test-setup.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Scope only the club project's default test bootstrap: use the existing tournament zoneless pattern,
+preserving strict template checks and every existing assertion.
+Fresh source confirms mounted `/clubs/:clubId` and team-detail consumers; application config is already zoneless.
+Exclude production UI, component extraction, dependencies, shared/global styles, other projects' setups,
+live operations and browser/server changes. No new branch/worktree or second implementation slice.
+Acceptance: reproduce the default failure, run the full club suite without setup overrides and with both caches
+disabled, then run club lint/build. Record independent failures rather than weakening assertions.
+Implemented only the club bootstrap using `setupZonelessTestEnv` with both strict template options.
+Default focused baseline changes from missing zone.js before assertions to thirteen passing team-edit tests.
+Default uncached full suite: nine suites pass, seven fail imports, all thirty-eight executed tests pass.
+Unchanged tournament zoneless control reproduces the identical seven `@app/models` to `@nestjs/graphql` ESM failures.
+Separate DR-086 records those failures; no assertion/fixture/transform changes or full-suite-green claim.
+Club lint/build pass: twelve tasks, ten cached; thirty-seven existing lint warnings, zero errors.
+No application UI/style changes; browser/theme/viewport/accessibility/SSR checks not applicable to this test-only slice.
+Inherited visual verification limits stay unchecked. Other projects' Zone setups remain outside this club-only repair.
+User selected `Approve DR-059 with documented limits and commit`, and `Nothing else`.
+Full-suite green remains unchecked; approval accepts the disclosed limits, not the seven failing imports.
+Required pre-commit workspace lint: twenty-two of thirty-four pass; twelve reproduce recorded dependency-check
+failures. Club lint passes; no unrelated fixes.
+Approved commit scope: only club setup, brief and backlog on existing `main`; no push.
+Exact next invocation: separately scope DR-086 club builder model-import isolation, confirming mounted consumers first.
+No second slice started.
+
+### Previous focus: Admin test resource-error reconciliation (DR-084)
+
 DR-084 [Admin test resource-error reconciliation](work-items/DR-084-admin-test-resources.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Investigation complete: fresh source confirms mounted `/admin?tab=0`; no application or fixture changes.
@@ -4636,7 +4663,7 @@ and linked from their registry rows.
 | DR-056                                                                | Admin page dead `@if (false)` access-denied branch                           | Backlog |
 | DR-057                                                                | Native PrimeNG paginator aria-labels stay English in nl/fr                   | Backlog |
 | DR-058                                                                | Native InputNumber spinner icon contrast audit                               | Backlog |
-| DR-059                                                                | Club Jest setup requires missing zone.js                                     | Backlog |
+| [DR-059](work-items/DR-059-club-zoneless-test-setup.md)               | Club default Jest zoneless bootstrap                                         | Done    |
 | [DR-060](work-items/DR-060-club-aside-layout.md)                      | Club aside layout rework                                                     | Done    |
 | DR-061                                                                | Club aside sticky offset beneath fixed header                                | Backlog |
 | DR-062                                                                | Native Tooltip description association audit                                 | Backlog |
@@ -4665,6 +4692,7 @@ and linked from their registry rows.
 | [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
 | [DR-084](work-items/DR-084-admin-test-resources.md)                   | Admin source Jest unresolved template/style resources with zoneless setup    | Done    |
 | [DR-085](work-items/DR-085-admin-indexing-test-isolation.md)          | Admin indexing rendered-copy fixture isolation from sync child               | Done    |
+| DR-086                                                                | Club builder model-import test isolation; depends on DR-059                  | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

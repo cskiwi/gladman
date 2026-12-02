@@ -69,7 +69,7 @@ export class CreateTournamentService {
     closeDate?: Date;
     official?: boolean;
   }): Promise<TournamentEvent | null> {
-    const clubId = this.clubId();
+    const clubId = this.club()?.id;
     if (!clubId) {
       this._createError.set('No club selected');
       return null;
@@ -82,7 +82,7 @@ export class CreateTournamentService {
       const result = await lastValueFrom(
         this.apollo.mutate<{ createTournamentEvent: TournamentEvent }>({
           mutation: gql`
-            mutation CreateTournamentEvent($data: TournamentEventCreateInput!) {
+            mutation CreateTournamentEvent($data: TournamentEventNewInput!) {
               createTournamentEvent(data: $data) {
                 id
                 name
@@ -98,6 +98,8 @@ export class CreateTournamentService {
               openDate: data.openDate?.toISOString(),
               closeDate: data.closeDate?.toISOString(),
               official: data.official ?? false,
+              allowGuestEnrollments: false,
+              schedulePublished: false,
             },
           },
         }),

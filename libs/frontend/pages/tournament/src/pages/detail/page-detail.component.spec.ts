@@ -306,7 +306,6 @@ describe('Tournament detail hero', () => {
     expect(element.querySelector('[actions] p-button')).toBeNull();
     expect(element.querySelector('[actions] a')?.getAttribute('href')).toBe('https://www.toernooi.nl/tournament/external-code');
     expect(element.querySelector('[stats]')?.textContent).toContain('Draft');
-    expect(element.querySelectorAll('nav[aria-labelledby="tournament-live-title"] a')).toHaveLength(4);
   });
 
   it('offers only general enrollment to anonymous visitors when enrollment is open', async () => {
@@ -348,6 +347,7 @@ describe('Tournament detail hero', () => {
   });
 
   it('uses four public native outlined links with the original tournament-ID routes and order', async () => {
+    await renderTournament({ ...createTournament(), phase: TournamentPhase.IN_PROGRESS });
     const navigation = harness.routeDebugElement?.query(By.css('nav[aria-labelledby="tournament-live-title"]'));
     expect(element.querySelector('section[aria-labelledby="tournament-live-title"] .p-card')).toBeTruthy();
     const links = navigation?.queryAll(By.css('a')) ?? [];
@@ -366,11 +366,19 @@ describe('Tournament detail hero', () => {
     }
     loggedIn.set(true);
     hasAnyPermission.mockReturnValue(true);
-    await renderTournament({ ...createTournament(), id: 'another-tournament', phase: TournamentPhase.COMPLETED });
+    await renderTournament({ ...createTournament(), id: 'another-tournament', phase: TournamentPhase.IN_PROGRESS });
     expect([...element.querySelectorAll('nav[aria-labelledby="tournament-live-title"] a')].map((link) => link.getAttribute('href'))).toEqual(
       ['courts', 'results', 'upcoming', 'kiosk'].map((path) => `/tournament/another-tournament/live/${path}`),
     );
   });
+
+  it.each([...Object.values(TournamentPhase).filter((phase) => phase !== TournamentPhase.IN_PROGRESS), undefined])(
+    'hides the live display section for phase %s',
+    async (phase) => {
+      await renderTournament({ ...createTournament(), phase });
+      expect(element.querySelector('section[aria-labelledby="tournament-live-title"]')).toBeNull();
+    },
+  );
 
   it.each(['en', 'nl_BE', 'fr_BE'])('preserves actual live-navigation labels/descriptions and heading in %s', async (locale) => {
     const assetPath = join(__dirname, '..', '..', '..', '..', '..', '..', 'backend', 'translate', 'assets', 'i18n', locale, 'all.json');
@@ -378,7 +386,7 @@ describe('Tournament detail hero', () => {
     const translations = TestBed.inject(TranslateService);
     translations.setTranslation(locale, { all: asset });
     translations.use(locale);
-    await renderTournament(createTournament());
+    await renderTournament({ ...createTournament(), phase: TournamentPhase.IN_PROGRESS });
     const navigation = element.querySelector('nav[aria-labelledby="tournament-live-title"]');
     expect(element.querySelectorAll('#tournament-live-title')).toHaveLength(1);
     expect(element.querySelector('#tournament-live-title')?.textContent?.trim()).toBe(asset.tournament.live['title']);

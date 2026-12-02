@@ -8,11 +8,13 @@ import { of, Subject, throwError } from 'rxjs';
 import { PageCreateComponent } from './page-create.component';
 
 describe('Tournament creation chrome', () => {
+  const clubId = '510881dc-d8ab-4c77-8436-1a9c1172e272';
+  const clubSlug = 'smash-for-fun';
   let query: jest.Mock;
   let mutate: jest.Mock;
 
   beforeEach(async () => {
-    query = jest.fn(() => of({ data: { club: { id: 'club', name: 'Short club', fullName: 'Full club name' } } }));
+    query = jest.fn(() => of({ data: { club: { id: clubId, slug: clubSlug, name: 'Short club', fullName: 'Full club name' } } }));
     mutate = jest.fn();
     await TestBed.configureTestingModule({
       imports: [PageCreateComponent, TranslateModule.forRoot()],
@@ -42,7 +44,7 @@ describe('Tournament creation chrome', () => {
     translations.use('en');
   });
 
-  async function mount(url = '/tournament/create?clubId=club', settle = true) {
+  async function mount(url = `/tournament/create?clubId=${clubSlug}`, settle = true) {
     const harness = await RouterTestingHarness.create();
     const component = await harness.navigateByUrl(url, PageCreateComponent);
     if (settle) await harness.fixture.whenStable();
@@ -224,11 +226,13 @@ describe('Tournament creation chrome', () => {
     expect(element.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
     expect(mutate.mock.calls[0][0].variables.data).toEqual({
       name: 'Safe mocked tournament',
-      clubId: 'club',
+      clubId,
       firstDay: first.toISOString(),
       openDate: openDate.toISOString(),
       closeDate: closeDate.toISOString(),
       official: true,
+      allowGuestEnrollments: false,
+      schedulePublished: false,
     });
     response.next({ data: { createTournamentEvent: { id: 'created', slug: 'safe-mocked-tournament' } } });
     response.complete();
@@ -262,13 +266,13 @@ describe('Tournament creation chrome', () => {
       await retry;
       expect(navigate).toHaveBeenCalledWith(['/tournament', 'created']);
       expect(mutate).toHaveBeenCalledTimes(2);
-      expect(mutate.mock.calls[1][0].variables.data).toEqual({
+      expect(query).toHaveBeenCalledWith(expect.objectContaining({ variables: { clubId: clubSlug } }));
+      expect(JSON.parse(JSON.stringify(mutate.mock.calls[1][0].variables.data))).toEqual({
         name: 'Safe retry tournament',
-        clubId: 'club',
-        firstDay: undefined,
-        openDate: undefined,
-        closeDate: undefined,
+        clubId,
         official: false,
+        allowGuestEnrollments: false,
+        schedulePublished: false,
       });
     } finally {
       log.mockRestore();

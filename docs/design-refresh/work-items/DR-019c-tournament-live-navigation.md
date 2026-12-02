@@ -15,7 +15,8 @@ description: 'Native, accessible live-navigation links on the mounted tournament
   [component](../../../libs/frontend/pages/tournament/src/pages/detail/page-detail.component.ts),
   [styles](../../../libs/frontend/pages/tournament/src/pages/detail/page-detail.component.scss),
   [tests](../../../libs/frontend/pages/tournament/src/pages/detail/page-detail.component.spec.ts).
-- Preserve all four tournament-ID routes, order, translated labels/descriptions and unconditional public availability.
+- Preserve all four tournament-ID routes, order and translated labels/descriptions. The detail page shows these
+  public links only while the tournament is in progress; the destination routes are unchanged.
 - Exclude hero, sub-events/draws, feedback, club browsing, live destination pages, backend and mutations.
 
 ## Baseline and approach
@@ -38,7 +39,7 @@ description: 'Native, accessible live-navigation links on the mounted tournament
 ## Implementation checklist
 
 - [x] Confirm mounted consumer, routes and bounded scope.
-- [x] Preserve link data, order, localization and public availability.
+- [x] Preserve link data, order, localization and public access while the tournament is in progress.
 - [x] Replace custom surfaces/colors with native PrimeNG and semantic text.
 - [x] Remove only unused live-specific styles.
 - [x] Verify checks and persist evidence/remaining limits.
@@ -100,7 +101,7 @@ description: 'Native, accessible live-navigation links on the mounted tournament
     with existing warnings and zero errors.
   - Existing Nx executor/ts-jest warnings remain; no tooling migration is part of this slice.
 - No new loading, empty, error, success or disabled state is introduced: these public anchors require a loaded
-  tournament and have no submission state. Existing detail loading/error feedback remains DR-019f.
+  tournament in progress and have no submission state. Existing detail loading/error feedback remains DR-019f.
 - Not run: actual screen-reader output, mounted English/French, exhaustive hydration and authenticated live
   operational workflows. Translation-asset and gate tests are not claims of mounted workflow verification.
 - Exceptions: none.

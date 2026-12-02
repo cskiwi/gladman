@@ -55,10 +55,7 @@ export class PageCreateComponent {
 
   constructor() {
     effect(() => {
-      const clubId = this.clubId();
-      if (clubId) {
-        this.dataService.setClubId(clubId);
-      }
+      this.dataService.setClubId(this.clubId());
     });
   }
 

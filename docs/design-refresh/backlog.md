@@ -5,6 +5,26 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-084 [Admin test resource-error reconciliation](work-items/DR-084-admin-test-resources.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Investigation complete: fresh source confirms mounted `/admin?tab=0`; no application or fixture changes.
+Reconstructed external CommonJS `.cjs` zoneless setup reproduces five unresolved template/style failures;
+ten operational-feedback tests pass. Existing repository `.ts` zoneless control passes all fifteen tests.
+A byte-identical external `.ts` setup in the same directory also passes all fifteen tests.
+All comparisons bypass both Nx and Jest caches; identical diagnostic-file hashes recorded in the brief.
+This narrows the failure to the setup-extension/transform path, not component resources or the external directory.
+Exact internal initialization/transform ordering is not established; no speculative configuration repair.
+The original deleted setup bytes/historical runtime remain unavailable; reproduction is of recorded semantics/signature.
+Default setup independently reproduces DR-059 missing zone.js before assertions; no dependency/setup changes.
+Only brief/backlog changed. No component extraction, styling, live operations, browser/server changes or second slice.
+Lint/build not run for documentation-only changes; inherited browser/accessibility/SSR limits remain unchecked.
+User selected `Approve DR-084 and commit`, and `Nothing else`, after disclosure of the reproduced failure and limits.
+Approval closes the investigation, not the failing diagnostic/default commands or inherited browser checks.
+Approved commit scope: only brief/backlog on existing `main`; no push, new branch/worktree or second slice.
+Exact next invocation: separately scope DR-059 default setup repair as the next candidate; not started.
+
+### Previous focus: Admin indexing test isolation (DR-085)
+
 DR-085 [Admin indexing test isolation](work-items/DR-085-admin-indexing-test-isolation.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Fresh source confirms mounted `/admin?tab=0`; the full zoneless admin spec reproduces five rendered-copy failures
@@ -4643,7 +4663,7 @@ and linked from their registry rows.
 | [DR-081](work-items/DR-081-add-member-player-labels.md)               | Mounted club add-member player option and selection labels                   | Done    |
 | [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
 | [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
-| DR-084                                                                | Admin source Jest unresolved template/style resources with zoneless setup    | Backlog |
+| [DR-084](work-items/DR-084-admin-test-resources.md)                   | Admin source Jest unresolved template/style resources with zoneless setup    | Done    |
 | [DR-085](work-items/DR-085-admin-indexing-test-isolation.md)          | Admin indexing rendered-copy fixture isolation from sync child               | Done    |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md

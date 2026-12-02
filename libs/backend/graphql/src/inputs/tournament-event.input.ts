@@ -10,7 +10,6 @@ export class TournamentEventNewInput extends OmitType(
     'updatedAt',
     'tournamentNumber',
     'lastSync',
-    'dates',
     'visualCode',
     'slug',
     'usedRankingAmount',

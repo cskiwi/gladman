@@ -65,6 +65,7 @@ export class CreateTournamentService {
   async createTournament(data: {
     name: string;
     firstDay?: Date;
+    dates?: string;
     openDate?: Date;
     closeDate?: Date;
     official?: boolean;
@@ -95,6 +96,7 @@ export class CreateTournamentService {
               name: data.name,
               clubId,
               firstDay: data.firstDay?.toISOString(),
+              dates: data.dates,
               openDate: data.openDate?.toISOString(),
               closeDate: data.closeDate?.toISOString(),
               official: data.official ?? false,

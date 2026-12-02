@@ -27,6 +27,7 @@ const GET_TOURNAMENT_WITH_DETAILS = gql`
       name
       slug
       firstDay
+      dates
       openDate
       closeDate
       official

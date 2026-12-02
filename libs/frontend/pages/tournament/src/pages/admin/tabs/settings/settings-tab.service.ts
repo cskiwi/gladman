@@ -68,7 +68,7 @@ export class SettingsTabService {
       name?: string;
       firstDay?: Date;
       openDate?: Date;
-      closeDate?: Date;
+      dates?: string;
       official?: boolean;
       enrollmentOpenDate?: Date;
       enrollmentCloseDate?: Date;
@@ -89,6 +89,7 @@ export class SettingsTabService {
                 name
                 slug
                 firstDay
+                dates
                 openDate
                 closeDate
                 official

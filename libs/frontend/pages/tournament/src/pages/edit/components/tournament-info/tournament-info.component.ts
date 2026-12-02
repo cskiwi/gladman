@@ -21,6 +21,7 @@ const UPDATE_TOURNAMENT_INFO = gql`
       id
       name
       firstDay
+      dates
       openDate
       closeDate
       enrollmentOpenDate
@@ -52,7 +53,7 @@ export class TournamentInfoComponent {
   constructor() {
     this.infoForm = this.fb.group({
       name: ['', [Validators.required]],
-      firstDay: [null],
+      tournamentDates: [null],
       openDate: [null],
       closeDate: [null],
       enrollmentOpenDate: [null],
@@ -77,9 +78,15 @@ export class TournamentInfoComponent {
   }
 
   private updateFormValues(tournament: TournamentEvent): void {
+    const tournamentDates = tournament.dates
+      ? tournament.dates.split(',').map((date) => new Date(date.trim()))
+      : tournament.firstDay
+        ? [new Date(tournament.firstDay)]
+        : null;
+
     this.infoForm.patchValue({
       name: tournament.name || '',
-      firstDay: tournament.firstDay ? new Date(tournament.firstDay) : null,
+      tournamentDates,
       openDate: tournament.openDate ? new Date(tournament.openDate) : null,
       closeDate: tournament.closeDate ? new Date(tournament.closeDate) : null,
       enrollmentOpenDate: tournament.enrollmentOpenDate ? new Date(tournament.enrollmentOpenDate) : null,
@@ -111,6 +118,12 @@ export class TournamentInfoComponent {
 
     try {
       const formValue = this.infoForm.value;
+      const tournamentDates = formValue.tournamentDates as Date[] | null;
+      const firstDay = tournamentDates?.[0] ?? undefined;
+      const dates = tournamentDates
+        ?.filter((date): date is Date => date instanceof Date)
+        .map((date) => date.toISOString())
+        .join(',');
 
       await lastValueFrom(
         this.apollo.mutate({
@@ -119,7 +132,8 @@ export class TournamentInfoComponent {
             id: tournament.id,
             data: {
               name: formValue.name,
-              firstDay: formValue.firstDay,
+              firstDay,
+              dates,
               openDate: formValue.openDate,
               closeDate: formValue.closeDate,
               enrollmentOpenDate: formValue.enrollmentOpenDate,

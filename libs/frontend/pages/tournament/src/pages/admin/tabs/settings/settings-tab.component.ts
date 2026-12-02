@@ -50,7 +50,7 @@ export class SettingsTabComponent {
   async handleSaveSettings(data: {
     name?: string;
     firstDay?: Date;
-    closeDate?: Date;
+    dates?: string;
     enrollmentOpenDate?: Date;
     enrollmentCloseDate?: Date;
     official?: boolean;

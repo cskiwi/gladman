@@ -228,6 +228,7 @@ describe('Tournament creation chrome', () => {
       name: 'Safe mocked tournament',
       clubId,
       firstDay: first.toISOString(),
+      dates: `${first.toISOString()},${new Date(2026, 10, 8).toISOString()}`,
       openDate: openDate.toISOString(),
       closeDate: closeDate.toISOString(),
       official: true,

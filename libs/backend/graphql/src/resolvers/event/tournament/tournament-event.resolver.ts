@@ -113,6 +113,7 @@ export class TournamentEventResolver {
     tournament.name = data.name;
     tournament.clubId = data.clubId;
     tournament.firstDay = data.firstDay;
+    tournament.dates = data.dates;
     tournament.openDate = data.openDate;
     tournament.closeDate = data.closeDate;
     tournament.official = data.official ?? false;
@@ -160,6 +161,7 @@ export class TournamentEventResolver {
       tournament.slug = this.generateSlug(data.name);
     }
     if (data.firstDay !== undefined) tournament.firstDay = data.firstDay;
+    if (data.dates !== undefined) tournament.dates = data.dates;
     if (data.openDate !== undefined) tournament.openDate = data.openDate;
     if (data.closeDate !== undefined) tournament.closeDate = data.closeDate;
     if (data.official !== undefined) tournament.official = data.official;

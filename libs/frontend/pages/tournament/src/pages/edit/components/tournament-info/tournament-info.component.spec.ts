@@ -10,7 +10,7 @@ import { TournamentInfoComponent } from './tournament-info.component';
 describe('Tournament editing information', () => {
   let mutate: jest.Mock;
   let hasAnyPermission: jest.Mock;
-  const dateFields = ['firstDay', 'openDate', 'closeDate', 'enrollmentOpenDate', 'enrollmentCloseDate'];
+  const dateFields = ['tournamentDates', 'openDate', 'closeDate', 'enrollmentOpenDate', 'enrollmentCloseDate'];
 
   beforeEach(async () => {
     mutate = jest.fn(() => of({ data: { updateTournamentEvent: { id: 'event' } } }));
@@ -23,6 +23,9 @@ describe('Tournament editing information', () => {
     translations.setTranslation('en', {
       all: {
         tournament: {
+          create: {
+            tournamentDays: 'Tournament days',
+          },
           edit: {
             info: {
               description: 'Edit tournament information',
@@ -31,7 +34,8 @@ describe('Tournament editing information', () => {
               enrollment: { title: 'Enrollment dates' },
               name: 'Tournament name',
               'name.required': 'Tournament name is required',
-              firstDay: 'First day',
+              tournamentDays: 'Tournament days',
+              tournamentDaysHelp: 'Select the first and last day',
               openDate: 'Registration opens',
               closeDate: 'Registration closes',
               enrollmentOpenDate: 'Enrollment opens',
@@ -121,8 +125,9 @@ describe('Tournament editing information', () => {
 
   it('retains all six values in the exact save payload and named pending feedback', async () => {
     const { component, fixture, element } = await mount();
-    const dates = Object.fromEntries(dateFields.map((field, index) => [field, new Date(2027, 0, index + 1)]));
-    component.infoForm.patchValue({ name: 'Updated safe tournament', ...dates });
+    const dates = Object.fromEntries(dateFields.slice(1).map((field, index) => [field, new Date(2027, 0, index + 1)]));
+    const tournamentDates = [new Date(2027, 0, 10), new Date(2027, 0, 12)];
+    component.infoForm.patchValue({ name: 'Updated safe tournament', tournamentDates, ...dates });
     component.infoForm.markAsDirty();
     const response = new Subject<{ data: { updateTournamentEvent: { id: string } } }>();
     mutate.mockReturnValue(response);
@@ -135,7 +140,15 @@ describe('Tournament editing information', () => {
     expect(element.querySelector('p-progressbar[style]')).toBeNull();
     expect(mutate).toHaveBeenCalledWith({
       mutation: expect.anything(),
-      variables: { id: 'event', data: { name: 'Updated safe tournament', ...dates } },
+      variables: {
+        id: 'event',
+        data: {
+          name: 'Updated safe tournament',
+          firstDay: tournamentDates[0],
+          dates: tournamentDates.map((date) => date.toISOString()).join(','),
+          ...dates,
+        },
+      },
     });
     expect(print(mutate.mock.calls[0][0].mutation)).toContain('mutation UpdateTournamentEventInfo');
     response.next({ data: { updateTournamentEvent: { id: 'event' } } });
@@ -172,11 +185,18 @@ describe('Tournament editing information', () => {
   it('resets to new tournament input with all dates preserved as Date values', async () => {
     const { component, fixture } = await mount();
     component.infoForm.markAsDirty();
-    const dates = Object.fromEntries(dateFields.map((field, index) => [field, new Date(2027, 1, index + 1)]));
-    fixture.componentRef.setInput('tournament', { id: 'another-event', name: 'Another tournament', ...dates });
+    const dates = Object.fromEntries(dateFields.slice(1).map((field, index) => [field, new Date(2027, 1, index + 1)]));
+    const tournamentDates = [new Date(2027, 1, 10), new Date(2027, 1, 12)];
+    fixture.componentRef.setInput('tournament', {
+      id: 'another-event',
+      name: 'Another tournament',
+      firstDay: tournamentDates[0],
+      dates: tournamentDates.map((date) => date.toISOString()).join(','),
+      ...dates,
+    });
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(component.infoForm.getRawValue()).toEqual({ name: 'Another tournament', ...dates });
+    expect(component.infoForm.getRawValue()).toEqual({ name: 'Another tournament', tournamentDates, ...dates });
     expect(component.isDirty).toBe(false);
     expect(mutate).not.toHaveBeenCalled();
   });

@@ -22,7 +22,7 @@ export class GeneralSettingsComponent {
   saveSettingsRequested = output<{
     name?: string;
     firstDay?: Date;
-    closeDate?: Date;
+    dates?: string;
     enrollmentOpenDate?: Date;
     enrollmentCloseDate?: Date;
     official?: boolean;
@@ -46,8 +46,7 @@ export class GeneralSettingsComponent {
       const t = this.tournament();
       if (t) {
         // Tournament dates (firstDay to last day)
-        const tournamentDates =
-          t.firstDay && t.closeDate ? [new Date(t.firstDay), new Date(t.closeDate)] : t.firstDay ? [new Date(t.firstDay)] : null;
+        const tournamentDates = t.dates ? t.dates.split(',').map((date) => new Date(date.trim())) : t.firstDay ? [new Date(t.firstDay)] : null;
 
         // Enrollment open/close dates
         const enrollmentDates =
@@ -73,11 +72,12 @@ export class GeneralSettingsComponent {
     // Extract dates from range pickers
     const tournamentDates = values.tournamentDates as Date[] | null;
     const enrollmentDates = values.enrollmentDates as Date[] | null;
+    const dates = tournamentDates?.length ? tournamentDates.map((date) => date.toISOString()).join(',') : undefined;
 
     this.saveSettingsRequested.emit({
       name: values.name ?? undefined,
       firstDay: tournamentDates?.[0] ?? undefined,
-      closeDate: tournamentDates?.[1] ?? tournamentDates?.[0] ?? undefined,
+      dates,
       enrollmentOpenDate: enrollmentDates?.[0] ?? undefined,
       enrollmentCloseDate: enrollmentDates?.[1] ?? undefined,
       official: values.official ?? undefined,

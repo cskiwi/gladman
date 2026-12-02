@@ -66,10 +66,15 @@ export class PageCreateComponent {
 
     // Derive firstDay from the tournament days range (first date in the array)
     const firstDay = tournamentDays && tournamentDays.length > 0 ? tournamentDays[0] : undefined;
+    const dates = tournamentDays
+      ?.filter((date): date is Date => date instanceof Date)
+      .map((date) => date.toISOString())
+      .join(',');
 
     const result = await this.dataService.createTournament({
       name: name ?? '',
       firstDay: firstDay || undefined,
+      dates,
       openDate: openDate || undefined,
       closeDate: closeDate || undefined,
       official: official || false,

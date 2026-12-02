@@ -28,9 +28,16 @@
         }
       </div>
       <div class="flex flex-col gap-2">
-        <label for="firstDay" class="font-medium">{{ 'all.tournament.edit.info.firstDay' | translate }}</label>
+        <label for="tournamentDates" class="font-medium">{{ 'all.tournament.create.tournamentDays' | translate }}</label>
         @defer {
-          <p-datepicker inputId="firstDay" formControlName="firstDay" [showIcon]="true" dateFormat="dd/mm/yy" fluid />
+          <p-datepicker
+            inputId="tournamentDates"
+            formControlName="tournamentDates"
+            selectionMode="range"
+            [showIcon]="true"
+            dateFormat="dd/mm/yy"
+            fluid
+          />
         }
       </div>
     </div>

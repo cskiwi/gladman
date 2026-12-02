@@ -13,8 +13,8 @@ import type { FileUploadHandlerEvent } from 'primeng/fileupload';
 import { MessageModule } from 'primeng/message';
 import { AutoFocus } from 'primeng/autofocus';
 import { ExcelParserService } from '../../pages/detail/tabs/team-builder/services/excel-parser.service';
-import { Player } from '@app/models';
-import { MatchResult, PlayerMatcherService } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import { PlayerMatcherService } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import type { MatchResult, SurveyPlayer } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
 
 @Component({
   selector: 'app-import-survey-dialog',
@@ -42,13 +42,13 @@ export class ImportSurveyDialogComponent {
   private readonly playerMatcher = inject(PlayerMatcherService);
 
   readonly systemId: string = this.config.data?.systemId ?? '';
-  readonly clubPlayers: Player[] = this.config.data?.clubPlayers ?? [];
+  readonly clubPlayers: SurveyPlayer[] = this.config.data?.clubPlayers ?? [];
   readonly clubId: string = this.config.data?.clubId ?? '';
 
   step = signal<'upload' | 'matching' | 'review'>('upload');
   loading = signal(false);
   matchResults = signal<MatchResult[]>([]);
-  playerSuggestions = signal<Player[]>([]);
+  playerSuggestions = signal<SurveyPlayer[]>([]);
   importError = signal(false);
   focusedResult = signal<MatchResult | null>(null);
 
@@ -79,7 +79,7 @@ export class ImportSurveyDialogComponent {
     this.playerSuggestions.set(results);
   }
 
-  onPlayerSelected(result: MatchResult, player: Player) {
+  onPlayerSelected(result: MatchResult, player: SurveyPlayer) {
     this.focusedResult.set(result);
     result.player = player;
     result.confidence = 'high';

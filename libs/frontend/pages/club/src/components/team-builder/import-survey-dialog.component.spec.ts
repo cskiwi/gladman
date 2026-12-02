@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Player } from '@app/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { FileUpload } from 'primeng/fileupload';
 import { Tag } from 'primeng/tag';
 import { ExcelParserService } from '../../pages/detail/tabs/team-builder/services/excel-parser.service';
-import { MatchResult, PlayerMatcherService } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import { PlayerMatcherService } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import type { MatchResult, SurveyPlayer } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
 import { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
 import { ImportSurveyDialogComponent } from './import-survey-dialog.component';
 
@@ -124,16 +124,18 @@ describe('ImportSurveyDialogComponent', () => {
     fixture.detectChanges();
     const input = element.querySelector<HTMLInputElement>('input[role="combobox"]');
     expect(input?.labels?.[0]?.textContent).toContain(prefix + 'selectPlayer');
-    const player = Object.assign(new Player(), { id: 'example-player', firstName: 'Example', lastName: 'Player' });
+    const player: SurveyPlayer = { id: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example Player' };
     component.onPlayerSelected(results[0], player);
     fixture.detectChanges();
     expect(component.matchedCount).toBe(1);
     expect(component.createNewCount).toBe(0);
     expect(results[0].survey.matchedPlayerId).toBe(player.id);
     expect(element.textContent).toContain(prefix + 'confidenceLevels.high');
+    expect(element.querySelector('tbody tr')?.children[1].textContent).toContain('Example Player');
     confirmButton?.click();
     expect(close).toHaveBeenCalledWith(component.matchResults());
     expect(close.mock.calls[0][0][0]).toBe(results[0]);
+    expect(close.mock.calls[0][0][0].survey.matchedPlayerName).toBe('Example Player');
   });
 
   it('cancels from every step without applying results', async () => {
@@ -153,7 +155,7 @@ describe('ImportSurveyDialogComponent', () => {
     component.matchResults.set(
       (['high', 'medium', 'low'] as const).map((confidence) => ({
         survey: { ...survey },
-        player: Object.assign(new Player(), { firstName: 'Example', lastName: 'Player' }),
+        player: { id: `example-${confidence}`, firstName: 'Example', lastName: 'Player', fullName: 'Example Player' },
         confidence,
       })),
     );

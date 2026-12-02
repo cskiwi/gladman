@@ -5,6 +5,41 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-086d [Import-survey dialog fixture isolation](work-items/DR-086d-import-survey-fixture-isolation.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Fresh source confirms mounted `/clubs/:clubId`, its permission-gated team-builder tab, the toolbar import action
+and `openImportDialog()` opening the real import-survey dialog.
+User approved replacing the provisional mock with a bounded data-only contract and typed fixtures.
+Scope dialog/matcher player declarations, directly dependent imported-player storage, dialog/matcher specs and handoff.
+Preserve all original tests, real PrimeNG controls and concrete player-name data.
+Exclude production UI behavior, component extraction, dependencies, Jest setup/transforms, other failing suites,
+shared/global styles, browser/server changes and live operations. No new branch/worktree or second slice.
+Acceptance: preserve upload validation, processing/failure/retry, empty and disabled states, named row actions,
+manual selection, exact confirmation payloads, cancellation and native confidence severities.
+Add concrete rendered-name and matchedPlayerName evidence; validate default focused tests with both caches disabled,
+club lint/build and a full-suite comparison. Browser checks are not applicable to this type/fixture-only repair;
+inherited visual verification limits stay unchecked.
+Default uncached baseline reproduces the backend GraphQL ESM import failure before assertions.
+After user feedback, replaced the provisional mock with SurveyPlayer: data-only model-field projections,
+type-only imports, typed plain fixtures and compatible imported-player storage. No model mock or ORM-entity casts
+remain in the selected dialog/matcher specs. Production template, controls, requests and runtime logic are unchanged.
+Original dialog/matcher tests pass; added literal rendered/payload names and API display-name/ranking preservation.
+Final full uncached comparison: thirteen suites pass, three fail the same backend model imports;
+all fifty-five executed tests pass, including the four dialog and three matcher tests.
+Club lint/build pass: twelve tasks, ten cached; club production build and lint execute.
+Thirty-seven existing lint warnings, zero errors. An initial combined command wrongly forwarded Jest flags to
+lint/build; corrected lint/build command passes. Brief records exact commands and distinctions.
+User selected `Approve DR-086d with documented limits and commit`, and `Nothing else`.
+Approval accepts the three existing import failures and no browser checks; it does not claim those checks pass.
+Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded
+`@nx/dependency-checks` failures. Club lint passes; no unrelated fixes.
+Approved commit scope: only the five dialog/matcher/storage source/spec files, both briefs and backlog,
+on existing `main`, without pushing. Parent remains open; no full-suite-green claim.
+Exact next invocation: separately scope edit-survey-dialog's data boundary using fresh consumer/runtime evidence.
+Do not propagate more model mocks or change previously approved children in this invocation. Parent remains open.
+
+### Previous focus: Builder team-card fixture isolation (DR-086c)
+
 DR-086c [Builder team-card fixture isolation](work-items/DR-086c-team-card-fixture-isolation.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Fresh source confirms mounted `/clubs/:clubId`, its permission-gated team-builder tab and `app-builder-team-card`.
@@ -4777,6 +4812,7 @@ and linked from their registry rows.
 | [DR-086a](work-items/DR-086a-calculator-fixture-isolation.md)         | Builder calculator fixture isolation; child of DR-086                        | Done        |
 | [DR-086b](work-items/DR-086b-player-chip-fixture-isolation.md)        | Builder player-chip fixture isolation; child of DR-086                       | Done        |
 | [DR-086c](work-items/DR-086c-team-card-fixture-isolation.md)          | Builder team-card fixture isolation; child of DR-086                         | Done        |
+| [DR-086d](work-items/DR-086d-import-survey-fixture-isolation.md)      | Import-survey dialog data-only fixtures; child of DR-086                     | Done        |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

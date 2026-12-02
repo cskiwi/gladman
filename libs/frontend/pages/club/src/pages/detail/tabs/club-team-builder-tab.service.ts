@@ -16,7 +16,7 @@ import {
   DEFAULT_TEAM_BUILDER_CONFIG,
 } from './team-builder/types/team-builder.types';
 import { SurveyResponse } from './team-builder/types/survey-response';
-import { MatchResult } from './team-builder/services/player-matcher.service';
+import type { MatchResult, SurveyPlayer } from './team-builder/services/player-matcher.service';
 import { calculateTeamIndex, recalculateTeam } from './team-builder/utils/team-index-calculator';
 import { evaluatePerformance, EncounterStats } from './team-builder/utils/performance-flags';
 
@@ -255,7 +255,7 @@ export class ClubTeamBuilderTabService {
   readonly teams = signal<TeamBuilderTeam[]>([]);
   readonly stoppingPlayers = signal<TeamBuilderPlayer[]>([]);
   readonly surveyResponses = signal<SurveyResponse[]>([]);
-  readonly matchedImportPlayers = signal<Player[]>([]);
+  readonly matchedImportPlayers = signal<SurveyPlayer[]>([]);
   readonly initialized = signal(false);
   readonly loadedFromDraft = signal(false);
   readonly performanceLoading = signal(false);
@@ -1378,8 +1378,8 @@ export class ClubTeamBuilderTabService {
     this.applySurveyData(surveys);
   }
 
-  private collectMatchedImportPlayers(results: MatchResult[]): Player[] {
-    const playerMap = new Map<string, Player>();
+  private collectMatchedImportPlayers(results: MatchResult[]): SurveyPlayer[] {
+    const playerMap = new Map<string, SurveyPlayer>();
 
     for (const result of results) {
       if (result.player) {

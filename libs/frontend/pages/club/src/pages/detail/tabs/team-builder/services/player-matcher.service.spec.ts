@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { Apollo } from 'apollo-angular';
 import { of } from 'rxjs';
 import { SurveyResponse } from '../types/survey-response';
-import { Player } from '@app/models';
 import { PlayerMatcherService } from './player-matcher.service';
+import type { SurveyPlayer } from './player-matcher.service';
 
 describe('PlayerMatcherService', () => {
   let service: PlayerMatcherService;
@@ -47,9 +47,31 @@ describe('PlayerMatcherService', () => {
     expect(results[0].player?.fullName).toBe('Franky R. Mercy');
     expect(http.get).not.toHaveBeenCalled();
   });
+
+  it('preserves API display names and hydrated ranking data using plain player objects', async () => {
+    http.get.mockReturnValue(of([{ hit: { objectID: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example P. Player' } }]));
+    const suggestions = await service.searchPlayerByName('Example', []);
+    expect(suggestions).toEqual([{ id: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example P. Player' }]);
+
+    const hydrated: SurveyPlayer = {
+      ...suggestions[0],
+      gender: 'F',
+      slug: 'example-player',
+      rankingLastPlaces: [{ id: 'example-ranking', single: 4, double: 5, mix: 6 }],
+    };
+    apollo.query.mockReturnValue(of({ data: { players: [hydrated] } }));
+    const survey = createSurvey('Example P. Player');
+    const results = await service.matchPlayers([survey], 'system-id', []);
+
+    expect(results[0].player).toBe(hydrated);
+    expect(results[0].player?.rankingLastPlaces).toEqual([{ id: 'example-ranking', single: 4, double: 5, mix: 6 }]);
+    expect(survey.matchedPlayerName).toBe('Example P. Player');
+    expect(survey.matchedPlayerId).toBe('example-player');
+    expect(survey.matchConfidence).toBe('high');
+  });
 });
 
-function createPlayer(id: string, fullName: string): Player {
+function createPlayer(id: string, fullName: string): SurveyPlayer {
   const [firstName, ...rest] = fullName.split(' ');
 
   return {
@@ -58,7 +80,7 @@ function createPlayer(id: string, fullName: string): Player {
     firstName,
     lastName: rest.join(' '),
     rankingLastPlaces: [],
-  } as Player;
+  };
 }
 
 function createSurvey(fullName: string): SurveyResponse {

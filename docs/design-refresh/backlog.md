@@ -5,6 +5,35 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-055b [Admin indexing operational feedback](work-items/DR-055b-indexing-feedback.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Fresh source/browser confirms mounted `/admin?tab=0` and English empty-selection feedback in Dutch.
+Scope pending copy, submit-time denial, empty selection, success summary and failure feedback in en/nl_BE/fr_BE.
+Preserve native controls/severities, layout, permission guard, selection and mutation payloads.
+Exclude dead permission branch (DR-056), sync tab, global/shared styling, dependencies and live rebuilds.
+No component extraction warranted for this single-consumer copy slice.
+Implemented nine operational-feedback strings per locale, native translation pipes/lookups and ten mocked regressions.
+All 19 class attributes/41 utility tokens are identical; no styles, gates, payloads or component APIs changed.
+Admin lint/build pass: twelve tasks, eleven cached in the final run; zero admin lint warnings/errors.
+Ten focused tests pass with the existing tournament zoneless setup; default tests reproduce missing zone.js.
+Full zoneless source suite: ten new tests pass, five existing rendered-copy cases fail on missing auth.token mock.
+Record DR-085 independently; DR-084 unresolved-resource failure not reproduced in this run, not declared resolved.
+Browser baseline confirms English empty-selection Toast in Dutch; safe empty submit only, no live rebuild.
+After reload was uncertain; fresh snapshot confirms SSR TimeoutError. No after visual/locale/accessibility pass claimed.
+Agent tab closed and Browser Task Group finalized with no failures; user tabs untouched.
+Generated types add only the nine feedback keys. No dependencies, operational mutations or new branch/worktree.
+User selected `Approve DR-055b with documented verification limits and commit`, and `Nothing else`.
+Unchecked full-suite/browser/locale/accessibility/SSR criteria remain unchecked; approval is not a test pass.
+Both children are now Done by approval; parent DR-055 is Done with the same disclosed limits.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce recorded dependency-check failures.
+Admin lint passes; no unrelated dependency or infrastructure repairs.
+Approved commit scope: only operational copy, focused tests, matching generated types and repository handoff on `main`.
+No push. Exact next invocation: separately scope DR-085 admin rendered-copy fixture isolation/token mock repair,
+reconciling DR-084's earlier resource error without silently fixing zone.js setup or running live rebuilds.
+DR-085 is a candidate, not started; DR-059/DR-084/DR-085 remain separate. No second implementation slice.
+
+### Previous focus: Admin indexing static copy (DR-055a)
+
 DR-055a [Admin indexing static copy](work-items/DR-055a-indexing-static-copy.md) is Done by explicit approval
 on existing `main`, 2026-11-30; the user requested `commit` after disclosure of verification limits.
 Fresh source and browser confirm `/admin?tab=0` mounts the indexing form and information list.
@@ -4552,9 +4581,9 @@ and linked from their registry rows.
 | DR-052                                                                | Shared French action and tournament-administration tab terminology           | Backlog |
 | DR-053                                                                | Draw operational result feedback, selection and post-write focus             | Backlog |
 | DR-054                                                                | Scheduling date-option stability and focus across read-state remounts        | Backlog |
-| [DR-055](work-items/DR-055-indexing-localization.md)                  | Admin indexing localization parent                                           | Backlog |
+| [DR-055](work-items/DR-055-indexing-localization.md)                  | Admin indexing localization parent                                           | Done    |
 | [DR-055a](work-items/DR-055a-indexing-static-copy.md)                 | Mounted indexing static instructions and type descriptions                   | Done    |
-| DR-055b                                                               | Indexing pending and operational feedback localization; depends on DR-055a   | Backlog |
+| [DR-055b](work-items/DR-055b-indexing-feedback.md)                    | Indexing pending and operational feedback localization; depends on DR-055a   | Done    |
 | DR-056                                                                | Admin page dead `@if (false)` access-denied branch                           | Backlog |
 | DR-057                                                                | Native PrimeNG paginator aria-labels stay English in nl/fr                   | Backlog |
 | DR-058                                                                | Native InputNumber spinner icon contrast audit                               | Backlog |
@@ -4586,6 +4615,7 @@ and linked from their registry rows.
 | [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
 | [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
 | DR-084                                                                | Admin source Jest unresolved template/style resources with zoneless setup    | Backlog |
+| DR-085                                                                | Admin rendered-copy fixture lacks AuthService token signal for sync child    | Backlog |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

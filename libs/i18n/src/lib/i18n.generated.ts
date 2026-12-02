@@ -24,6 +24,17 @@ export type I18nTranslations = {
                 "searchIndex": {
                     "completed": string;
                     "description": string;
+                    "feedback": {
+                        "accessDenied": string;
+                        "accessDeniedDetail": string;
+                        "noSelection": string;
+                        "noSelectionDetail": string;
+                        "completed": string;
+                        "failed": string;
+                        "failedDetail": string;
+                        "retry": string;
+                        "pending": string;
+                    };
                     "instructions": string;
                     "selectAll": string;
                     "selectNone": string;

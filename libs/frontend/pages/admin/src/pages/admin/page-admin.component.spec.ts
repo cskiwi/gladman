@@ -4,15 +4,158 @@ import { provideRouter } from '@angular/router';
 import { AuthService } from '@app/frontend-modules-auth/service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Apollo } from 'apollo-angular';
+import { MessageService } from 'primeng/api';
+import { of, Subject, throwError } from 'rxjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PageAdminComponent } from './page-admin.component';
+import { IndexType, PageAdminComponent } from './page-admin.component';
 
 const locales = [
   { locale: 'en', names: ['Players', 'Clubs', 'Competition Events', 'Tournament Events'] },
   { locale: 'nl_BE', names: ['Spelers', 'Clubs', 'Competities', 'Toernooien'] },
   { locale: 'fr_BE', names: ['Joueurs', 'Clubs', 'Compétitions', 'Tournois'] },
 ];
+
+describe('PageAdminComponent indexing operational feedback', () => {
+  let component: PageAdminComponent;
+  let translate: TranslateService;
+  const allowed = signal(true);
+  const mutate = jest.fn();
+  const add = jest.fn();
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [TranslateModule.forRoot()],
+      providers: [
+        provideRouter([]),
+        { provide: Apollo, useValue: { mutate } },
+        { provide: MessageService, useValue: { add } },
+        { provide: AuthService, useValue: { user: signal(null), hasAnyPermission: () => allowed() } },
+      ],
+    });
+    translate = TestBed.inject(TranslateService);
+    for (const { locale } of locales) {
+      const all = JSON.parse(readFileSync(join(__dirname, '../../../../../../backend/translate/assets/i18n', locale, 'all.json'), 'utf8'));
+      translate.setTranslation(locale, { all });
+    }
+    allowed.set(true);
+    mutate.mockReset();
+    add.mockReset();
+    component = TestBed.runInInjectionContext(() => new PageAdminComponent());
+  });
+
+  it.each([
+    { locale: 'en', denied: 'Access Denied', empty: 'No Selection' },
+    { locale: 'nl_BE', denied: 'Toegang geweigerd', empty: 'Geen selectie' },
+    { locale: 'fr_BE', denied: 'Accès refusé', empty: 'Aucune sélection' },
+  ])('localizes denial and empty selection without a mutation in $locale', async ({ locale, denied, empty }) => {
+    translate.use(locale);
+    allowed.set(false);
+    component.selectAll();
+    await component.onSubmit();
+    expect(add).toHaveBeenLastCalledWith({
+      severity: 'error',
+      summary: denied,
+      detail: translate.instant('all.admin.panel.searchIndex.feedback.accessDeniedDetail'),
+    });
+    allowed.set(true);
+    component.selectNone();
+    await component.onSubmit();
+    expect(add).toHaveBeenLastCalledWith({
+      severity: 'warn',
+      summary: empty,
+      detail: translate.instant('all.admin.panel.searchIndex.feedback.noSelectionDetail'),
+    });
+    expect(mutate).not.toHaveBeenCalled();
+    expect(component.loading()).toBe(false);
+  });
+
+  it.each([
+    { locale: 'en', summary: 'Indexing Complete' },
+    { locale: 'nl_BE', summary: 'Indexering voltooid' },
+    { locale: 'fr_BE', summary: 'Indexation terminée' },
+  ])('localizes successful indexing feedback in $locale', async ({ locale, summary }) => {
+    translate.use(locale);
+    component.indexForm.patchValue({ players: true, tournamentEvents: true });
+    mutate.mockReturnValue(of({ data: { indexAll: true } }));
+    await component.onSubmit();
+    expect(mutate).toHaveBeenCalledWith(
+      expect.objectContaining({ variables: { input: { types: [IndexType.PLAYERS, IndexType.TOURNAMENT_EVENTS] } } }),
+    );
+    expect(add).toHaveBeenCalledWith({
+      severity: 'success',
+      summary,
+      detail: translate.instant('all.admin.panel.searchIndex.completed'),
+    });
+    expect(component.loading()).toBe(false);
+    expect(component.error()).toBeNull();
+  });
+
+  it.each([
+    { locale: 'en', summary: 'Indexing Failed', retry: 'Failed to perform indexing operation. Please try again.' },
+    { locale: 'nl_BE', summary: 'Indexering mislukt', retry: 'De indexering is mislukt. Probeer het opnieuw.' },
+    { locale: 'fr_BE', summary: "Échec de l'indexation", retry: "L'indexation a échoué. Veuillez réessayer." },
+  ])('localizes failure and retains a translatable inline error in $locale', async ({ locale, summary, retry }) => {
+    translate.use(locale);
+    component.indexForm.patchValue({ clubs: true });
+    const failure = new Error('Synthetic indexing failure');
+    const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      mutate.mockReturnValue(throwError(() => failure));
+      await component.onSubmit();
+      expect(log).toHaveBeenCalledWith('Indexing error:', failure);
+      expect(add).toHaveBeenCalledWith({
+        severity: 'error',
+        summary,
+        detail: translate.instant('all.admin.panel.searchIndex.feedback.failedDetail'),
+      });
+      expect(component.error()).toBe('all.admin.panel.searchIndex.feedback.retry');
+      const errorKey = component.error();
+      if (errorKey === null) throw new Error('Expected an inline indexing error');
+      expect(translate.instant(errorKey)).toBe(retry);
+      expect(component.loading()).toBe(false);
+      expect(component.indexForm.controls.clubs.value).toBe(true);
+      translate.use(locale === 'nl_BE' ? 'fr_BE' : 'nl_BE');
+      expect(translate.instant(errorKey)).not.toBe(retry);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  it('clears the inline error during retry and uses the completion-time locale without changing the payload', async () => {
+    translate.use('en');
+    component.selectAll();
+    component.error.set('all.admin.panel.searchIndex.feedback.retry');
+    const response = new Subject<{ data: { indexAll: boolean } }>();
+    mutate.mockReturnValue(response);
+    const submission = component.onSubmit();
+    expect(component.loading()).toBe(true);
+    expect(component.error()).toBeNull();
+    expect(add).not.toHaveBeenCalled();
+    translate.use('nl_BE');
+    response.next({ data: { indexAll: true } });
+    response.complete();
+    await submission;
+    expect(mutate).toHaveBeenCalledTimes(1);
+    expect(mutate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        variables: { input: { types: [IndexType.PLAYERS, IndexType.CLUBS, IndexType.COMPETITION_EVENTS, IndexType.TOURNAMENT_EVENTS] } },
+      }),
+    );
+    expect(add).toHaveBeenCalledWith({
+      severity: 'success',
+      summary: 'Indexering voltooid',
+      detail: 'Indexering voltooid',
+    });
+    expect(component.loading()).toBe(false);
+    expect(component.indexForm.getRawValue()).toEqual({
+      players: true,
+      clubs: true,
+      competitionEvents: true,
+      tournamentEvents: true,
+    });
+  });
+});
 
 describe('PageAdminComponent indexing static copy', () => {
   let fixture: ComponentFixture<PageAdminComponent>;

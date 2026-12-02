@@ -17,6 +17,17 @@
       "searchIndex": {
         "completed": "Indexering voltooid",
         "description": "Beheer index",
+        "feedback": {
+          "accessDenied": "Toegang geweigerd",
+          "accessDeniedDetail": "Je hebt geen toestemming om indexeringen uit te voeren.",
+          "noSelection": "Geen selectie",
+          "noSelectionDetail": "Selecteer minstens één type om te indexeren.",
+          "completed": "Indexering voltooid",
+          "failed": "Indexering mislukt",
+          "failedDetail": "Er is een fout opgetreden tijdens de indexering.",
+          "retry": "De indexering is mislukt. Probeer het opnieuw.",
+          "pending": "De indexering is bezig... Dit kan enkele minuten duren."
+        },
         "instructions": "Selecteer de gegevenstypes die je doorzoekbaar wilt maken. Deze bewerking bouwt de zoekindex voor de geselecteerde types opnieuw op.",
         "selectAll": "Alles selecteren",
         "selectNone": "Niets selecteren",

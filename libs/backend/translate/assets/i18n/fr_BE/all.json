@@ -17,6 +17,17 @@
       "searchIndex": {
         "completed": "Indexation terminée",
         "description": "Indice de gestion",
+        "feedback": {
+          "accessDenied": "Accès refusé",
+          "accessDeniedDetail": "Vous n'êtes pas autorisé à effectuer des opérations d'indexation.",
+          "noSelection": "Aucune sélection",
+          "noSelectionDetail": "Veuillez sélectionner au moins un type à indexer.",
+          "completed": "Indexation terminée",
+          "failed": "Échec de l'indexation",
+          "failedDetail": "Une erreur s'est produite lors de l'indexation.",
+          "retry": "L'indexation a échoué. Veuillez réessayer.",
+          "pending": "Indexation en cours... Cette opération peut prendre quelques minutes."
+        },
         "instructions": "Sélectionnez les types de données à indexer pour la recherche. Cette opération reconstruit l'index de recherche pour les types sélectionnés.",
         "selectAll": "Sélectionner tout",
         "selectNone": "Ne rien choisir",

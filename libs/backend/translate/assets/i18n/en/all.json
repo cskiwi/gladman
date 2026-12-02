@@ -17,6 +17,17 @@
       "searchIndex": {
         "completed": "Indexing completed",
         "description": "Management index",
+        "feedback": {
+          "accessDenied": "Access Denied",
+          "accessDeniedDetail": "You do not have permission to perform indexing operations.",
+          "noSelection": "No Selection",
+          "noSelectionDetail": "Please select at least one type to index.",
+          "completed": "Indexing Complete",
+          "failed": "Indexing Failed",
+          "failedDetail": "An error occurred while performing the indexing operation.",
+          "retry": "Failed to perform indexing operation. Please try again.",
+          "pending": "Indexing in progress... This may take a few minutes."
+        },
         "instructions": "Select the types of data you want to index for search functionality. This operation will rebuild the search index for the selected types.",
         "selectAll": "Select All",
         "selectNone": "Select None",

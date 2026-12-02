@@ -128,8 +128,8 @@ export class PageAdminComponent implements OnInit {
     if (!this.hasAdminAccess()) {
       this.messageService.add({
         severity: 'error',
-        summary: 'Access Denied',
-        detail: 'You do not have permission to perform indexing operations.',
+        summary: this.translate.instant('all.admin.panel.searchIndex.feedback.accessDenied'),
+        detail: this.translate.instant('all.admin.panel.searchIndex.feedback.accessDeniedDetail'),
       });
       return;
     }
@@ -145,8 +145,8 @@ export class PageAdminComponent implements OnInit {
     if (selectedTypes.length === 0) {
       this.messageService.add({
         severity: 'warn',
-        summary: 'No Selection',
-        detail: 'Please select at least one type to index.',
+        summary: this.translate.instant('all.admin.panel.searchIndex.feedback.noSelection'),
+        detail: this.translate.instant('all.admin.panel.searchIndex.feedback.noSelectionDetail'),
       });
       return;
     }
@@ -170,17 +170,17 @@ export class PageAdminComponent implements OnInit {
       if (data?.indexAll) {
         this.messageService.add({
           severity: 'success',
-          summary: 'Indexing Complete',
+          summary: this.translate.instant('all.admin.panel.searchIndex.feedback.completed'),
           detail: this.translate.instant('all.admin.panel.searchIndex.completed'),
         });
       }
     } catch (error) {
       console.error('Indexing error:', error);
-      this.error.set('Failed to perform indexing operation. Please try again.');
+      this.error.set('all.admin.panel.searchIndex.feedback.retry');
       this.messageService.add({
         severity: 'error',
-        summary: 'Indexing Failed',
-        detail: 'An error occurred while performing the indexing operation.',
+        summary: this.translate.instant('all.admin.panel.searchIndex.feedback.failed'),
+        detail: this.translate.instant('all.admin.panel.searchIndex.feedback.failedDetail'),
       });
     } finally {
       this.loading.set(false);

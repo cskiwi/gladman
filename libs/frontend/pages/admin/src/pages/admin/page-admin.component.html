@@ -74,13 +74,13 @@
               @if (loading()) {
                 <div class="pt-4">
                   <p-progressbar mode="indeterminate" />
-                  <p class="text-sm text-muted-color mt-2">Indexing in progress... This may take a few minutes.</p>
+                  <p class="text-sm text-muted-color mt-2">{{ 'all.admin.panel.searchIndex.feedback.pending' | translate }}</p>
                 </div>
               }
 
               <!-- Error Message -->
               @if (error(); as errorMessage) {
-                <p-message severity="error">{{ errorMessage }}</p-message>
+                <p-message severity="error">{{ errorMessage | translate }}</p-message>
               }
             </form>
           </p-panel>

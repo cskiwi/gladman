@@ -37,8 +37,9 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   preserve index boundaries, native actions, locale updates, player grouping, drag/drop and chip events.
 - [DR-086d: Import-survey dialog fixture isolation](DR-086d-import-survey-fixture-isolation.md):
   preserve upload/retry, row actions, manual selection, exact payloads, cancellation and confidence severities.
-- Remaining three suites need separate bounded scoping: club-team-builder-tab,
-  edit-survey-dialog and sub-event-dialog.
+- [DR-086e: Edit-survey dialog data boundary](DR-086e-edit-survey-data-boundary.md):
+  preserve editable fields, metadata, identity/rankings, save payloads and cancellation.
+- Remaining two suites need separate bounded scoping: club-team-builder-tab and sub-event-dialog.
   Do not assume one fixture repair meets every component's runtime requirements.
 
 ## Acceptance and verification
@@ -49,6 +50,7 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 - [x] Complete and review DR-086b by explicit approval with disclosed limits.
 - [x] Complete and review DR-086c by explicit approval with disclosed limits.
 - [x] Complete and review DR-086d by explicit approval with disclosed limits.
+- [x] Review DR-086e by explicit approval with its documented verification limits.
 - [ ] Scope, repair and review the remaining mounted-consumer suites.
 - [ ] Full club suite passes with default setup and both Nx/Jest caches disabled.
 
@@ -103,5 +105,23 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   import failures and no browser checks. Approval closes only this child, not those failures or inherited visual limits.
 - Required pre-commit workspace lint: twenty-two of thirty-four pass; twelve reproduce recorded dependency-check
   failures. Club lint passes; no unrelated repairs.
-- Exact next action: separately scope edit-survey-dialog's data boundary with fresh consumer/runtime evidence.
+- DR-086e selected on 2026-12-02 with a clean worktree and fresh mounted-consumer evidence.
+  Scope its dialog data declaration and typed fixtures, reusing SurveyPlayer without a model mock.
+- DR-086e now uses an EditSurveyPlayer data contract extending SurveyPlayer with optional survey data
+  and type-only imports. Its spec has typed plain fixtures, no model mock or entity cast.
+  All three original tests remain; API display names/rankings and concrete default names are verified.
+- Focused default uncached result: four tests pass. Full comparison: fourteen suites pass,
+  two fail the same backend imports; all fifty-nine executed tests pass.
+  Club lint/build pass: twelve tasks, ten cached, thirty-seven existing warnings, zero errors.
+- Remaining import failures: club-team-builder-tab and sub-event-dialog. No full-suite-green claim.
+  Browser checks are not applicable to this type/fixture-only repair; inherited visual limits remain unchecked.
+- Exact next action: separately scope sub-event-dialog with fresh consumer/runtime evidence.
   Parent remains open; full-suite green stays unchecked. No second implementation slice started.
+- DR-086e review continuation on 2026-12-02 reconciled the existing uncommitted slice and mounted consumer.
+  No application changes were needed; the default focused uncached rerun passes all four tests in 6.25 seconds.
+  Prior lint/build and full-suite results were not rerun during that review continuation.
+- User explicitly requested `commit` on 2026-12-02, approving DR-086e with disclosed verification limits.
+  Child is Done; two import failures, inherited visual checks and the parent remain open.
+  Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded
+  dependency-check failures. Club lint passes from cache; no unrelated fixes.
+  Scoped commit excludes unrelated tournament edits and does not push.

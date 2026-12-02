@@ -5,6 +5,39 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-086e [Edit-survey dialog data boundary](work-items/DR-086e-edit-survey-data-boundary.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Fresh source confirms mounted `/clubs/:clubId`, the permission-gated builder tab and real dialog opening
+from player-chip/team-card clicks. Scope dialog player data declaration, typed spec fixtures and handoff.
+Reuse SurveyPlayer without another model mock; preserve the three original tests and real controls.
+Acceptance includes independent labeled fields, imported metadata, manual defaults, exact save/cancel payloads,
+concrete names, API display-name/ranking data and non-mutation.
+Exclude UI behavior/markup, component extraction, dependencies, Jest setup/transforms, other failing suites,
+earlier approved mocks, shared/global styles, browser/server changes and live operations.
+Implemented EditSurveyPlayer extending SurveyPlayer with optional survey data and type-only imports.
+Typed plain fixtures replace backend entity construction; no model mock or entity cast.
+All three original tests remain; added API display-name/ranking and concrete default-name evidence.
+Default uncached baseline fails before assertions. After: one suite, four tests pass with both caches disabled.
+Full uncached comparison: fourteen suites pass, two fail the same imports; all fifty-nine executed tests pass.
+Remaining failures are club-team-builder-tab and sub-event-dialog; no new failures or full-suite-green claim.
+Club lint/build pass: twelve tasks, ten cached; club lint and production build execute,
+thirty-seven existing warnings, zero errors. Production markup, controls and runtime logic remain unchanged.
+Exact next invocation: separately scope sub-event-dialog's data boundary with fresh consumer/runtime evidence.
+Parent remains open; no second implementation slice started.
+Browser checks are not applicable to this type/fixture-only repair; inherited visual limits remain unchecked.
+Continuation on 2026-12-02 reconciled all five existing uncommitted slice files and confirmed the mounted
+consumer and type-only boundary. No application edits were needed. Prettier reports all five unchanged;
+the exact focused uncached command recorded in the brief passes again: one suite, four tests, 6.25 seconds.
+Lint/build and full-suite results above are prior recorded runs, not rerun during this review continuation.
+User explicitly requested `commit` on 2026-12-02 after disclosure of the verification limits.
+Approval closes only DR-086e; two remaining import failures and inherited visual limits stay open.
+Required pre-commit `npx nx run-many --target=lint --output-style=static`: twenty-two of thirty-four
+projects pass; twelve reproduce recorded dependency-check failures. Club lint passes from cache.
+Approved commit scope: the five DR-086e source/spec/handoff files only, on existing `main`, without pushing.
+Unrelated tournament source/spec edits are excluded and preserved.
+
+### Previous focus: Import-survey dialog fixture isolation (DR-086d)
+
 DR-086d [Import-survey dialog fixture isolation](work-items/DR-086d-import-survey-fixture-isolation.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Fresh source confirms mounted `/clubs/:clubId`, its permission-gated team-builder tab, the toolbar import action
@@ -4813,6 +4846,7 @@ and linked from their registry rows.
 | [DR-086b](work-items/DR-086b-player-chip-fixture-isolation.md)        | Builder player-chip fixture isolation; child of DR-086                       | Done        |
 | [DR-086c](work-items/DR-086c-team-card-fixture-isolation.md)          | Builder team-card fixture isolation; child of DR-086                         | Done        |
 | [DR-086d](work-items/DR-086d-import-survey-fixture-isolation.md)      | Import-survey dialog data-only fixtures; child of DR-086                     | Done        |
+| [DR-086e](work-items/DR-086e-edit-survey-data-boundary.md)            | Edit-survey dialog data boundary; child of DR-086                            | Done        |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

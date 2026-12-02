@@ -1,10 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { Player } from '@app/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
-import { TeamBuilderPlayer } from '../../pages/detail/tabs/team-builder/types/team-builder.types';
+import type { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
 import { EditSurveyDialogComponent } from './edit-survey-dialog.component';
+import type { EditSurveyPlayer } from './edit-survey-dialog.component';
 
 describe('EditSurveyDialogComponent', () => {
   const survey: SurveyResponse = {
@@ -35,13 +34,15 @@ describe('EditSurveyDialogComponent', () => {
     matchConfidence: 'medium',
   };
 
-  async function render(existing?: SurveyResponse) {
-    const player: TeamBuilderPlayer = Object.assign(new Player(), {
+  async function render(existing?: SurveyResponse, overrides: Partial<EditSurveyPlayer> = {}) {
+    const player: EditSurveyPlayer = {
       id: 'example-player',
+      fullName: 'Example Player',
       firstName: 'Example',
       lastName: 'Player',
       survey: existing,
-    });
+      ...overrides,
+    };
     const close = jest.fn();
     await TestBed.configureTestingModule({
       imports: [EditSurveyDialogComponent, TranslateModule.forRoot()],
@@ -104,6 +105,8 @@ describe('EditSurveyDialogComponent', () => {
 
   it('initializes an absent survey with editable defaults and creates manual identity/matching metadata', async () => {
     const { element, close, button, player } = await render();
+    expect(element.querySelector('.font-semibold')?.textContent).toBe('Example Player');
+    expect(element.querySelector('[role="img"]')?.textContent?.trim()).toBe('0 - 0 - 0');
     expect(element.querySelector<HTMLInputElement>('#survey-team-count')?.value).toBe('1');
     expect(element.querySelector<HTMLInputElement>('#survey-stopping')?.checked).toBe(false);
     expect(
@@ -133,6 +136,28 @@ describe('EditSurveyDialogComponent', () => {
       matchConfidence: 'high',
     });
     expect(player.survey).toBeUndefined();
+  });
+
+  it('renders API display names and rankings without entity behavior and preserves manual matching identity', async () => {
+    const { element, close, button, player } = await render(undefined, {
+      fullName: 'Example API Display Name',
+      rankingLastPlaces: [{ id: 'example-ranking', single: 3, double: 4, mix: 5 }],
+    });
+    expect(element.querySelector('.font-semibold')?.textContent).toBe('Example API Display Name');
+    expect(element.querySelector('[role="img"]')?.textContent?.trim()).toBe('3 - 4 - 5');
+    button('save').click();
+    expect(close).toHaveBeenCalledWith(
+      expect.objectContaining({
+        fullName: 'Example API Display Name',
+        firstName: 'Example',
+        lastName: 'Player',
+        matchedPlayerId: 'example-player',
+        matchedPlayerName: 'Example API Display Name',
+        matchConfidence: 'high',
+      }),
+    );
+    expect(player.survey).toBeUndefined();
+    expect(player.rankingLastPlaces).toEqual([{ id: 'example-ranking', single: 3, double: 4, mix: 5 }]);
   });
 
   it('cancels edited values without changing the existing survey', async () => {

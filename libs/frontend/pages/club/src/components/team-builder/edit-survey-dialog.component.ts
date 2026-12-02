@@ -10,8 +10,13 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FluidModule } from 'primeng/fluid';
 import { PanelModule } from 'primeng/panel';
-import { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
-import { TeamBuilderPlayer } from '../../pages/detail/tabs/team-builder/types/team-builder.types';
+import type { SurveyPlayer } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import type { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
+
+/** Player identity, rankings and optional survey data consumed by the editor. */
+export interface EditSurveyPlayer extends SurveyPlayer {
+  survey?: SurveyResponse;
+}
 
 @Component({
   selector: 'app-edit-survey-dialog',
@@ -34,7 +39,7 @@ export class EditSurveyDialogComponent implements OnInit {
   private readonly dialogRef = inject(DynamicDialogRef);
   private readonly config = inject(DynamicDialogConfig);
 
-  readonly player: TeamBuilderPlayer = this.config.data?.player;
+  readonly player: EditSurveyPlayer = this.config.data?.player;
 
   readonly teamPreferences = [
     {

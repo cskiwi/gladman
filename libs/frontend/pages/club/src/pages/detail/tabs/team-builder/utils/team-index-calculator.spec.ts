@@ -2,6 +2,20 @@ import { CompetitionSubEvent, Player, Team } from '@app/models';
 import { DEFAULT_TEAM_BUILDER_CONFIG, TeamBuilderPlayer, TeamBuilderTeam } from '../types/team-builder.types';
 import { recalculateTeam, validateTeam } from './team-index-calculator';
 
+// Calculator fixtures need player names, not backend ORM/GraphQL decorators.
+jest.mock('@app/models', () => ({
+  Player: class {
+    declare firstName: string;
+    declare lastName: string;
+
+    get fullName(): string {
+      return `${this.firstName} ${this.lastName}`;
+    }
+  },
+  Team: class {},
+  CompetitionSubEvent: class {},
+}));
+
 describe('Team builder validation messages', () => {
   const prefix = 'all.club.teamBuilder.validation.';
 
@@ -87,6 +101,7 @@ describe('Team builder validation messages', () => {
         },
       },
     ]);
+    expect(valid.validationErrors.at(-1)?.params['names']).toBe('Example M, Example M, Example M, Example M, Example M, Example M, Example F');
     expect(valid.players[0].levelWarning).toEqual({ key: prefix + 'playerTooStrong', params: { maxLevel: 5 } });
     expect(valid.players[6].levelWarning).toBeUndefined();
     expect(valid.isValid).toBe(false);

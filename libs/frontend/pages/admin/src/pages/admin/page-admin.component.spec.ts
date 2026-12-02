@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { AuthService } from '@app/frontend-modules-auth/service';
+import { SyncDashboardComponent } from '@app/frontend-pages-sync-admin';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Apollo } from 'apollo-angular';
 import { MessageService } from 'primeng/api';
@@ -9,6 +10,9 @@ import { of, Subject, throwError } from 'rxjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { IndexType, PageAdminComponent } from './page-admin.component';
+
+@Component({ selector: 'app-sync-dashboard', template: '' })
+class SyncDashboardStub {}
 
 const locales = [
   { locale: 'en', names: ['Players', 'Clubs', 'Competition Events', 'Tournament Events'] },
@@ -158,9 +162,22 @@ describe('PageAdminComponent indexing operational feedback', () => {
 });
 
 describe('PageAdminComponent indexing static copy', () => {
+  const originalResizeObserver = globalThis.ResizeObserver;
   let fixture: ComponentFixture<PageAdminComponent>;
   let translate: TranslateService;
   const mutate = jest.fn();
+
+  beforeAll(() => {
+    globalThis.ResizeObserver = class {
+      observe = jest.fn();
+      unobserve = jest.fn();
+      disconnect = jest.fn();
+    };
+  });
+
+  afterAll(() => {
+    globalThis.ResizeObserver = originalResizeObserver;
+  });
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -170,7 +187,12 @@ describe('PageAdminComponent indexing static copy', () => {
         { provide: Apollo, useValue: { mutate } },
         { provide: AuthService, useValue: { user: signal(null), hasAnyPermission: () => true } },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(PageAdminComponent, {
+        remove: { imports: [SyncDashboardComponent] },
+        add: { imports: [SyncDashboardStub] },
+      })
+      .compileComponents();
     translate = TestBed.inject(TranslateService);
     for (const { locale } of locales) {
       const all = JSON.parse(readFileSync(join(__dirname, '../../../../../../backend/translate/assets/i18n', locale, 'all.json'), 'utf8'));

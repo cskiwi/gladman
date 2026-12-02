@@ -5,6 +5,35 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-085 [Admin indexing test isolation](work-items/DR-085-admin-indexing-test-isolation.md) is Done by explicit approval
+on existing `main`, 2026-12-02, starting with a clean worktree.
+Fresh source confirms mounted `/admin?tab=0`; the full zoneless admin spec reproduces five rendered-copy failures
+on the unrelated sync child's missing `auth.token` mock, while ten operational-feedback tests pass.
+Implemented a test-only standalone sync-dashboard stub using the existing tournament fixture override pattern.
+The next fixture failure exposed missing ResizeObserver in native PrimeNG Tabs; add the existing suite-local mock
+and restore the original global after the suite. No shared setup or production changes.
+The real indexing template, PrimeNG controls, locale assets and all fifteen original tests/assertions remain.
+All fifteen tests now pass together with both Jest and Nx caches disabled and the existing tournament zoneless setup.
+This covers rendered en/nl_BE/fr_BE copy, native label association, retained checkbox nodes/selection and safe quick actions,
+alongside the ten operational-feedback tests. Existing ts-jest decorator-metadata warnings remain.
+Admin lint/build pass: twelve tasks, eleven cached; final fixture lint rerun passes without warnings.
+Default Jest still fails before assertions on missing zone.js (DR-059); no infrastructure/dependency repair.
+DR-084 unresolved resources are not reproduced in baseline or uncached after runs; keep historical finding open.
+No application UI/behavior, shared/global styles, dependencies, Jest setup, live operations or browser changes.
+Browser theme/viewport/accessibility/SSR checks are not applicable to this test-only repair;
+no inherited DR-055a/DR-055b visual verification limits are checked off.
+Repository formatter ran on all three files; backlog registry alignment is formatter-only outside the new focus/row.
+User selected `Approve DR-085 and commit`, and `Nothing else`, after disclosure of the default zone.js limitation.
+Approval does not turn unperformed browser checks or the failed default command into passes.
+Required pre-commit workspace lint: 22 of 34 pass; twelve reproduce recorded dependency-check failures.
+Admin lint passes; no unrelated fixes.
+Approved commit scope: only the fixture and two handoff documents on existing `main`.
+No new branch/worktree, component extraction, push or second implementation slice.
+Exact next invocation: separately scope DR-084 historical-resource-error reconciliation using its original
+recorded failing command; current baseline and uncached checks do not reproduce it. DR-084 is not started.
+
+### Previous focus: Admin indexing operational feedback (DR-055b)
+
 DR-055b [Admin indexing operational feedback](work-items/DR-055b-indexing-feedback.md) is Done by explicit approval
 on existing `main`, 2026-12-02, starting with a clean worktree.
 Fresh source/browser confirms mounted `/admin?tab=0` and English empty-selection feedback in Dutch.
@@ -4615,7 +4644,7 @@ and linked from their registry rows.
 | [DR-082](work-items/DR-082-captain-option-labels.md)                  | Mounted club captain option-label API verification                           | Done    |
 | [DR-083](work-items/DR-083-captain-label-association.md)              | Mounted club captain visible-label association                               | Done    |
 | DR-084                                                                | Admin source Jest unresolved template/style resources with zoneless setup    | Backlog |
-| DR-085                                                                | Admin rendered-copy fixture lacks AuthService token signal for sync child    | Backlog |
+| [DR-085](work-items/DR-085-admin-indexing-test-isolation.md)          | Admin indexing rendered-copy fixture isolation from sync child               | Done    |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md

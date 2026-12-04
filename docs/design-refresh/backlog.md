@@ -5,6 +5,30 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-030 [Shared header overflow](work-items/DR-030-header-overflow.md) is Done by explicit approval
+on existing `main`, 2026-12-04.
+Clean starting worktree. Fresh browser/server bootstrap and root routes confirm all mounted shell consumers.
+Scope only header row wrapping and focused responsive regression checks; preserve all controls, search,
+drawer, account/login behavior, localization and existing styling. No new component abstraction is warranted.
+Acceptance: padded bounds at 320/390/1440px in light/dark, anonymous and authenticated layouts,
+keyboard drawer/account access and relevant Nx lint/build/browser checks. No operational mutations.
+Implemented wrapping/non-shrinking identity and tools, replacing the empty spacer with an auto margin.
+No production TypeScript/SCSS/global-theme changes or extra component abstraction.
+Ten uncached Chromium tests pass; six authenticated home theme/width checks and all six supplied
+feature-route header smokes pass. Drawer/account keyboard open, Escape and restored focus pass.
+Component lint passes with 38 existing warnings; final e2e lint has zero warnings/errors.
+Production app build and 29 dependency tasks pass with the existing 1.60MB initial-bundle warning.
+Not verified: exhaustive focus/contrast, other languages/browsers, full permission matrix, admin UI,
+full legacy/component suites and exhaustive SSR/hydration. Existing transition errors remain out of scope.
+User selected `Approve DR-030 with documented limits and commit`, and `Nothing else`.
+Approval accepts the disclosed limits; unchecked criteria remain unchecked, not represented as passed.
+Required pre-commit workspace lint: 22 of 34 projects pass; 12 reproduce existing dependency-check errors.
+Only the four scoped DR-030 files are approved for commit on existing `main`; no push or second slice.
+Exact next invocation: separately scope DR-031 focused FloatLabel contrast using fresh mounted consumers
+and native PrimeNG evidence. No Ready item is silently promoted in this invocation.
+
+### Previous focus: Model-backed builder tests (DR-086f)
+
 DR-086f [Model-backed sub-event and survey tests](work-items/DR-086f-sub-event-data-boundary.md) is Done by explicit approval
 on existing `main`, 2026-12-04. The initially staged lockfile was not edited or staged by this slice;
 at final inspection it matches HEAD and no longer appears in the worktree status. Branch/HEAD are unchanged.
@@ -4812,7 +4836,7 @@ and linked from their registry rows.
 | [DR-029m](work-items/DR-029m-unused-pair-value.md)                    | Recheck and retire only unmatched global pair-value rule after DR-029l       | Done    |
 | [DR-029n](work-items/DR-029n-toolbar-region-verification.md)          | Verify unmatched Toolbar center/end consumers after DR-029m                  | Done    |
 | [DR-029o](work-items/DR-029o-unused-toolbar-regions.md)               | Retire only unmatched Toolbar center/end overrides after approved DR-029n    | Done    |
-| DR-030                                                                | Shared header overflow at 320px                                              | Backlog |
+| [DR-030](work-items/DR-030-header-overflow.md)                        | Shared header overflow at 320px                                              | Done    |
 | DR-031                                                                | Native FloatLabel focused-label contrast audit                               | Backlog |
 | DR-032                                                                | Native Checkbox and secondary Button contrast audit                          | Backlog |
 | DR-033                                                                | Native Button contrast and Tooltip association audit                         | Backlog |

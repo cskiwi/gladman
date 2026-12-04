@@ -1,13 +1,16 @@
 <div class="g-shell min-h-screen text-color">
   <header class="g-topbar sticky top-0 z-50 border-b border-surface">
-    <div class="g-topbar__inner flex items-center gap-4 min-h-16 px-4 md:px-6 max-w-[1440px] mx-auto">
+    <div class="g-topbar__inner flex flex-wrap items-center gap-4 min-h-16 px-4 py-2 md:px-6 md:py-0 max-w-[1440px] mx-auto">
       @if (!isDesktop) {
         <button type="button" class="g-icon-button" (click)="toggleSidebar()" [attr.aria-label]="'all.navigation.openMenu' | translate">
           <i class="pi pi-bars"></i>
         </button>
       }
 
-      <a class="g-logo flex items-center gap-2.5 no-underline cursor-pointer font-bold text-lg tracking-wide text-color" [routerLink]="['/']">
+      <a
+        class="g-logo flex shrink-0 items-center gap-2.5 no-underline cursor-pointer font-bold text-lg tracking-wide text-color"
+        [routerLink]="['/']"
+      >
         <span class="g-logo__mark" aria-hidden="true"></span>
         <span>GLADMAN</span>
       </a>
@@ -35,9 +38,7 @@
         </nav>
       }
 
-      <div class="flex-1"></div>
-
-      <div class="g-topbar__tools flex items-center gap-1">
+      <div class="g-topbar__tools flex shrink-0 items-center gap-1 ml-auto">
         @if (isDesktop) {
           <app-search />
         }

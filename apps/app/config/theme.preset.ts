@@ -246,6 +246,14 @@ export const BadmanPreset = definePreset(Aura, {
     // Keep secondary actions neutral, with legible labels in every state.
     button: {
       colorScheme: {
+        light: {
+          outlined: {
+            secondary: {
+              color: '{text.color}',
+              borderColor: '{text.muted.color}',
+            },
+          },
+        },
         dark: {
           root: {
             secondary: {
@@ -267,7 +275,7 @@ export const BadmanPreset = definePreset(Aura, {
           outlined: {
             secondary: {
               color: '{text.color}',
-              borderColor: '{surface.400}',
+              borderColor: '{text.muted.color}',
               hoverBackground: '{surface.100}',
               activeBackground: '{surface.200}',
             },

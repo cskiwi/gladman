@@ -5,6 +5,35 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-032b [Outlined secondary Button contrast](work-items/DR-032b-outlined-secondary-buttons.md) is Done by explicit approval
+on existing `main`, 2026-12-04, starting with a clean worktree.
+Fresh source and the supplied assembly route confirm native outlined secondary Cancel/Download/save-menu consumers.
+Scope default/hover/pressed/focused text, boundaries and focus through native shared-preset tokens and existing tests.
+Verify both themes at 320px/1440px with synthetic reads only; do not submit, download, save or run assembly operations.
+Preserve all page markup/logic, dimensions, routes, permissions and localization.
+No smart/dumb extraction: native Buttons already share the preset styling mechanism.
+Exclude filled/text secondary Buttons, other severities, primary palette, Checkbox states and operational writes.
+Baseline: light boundaries fail 1.13-1.23:1 and pressed label fails 4.46:1; dark pressed boundary fails 2.43:1.
+Only light outlined-secondary text and both themes' outlined-secondary borders change to existing semantic tokens.
+After: light text minimum 18.20:1, boundary minimum 4.46:1; dark text minimum 9.40:1, boundary minimum 5.06:1.
+Unchanged native keyboard rings pass 8.46:1 light / 9.04:1 dark; historical dark focus failure is not reproduced.
+All six uncached Chromium cases pass, including original Checkbox checks and eight Button theme/width/consumer cases.
+Both affected lint tasks execute with zero warnings/errors; production build passes with 29 cached dependencies.
+Existing 1.60MB/CommonJS/dynamic-import warnings remain. Inspected live assembly screenshots in both themes at both widths.
+Save-menu Enter/Escape/focus return pass in both themes at 1440px; no menu action or operation is selected.
+Not run: other browsers, screen reader, mounted English/French, complete permission/shared-consumer/state matrices,
+other Button variants, operational workflows, legacy suites and exhaustive SSR/hydration.
+Unrelated creation Cancel route mismatch is recorded separately as DR-087, not fixed here.
+User selected `Approve DR-032b with documented limits and commit`, and `Nothing else`.
+Approval accepts those limits; unchecked criteria remain unchecked, not represented as passed.
+Required pre-commit workspace lint: 22 of 34 projects pass from cache; 12 reproduce prior dependency-check failures.
+Affected app/e2e lint remains green. No unrelated fixes; backlog table alignment changes are formatter-only.
+Commit only its four approved implementation/test/handoff files on existing `main`, no push.
+Parent DR-032 stays open. Exact next invocation: separately scope filled/text secondary Button contrast as the
+next child using fresh mounted consumers; do not start it here.
+
+### Previous focus: Unchecked Checkbox boundaries (DR-032a)
+
 DR-032a [Unchecked Checkbox boundaries](work-items/DR-032a-checkbox-boundaries.md) is Done by explicit approval
 on existing `main`, 2026-12-04, starting with a clean worktree.
 Parent DR-032 remains open for secondary Buttons and remaining Checkbox-state contrast work.
@@ -4899,8 +4928,9 @@ and linked from their registry rows.
 | [DR-029o](work-items/DR-029o-unused-toolbar-regions.md)               | Retire only unmatched Toolbar center/end overrides after approved DR-029n    | Done        |
 | [DR-030](work-items/DR-030-header-overflow.md)                        | Shared header overflow at 320px                                              | Done        |
 | [DR-031](work-items/DR-031-floatlabel-contrast.md)                    | Native FloatLabel focused-label contrast audit                               | Done        |
-| DR-032                                                                | Native Checkbox and secondary Button contrast audit; child a Done            | In progress |
+| DR-032                                                                | Native Checkbox and secondary Button contrast audit; children a-b Done       | In progress |
 | [DR-032a](work-items/DR-032a-checkbox-boundaries.md)                  | Unchecked native Checkbox boundaries                                         | Done        |
+| [DR-032b](work-items/DR-032b-outlined-secondary-buttons.md)           | Native outlined secondary Button text, boundaries and focus                  | Done        |
 | DR-033                                                                | Native Button contrast and Tooltip association audit                         | Backlog     |
 | DR-034                                                                | Native Message severity text contrast audit                                  | Backlog     |
 | DR-035                                                                | Native Fieldset descendant tab-stop restoration audit                        | Backlog     |
@@ -4965,12 +4995,22 @@ and linked from their registry rows.
 | [DR-086d](work-items/DR-086d-import-survey-fixture-isolation.md)      | Import-survey fixtures; approach corrected by DR-086f                        | Done        |
 | [DR-086e](work-items/DR-086e-edit-survey-data-boundary.md)            | Edit-survey fixtures; approach corrected by DR-086f                          | Done        |
 | [DR-086f](work-items/DR-086f-sub-event-data-boundary.md)              | Model-backed sub-event and survey tests; child of DR-086                     | Done        |
+| DR-087                                                                | Reproduce tournament creation Cancel club-route mismatch                     | Backlog     |
 
 [dr-017i]: work-items/DR-017i-assembly-partner-combinations.md
 [dr-017j]: work-items/DR-017j-assembly-player-searches.md
 [dr-017k]: work-items/DR-017k-assembly-player-summaries.md
 
 ## App and shared surfaces
+
+### DR-087: Tournament creation Cancel club-route mismatch
+
+- DR-032b source inspection confirms the mounted creation form's Cancel handler navigates to `/club/:clubId`;
+  root routes mount the club feature at `/clubs`, not `/club`.
+- Reproduce navigation with safe synthetic reads before diagnosing or changing the route.
+  No Cancel navigation was activated in DR-032b; no runtime-failure claim is made from source alone.
+- Scope separately to preserving the intended return destination and focused regression coverage.
+  Do not submit a tournament, alter unrelated routes or expand the shared contrast slice.
 
 ### DR-079: Mounted club add-member dialog missing footer actions
 

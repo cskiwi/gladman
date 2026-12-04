@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-async function checkboxContrast(box: Locator) {
+async function controlContrast(box: Locator) {
   await box.evaluate(async (element) => {
     getComputedStyle(element).getPropertyValue('border-top-color');
     await Promise.all(element.getAnimations().map((animation) => animation.finished));
@@ -40,6 +40,7 @@ async function checkboxContrast(box: Locator) {
     const style = getComputedStyle(element);
     const inside = [...backgrounds, style.backgroundColor];
     return {
+      text: ratio(pixel([...inside, style.color]), pixel(inside)),
       inside: ratio(pixel([...inside, style.borderTopColor]), pixel(inside)),
       outside: ratio(pixel([...backgrounds, style.borderTopColor]), pixel(backgrounds)),
       focus: ratio(pixel([...backgrounds, style.outlineColor]), pixel(backgrounds)),
@@ -53,7 +54,7 @@ async function checkboxContrast(box: Locator) {
 async function checkBoundaries(control: Locator, page: Page) {
   const box = control.locator('..').locator('.p-checkbox-box');
   await page.mouse.move(0, 0);
-  const normal = await checkboxContrast(box);
+  const normal = await controlContrast(box);
   const expectedBorder = await box.evaluate((element) => {
     const token = document.documentElement.classList.contains('dark-theme') ? '--p-form-field-border-color' : '--p-text-muted-color';
     return getComputedStyle(element).getPropertyValue(token).trim();
@@ -63,7 +64,7 @@ async function checkBoundaries(control: Locator, page: Page) {
   expect(normal.inside).toBeGreaterThanOrEqual(3);
   expect(normal.outside).toBeGreaterThanOrEqual(3);
   await control.hover();
-  const hover = await checkboxContrast(box);
+  const hover = await controlContrast(box);
   console.log('Unchecked hover', hover);
   expect(hover.inside).toBeGreaterThanOrEqual(3);
   expect(hover.outside).toBeGreaterThanOrEqual(3);
@@ -74,11 +75,57 @@ async function checkBoundaries(control: Locator, page: Page) {
   await expect(control).toBeFocused();
   await expect(box).toHaveCSS('outline-style', 'solid');
   await expect(box).toHaveCSS('outline-width', '1px');
-  const focus = await checkboxContrast(box);
+  const focus = await controlContrast(box);
   console.log('Unchecked keyboard focus', focus);
   expect(focus.inside).toBeGreaterThanOrEqual(3);
   expect(focus.outside).toBeGreaterThanOrEqual(3);
   expect(focus.focus).toBeGreaterThanOrEqual(3);
+}
+
+async function checkOutlinedButton(button: Locator, page: Page, width: number) {
+  const url = page.url();
+  await expect(button).toHaveAccessibleName(/\S/);
+  await expect(button).toBeEnabled();
+  await page.locator('h1').click();
+  await button.scrollIntoViewIfNeeded();
+  const bounds = await button.evaluate((element) => {
+    const { left, right } = element.getBoundingClientRect();
+    return { left, right };
+  });
+  expect(bounds.left).toBeGreaterThanOrEqual(0);
+  expect(bounds.right).toBeLessThanOrEqual(width);
+
+  const checkState = async (state: string) => {
+    const contrast = await controlContrast(button);
+    console.log(`Outlined secondary ${state}`, contrast);
+    expect.soft(contrast.text, `${state} label`).toBeGreaterThanOrEqual(4.5);
+    expect.soft(contrast.inside, `${state} inner boundary`).toBeGreaterThanOrEqual(3);
+    expect.soft(contrast.outside, `${state} outer boundary`).toBeGreaterThanOrEqual(3);
+    return contrast;
+  };
+  await page.mouse.move(0, 0);
+  await checkState('default');
+  await button.hover();
+  await checkState('hover');
+  await page.mouse.down();
+  try {
+    await expect(button).toHaveJSProperty('type', 'button');
+    expect(await button.evaluate((element) => element.matches(':active'))).toBe(true);
+    await checkState('pressed');
+  } finally {
+    // Release outside the button so no download, submission or navigation is activated.
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+  await button.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveCSS('outline-style', 'solid');
+  await expect(button).toHaveCSS('outline-width', '1px');
+  const focus = await checkState('keyboard focus');
+  expect.soft(focus.focus, 'keyboard outline').toBeGreaterThanOrEqual(3);
+  await expect(page).toHaveURL(url);
 }
 
 for (const theme of ['light', 'dark'] as const) {
@@ -86,7 +133,7 @@ for (const theme of ['light', 'dark'] as const) {
     test.describe(`native Checkbox at ${width}px in ${theme}`, () => {
       test.use({ viewport: { width, height: 900 }, colorScheme: theme });
 
-      test('creation form preserves native states with visible unchecked boundaries', async ({ page }) => {
+      test('creation form preserves native Checkbox and outlined secondary Button contrast', async ({ page }) => {
         const unexpectedOperations: string[] = [];
         await page.route('**/graphql', async (route) => {
           const operation = route.request().postDataJSON().operationName;
@@ -127,6 +174,7 @@ for (const theme of ['light', 'dark'] as const) {
         });
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+        await checkOutlinedButton(page.locator('form button.p-button-secondary'), page, width);
         await expect(page.locator('button[type="submit"]')).toBeDisabled();
         expect(unexpectedOperations).toEqual([]);
       });
@@ -136,7 +184,7 @@ for (const theme of ['light', 'dark'] as const) {
   test.describe(`native Checkbox assembly consumer in ${theme}`, () => {
     test.use({ viewport: { width: 1440, height: 900 }, colorScheme: theme });
 
-    test('select-all preserves unchecked boundaries and its responsive branch', async ({ page }) => {
+    test('assembly preserves native Checkbox and outlined secondary Button contrast', async ({ page }) => {
       const unexpectedOperations: string[] = [];
       await page.route('**/graphql', async (route) => {
         const operation = route.request().postDataJSON().operationName;
@@ -178,8 +226,11 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(control).toHaveAccessibleName(/\S/);
       await expect.poll(() => page.locator('html').evaluate((element) => element.classList.contains('dark-theme'))).toBe(theme === 'dark');
       await checkBoundaries(control, page);
+      const download = page.locator('app-page-assembly > p-card button.p-button-secondary').first();
+      await checkOutlinedButton(download, page, 1440);
       await page.setViewportSize({ width: 320, height: 900 });
       await expect(page.locator('p-checkbox')).toHaveCount(0);
+      await checkOutlinedButton(download, page, 320);
       expect(unexpectedOperations).toEqual([]);
     });
   });

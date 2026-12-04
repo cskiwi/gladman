@@ -201,6 +201,21 @@ export const BadmanPreset = definePreset(Aura, {
   // background/border, which in our inverted dark.surface scale is
   // the LIGHTEST color. Remap it to the dark end of the scale.
   components: {
+    floatlabel: {
+      colorScheme: {
+        light: {
+          root: {
+            focusColor: '{text.color}',
+          },
+        },
+        // Otherwise the component's new light branch also becomes its dark fallback.
+        dark: {
+          root: {
+            focusColor: '{form.field.float.label.focus.color}',
+          },
+        },
+      },
+    },
     card: {
       css: ({ dt }) => `
         @layer theme {

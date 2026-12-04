@@ -5,6 +5,35 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
+DR-031 [Focused FloatLabel contrast](work-items/DR-031-floatlabel-contrast.md) is Review
+on existing `main`, 2026-12-04, starting with a clean worktree.
+Fresh mounted source and the supplied assembly route confirm all four remaining FloatLabel declarations:
+captain/add-player AutoCompletes, time-range Select and conditional weeks InputText.
+Scope native focused-label contrast in the shared preset and focused browser regression coverage only.
+Preserve primary palette, other components/states, page markup/styles, forms, routes and permissions.
+No smart/dumb extraction is warranted: assembly already shares its captain/add-player templates.
+Generation fields are existing desktop-only consumers; narrow checks cover the two mounted AutoCompletes.
+Fresh light baseline reproduces 2.66:1. Native FloatLabel light focus now uses semantic text, 19.87:1.
+Explicit dark token preserves the native mapping, measured 9.04:1 against its actual on-label background.
+A provisional light-only token also inherited into dark; caught and corrected before handoff.
+Twelve live field/theme/width measurements pass contrast and bounds; all four final uncached Chromium
+cases pass, including semantic-color preservation, labels, keyboard time-range, editable weeks and focus.
+Both affected projects lint with zero warnings/errors. Production app build passes with 29 cached
+dependency tasks; existing 1.60MB bundle/CommonJS/dependency dynamic-import warnings remain.
+Inspected light/dark screenshots at 320/1440px; no page markup/SCSS/logic/dependency changes or new abstraction.
+Not run: other browsers, screen reader, mounted English/French, full permission/state matrices,
+invalid/disabled FloatLabels, suggestion selection, legacy suites and exhaustive SSR/hydration.
+Exact next action: obtain DR-031 visual approval or adjustments with those disclosed limits, record approval
+and commit only its preset/spec/brief/backlog files on existing `main`. No commit or push yet.
+Do not begin DR-032 until this slice is approved and complete; scope it afresh in a later invocation.
+Review continuation on 2026-12-04 preserved the four existing uncommitted slice files on `main`.
+Fresh source confirms the same four FloatLabels; all four uncached Chromium cases pass again (16.1 seconds).
+Both affected lint targets pass from cache; all four scoped files format unchanged and whitespace checks pass.
+Prior production-build and full visual-matrix results above were not rerun in this continuation.
+The supplied live assembly route is open for review; required user approval remains outstanding.
+
+### Previous focus: Shared header overflow (DR-030)
+
 DR-030 [Shared header overflow](work-items/DR-030-header-overflow.md) is Done by explicit approval
 on existing `main`, 2026-12-04.
 Clean starting worktree. Fresh browser/server bootstrap and root routes confirm all mounted shell consumers.
@@ -4837,7 +4866,7 @@ and linked from their registry rows.
 | [DR-029n](work-items/DR-029n-toolbar-region-verification.md)          | Verify unmatched Toolbar center/end consumers after DR-029m                  | Done    |
 | [DR-029o](work-items/DR-029o-unused-toolbar-regions.md)               | Retire only unmatched Toolbar center/end overrides after approved DR-029n    | Done    |
 | [DR-030](work-items/DR-030-header-overflow.md)                        | Shared header overflow at 320px                                              | Done    |
-| DR-031                                                                | Native FloatLabel focused-label contrast audit                               | Backlog |
+| [DR-031](work-items/DR-031-floatlabel-contrast.md)                    | Native FloatLabel focused-label contrast audit                               | Review  |
 | DR-032                                                                | Native Checkbox and secondary Button contrast audit                          | Backlog |
 | DR-033                                                                | Native Button contrast and Tooltip association audit                         | Backlog |
 | DR-034                                                                | Native Message severity text contrast audit                                  | Backlog |

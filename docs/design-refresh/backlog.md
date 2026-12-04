@@ -5,7 +5,7 @@ description: 'Persistent status registry and frontend area inventory for the inc
 
 ## Current focus
 
-DR-031 [Focused FloatLabel contrast](work-items/DR-031-floatlabel-contrast.md) is Review
+DR-031 [Focused FloatLabel contrast](work-items/DR-031-floatlabel-contrast.md) is Done by explicit approval
 on existing `main`, 2026-12-04, starting with a clean worktree.
 Fresh mounted source and the supplied assembly route confirm all four remaining FloatLabel declarations:
 captain/add-player AutoCompletes, time-range Select and conditional weeks InputText.
@@ -23,14 +23,17 @@ dependency tasks; existing 1.60MB bundle/CommonJS/dependency dynamic-import warn
 Inspected light/dark screenshots at 320/1440px; no page markup/SCSS/logic/dependency changes or new abstraction.
 Not run: other browsers, screen reader, mounted English/French, full permission/state matrices,
 invalid/disabled FloatLabels, suggestion selection, legacy suites and exhaustive SSR/hydration.
-Exact next action: obtain DR-031 visual approval or adjustments with those disclosed limits, record approval
-and commit only its preset/spec/brief/backlog files on existing `main`. No commit or push yet.
-Do not begin DR-032 until this slice is approved and complete; scope it afresh in a later invocation.
+User approved DR-031 with the documented limits and confirmed already committing and pushing the implementation.
+Local commit `b2effab7` contains the preset, browser spec and both handoff documents.
+This follow-up commits only approval/status documentation on existing `main`; no application changes or push.
+Unchecked verification limits remain unchecked; approval does not claim unperformed checks passed.
+Exact next invocation: separately scope DR-032 using fresh mounted consumers and native PrimeNG evidence.
+Do not begin a second slice in this invocation.
 Review continuation on 2026-12-04 preserved the four existing uncommitted slice files on `main`.
 Fresh source confirms the same four FloatLabels; all four uncached Chromium cases pass again (16.1 seconds).
 Both affected lint targets pass from cache; all four scoped files format unchanged and whitespace checks pass.
 Prior production-build and full visual-matrix results above were not rerun in this continuation.
-The supplied live assembly route is open for review; required user approval remains outstanding.
+The supplied live assembly route is open; user approval subsequently completed this slice with the disclosed limits.
 
 ### Previous focus: Shared header overflow (DR-030)
 
@@ -4866,7 +4869,7 @@ and linked from their registry rows.
 | [DR-029n](work-items/DR-029n-toolbar-region-verification.md)          | Verify unmatched Toolbar center/end consumers after DR-029m                  | Done    |
 | [DR-029o](work-items/DR-029o-unused-toolbar-regions.md)               | Retire only unmatched Toolbar center/end overrides after approved DR-029n    | Done    |
 | [DR-030](work-items/DR-030-header-overflow.md)                        | Shared header overflow at 320px                                              | Done    |
-| [DR-031](work-items/DR-031-floatlabel-contrast.md)                    | Native FloatLabel focused-label contrast audit                               | Review  |
+| [DR-031](work-items/DR-031-floatlabel-contrast.md)                    | Native FloatLabel focused-label contrast audit                               | Done    |
 | DR-032                                                                | Native Checkbox and secondary Button contrast audit                          | Backlog |
 | DR-033                                                                | Native Button contrast and Tooltip association audit                         | Backlog |
 | DR-034                                                                | Native Message severity text contrast audit                                  | Backlog |

@@ -64,7 +64,7 @@ description: 'Audit mounted FloatLabel consumers and correct focused-label contr
 - [x] Zero new authored palette colors, utilities, CSS/SCSS, inline styles or pt/dt bindings.
 - [x] Focused existing Nx lint/build/browser checks pass; exact results are recorded.
 - [ ] Exhaustive screen-reader, localization, permission and SSR/hydration checks.
-- [ ] Required user visual review passes.
+- [x] User approves completion with the disclosed verification limits (2026-12-04).
 
 ## Evidence and handoff
 
@@ -124,7 +124,7 @@ description: 'Audit mounted FloatLabel consumers and correct focused-label contr
   Native semantic-token configuration is the shared styling mechanism, not a new wrapper or smart/dumb split.
 - Discoveries: desktop-only generation fields are existing behavior, not a new backlog item.
   Other native control contrast work remains in DR-032/DR-033; do not expand this slice.
-- Exceptions: none. Required user visual review remains outstanding; no approval, commit or push yet.
+- Exceptions: no styling exception. User subsequently approved completion with the verification limits below.
 - Review continuation, 2026-12-04: existing `main` contains exactly the four uncommitted slice files above;
   preserved their implementation without application edits or starting another slice. Fresh source search
   confirms the same four FloatLabel declarations. The recorded Prettier command reports all four unchanged;
@@ -135,8 +135,13 @@ description: 'Audit mounted FloatLabel consumers and correct focused-label contr
   A first screenshot selector matched multiple regions; the specific captain region succeeds.
   The previously recorded transition-aborted console error recurs; no clean-console claim.
   Other-browser, screen-reader, localization, permission/state and SSR/hydration limits remain unchanged.
-  User visual approval is still required; status remains Review, with no commit or push.
-- Exact next action: review DR-031 on assembly and approve or request adjustments. Approval may accept the
-  explicitly unchecked verification limits; do not mark those checks passed. After approval, record it,
-  reconcile status and create only the four-file scoped Conventional Commit on existing `main`.
-  Only after DR-031 is complete should a new invocation scope DR-032 using fresh mounted consumers.
+  At that point user visual approval was still required and status remained Review.
+- Approval, 2026-12-04: user selected `Approve DR-031 with documented limits and commit`, then clarified
+  that they had already committed and pushed the implementation and requested only the backlog update and commit.
+  Fresh local status is clean and commit `b2effab7` contains all four slice files.
+  Record approval and reconcile the backlog plus this directly related brief only; no application edits or push.
+  Completion accepts the recorded other-browser, screen-reader, localization, permission/state and SSR/hydration
+  limits; unchecked criteria remain unchecked, not represented as passed.
+  This documentation-only follow-up needs no additional application lint/build/test run.
+- Exact next action: commit only this approval/status handoff on existing `main`. In a later invocation,
+  separately scope DR-032 using fresh mounted consumers and native PrimeNG evidence; do not start it here.

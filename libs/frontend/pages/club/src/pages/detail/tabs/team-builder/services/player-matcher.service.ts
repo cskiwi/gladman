@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import type { Player, RankingLastPlace } from '@app/models';
+import type { Player } from '@app/models';
 import { Apollo, gql } from 'apollo-angular';
 import { lastValueFrom } from 'rxjs';
 import { SurveyResponse } from '../types/survey-response';
@@ -27,15 +27,9 @@ const OPTIONAL_NAME_PARTS = new Set([
   'della',
 ]);
 
-/** Player data available from survey matching queries, without backend entity behavior. */
-export interface SurveyPlayer
-  extends Pick<Player, 'id' | 'fullName' | 'firstName' | 'lastName'>, Partial<Pick<Player, 'memberId' | 'gender' | 'slug'>> {
-  rankingLastPlaces?: Pick<RankingLastPlace, 'id' | 'single' | 'double' | 'mix'>[];
-}
-
 export interface MatchResult {
   survey: SurveyResponse;
-  player: SurveyPlayer | null;
+  player: Player | null;
   confidence: 'high' | 'medium' | 'low' | 'none';
   editing?: boolean;
   createNew?: boolean;
@@ -70,7 +64,7 @@ export class PlayerMatcherService {
    * Match survey responses to players. First tries to match against club players,
    * then falls back to the global search API for unmatched responses.
    */
-  async matchPlayers(responses: SurveyResponse[], systemId: string, clubPlayers: SurveyPlayer[]): Promise<MatchResult[]> {
+  async matchPlayers(responses: SurveyResponse[], systemId: string, clubPlayers: Player[]): Promise<MatchResult[]> {
     const results: MatchResult[] = [];
 
     // First pass: match against club players locally
@@ -127,7 +121,7 @@ export class PlayerMatcherService {
    * Search for players by name. First filters club players locally,
    * then appends results from the global search API (excluding duplicates).
    */
-  async searchPlayerByName(query: string, clubPlayers: SurveyPlayer[]): Promise<SurveyPlayer[]> {
+  async searchPlayerByName(query: string, clubPlayers: Player[]): Promise<Player[]> {
     if (!query || query.length < 2) return [];
 
     const normalizedQuery = query.toLowerCase();
@@ -151,12 +145,15 @@ export class PlayerMatcherService {
       const clubIds = new Set(clubMatches.map((p) => p.id));
       const globalMatches = searchResults
         .filter((r) => !clubIds.has(r.hit.objectID))
-        .map((r): SurveyPlayer => ({
-          id: r.hit.objectID,
-          fullName: r.hit.fullName ?? `${r.hit.firstName ?? ''} ${r.hit.lastName ?? ''}`.trim(),
-          firstName: r.hit.firstName ?? '',
-          lastName: r.hit.lastName ?? '',
-        }));
+        .map(
+          (r) =>
+            ({
+              id: r.hit.objectID,
+              fullName: r.hit.fullName ?? `${r.hit.firstName ?? ''} ${r.hit.lastName ?? ''}`.trim(),
+              firstName: r.hit.firstName ?? '',
+              lastName: r.hit.lastName ?? '',
+            }) as Player,
+        );
 
       return [...clubMatches, ...globalMatches];
     } catch {
@@ -164,7 +161,7 @@ export class PlayerMatcherService {
     }
   }
 
-  private matchAgainstClubPlayers(survey: SurveyResponse, clubPlayers: SurveyPlayer[]): MatchResult {
+  private matchAgainstClubPlayers(survey: SurveyResponse, clubPlayers: Player[]): MatchResult {
     const exactNameMatch = this.findExactNameMatch(survey.fullName, clubPlayers);
     if (exactNameMatch) {
       return { survey, player: exactNameMatch, confidence: 'high' };
@@ -179,7 +176,7 @@ export class PlayerMatcherService {
       return { survey, player: null, confidence: 'none' };
     }
 
-    let bestMatch: SurveyPlayer | null = null;
+    let bestMatch: Player | null = null;
     let bestConfidence: 'high' | 'medium' | 'low' | 'none' = 'none';
 
     for (const player of clubPlayers) {
@@ -205,7 +202,7 @@ export class PlayerMatcherService {
     return { survey, player: null, confidence: 'none' };
   }
 
-  private findExactNameMatch(surveyName: string, clubPlayers: SurveyPlayer[]): SurveyPlayer | null {
+  private findExactNameMatch(surveyName: string, clubPlayers: Player[]): Player | null {
     const normalizedSurveyName = this.normalizeText(surveyName, true);
     if (!normalizedSurveyName) {
       return null;
@@ -214,7 +211,7 @@ export class PlayerMatcherService {
     return clubPlayers.find((player) => this.normalizeText(player.fullName, true) === normalizedSurveyName) ?? null;
   }
 
-  private matchByMemberId(survey: SurveyResponse, clubPlayers: SurveyPlayer[]): SurveyPlayer | null {
+  private matchByMemberId(survey: SurveyResponse, clubPlayers: Player[]): Player | null {
     const surveyIdentifiers = this.getSurveyIdentifiers(survey);
     if (surveyIdentifiers.length === 0) {
       return null;
@@ -247,12 +244,12 @@ export class PlayerMatcherService {
       }
 
       const topHit = searchResults[0].hit;
-      const player: SurveyPlayer = {
+      const player = {
         id: topHit.objectID,
         fullName: topHit.fullName ?? `${topHit.firstName ?? ''} ${topHit.lastName ?? ''}`.trim(),
         firstName: topHit.firstName ?? '',
         lastName: topHit.lastName ?? '',
-      };
+      } as Player;
 
       const confidence = this.calculateConfidence(survey.fullName, player.fullName);
 
@@ -325,10 +322,10 @@ export class PlayerMatcherService {
     return normalized.replace(/[^a-z0-9]/g, '');
   }
 
-  private async fetchPlayersWithRankings(playerIds: string[], systemId: string): Promise<SurveyPlayer[]> {
+  private async fetchPlayersWithRankings(playerIds: string[], systemId: string): Promise<Player[]> {
     try {
       const result = await lastValueFrom(
-        this.apollo.query<{ players: SurveyPlayer[] }>({
+        this.apollo.query<{ players: Player[] }>({
           query: PLAYERS_BY_IDS_QUERY,
           variables: {
             args: {

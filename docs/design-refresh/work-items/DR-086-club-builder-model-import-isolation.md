@@ -12,6 +12,10 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 
 ## Scope
 
+- Corrective scope approved for implementation on 2026-12-04: DR-086f restores existing models,
+  removes DR-086a/b/c model mocks and DR-086d/e/f test-driven types, and fixes club-local Jest ESM loading.
+  This supersedes the earlier exclusions of prior children and Jest configuration for this correction only.
+  Historical child evidence below describes the approach at its original approval, not the current implementation.
 - Project: `frontend-pages-club`; existing test fixtures and explicitly scoped data-boundary repairs.
 - Confirmed mounted consumer: `/clubs/:clubId`, including the permission-gated `team-builder` tab in
   [club detail](../../../libs/frontend/pages/club/src/pages/detail/page-detail.component.html).
@@ -39,7 +43,9 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   preserve upload/retry, row actions, manual selection, exact payloads, cancellation and confidence severities.
 - [DR-086e: Edit-survey dialog data boundary](DR-086e-edit-survey-data-boundary.md):
   preserve editable fields, metadata, identity/rankings, save payloads and cancellation.
-- Remaining two suites need separate bounded scoping: club-team-builder-tab and sub-event-dialog.
+- [DR-086f: Model-backed sub-event and survey tests](DR-086f-sub-event-data-boundary.md):
+  restore actual domain models and fix club-local loading while preserving all behavior/name/ranking regressions.
+- Club-team-builder-tab now executes successfully through DR-086f's loading fix; no additional child is needed.
   Do not assume one fixture repair meets every component's runtime requirements.
 
 ## Acceptance and verification
@@ -51,8 +57,9 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
 - [x] Complete and review DR-086c by explicit approval with disclosed limits.
 - [x] Complete and review DR-086d by explicit approval with disclosed limits.
 - [x] Review DR-086e by explicit approval with its documented verification limits.
-- [ ] Scope, repair and review the remaining mounted-consumer suites.
-- [ ] Full club suite passes with default setup and both Nx/Jest caches disabled.
+- [x] Review DR-086f with its documented verification limits.
+- [x] Scope, repair and review the remaining mounted-consumer suites.
+- [x] Full club suite passes with default setup and both Nx/Jest caches disabled.
 
 ## Evidence and handoff
 
@@ -125,3 +132,41 @@ description: 'Parent tracking bounded repairs of club builder tests importing ba
   Required pre-commit workspace lint: twenty-two of thirty-four projects pass; twelve reproduce recorded
   dependency-check failures. Club lint passes from cache; no unrelated fixes.
   Scoped commit excludes unrelated tournament edits and does not push.
+- DR-086f selected on 2026-12-04 on existing `main`, preserving the unrelated staged lockfile change.
+  Fresh source confirms the permission-gated mounted builder and team-card action opening SubEventDialogComponent.
+  Implemented SubEventChoice as a data-only model projection, type-only import and typed plain fixtures.
+  No model mock, entity cast, markup, runtime control flow or style changes.
+- All three original sub-event tests/assertions remain; concrete division names and supplied-data preservation
+  have explicit evidence. Focused default uncached tests: one suite, three tests pass, 5.024 seconds.
+  Full uncached comparison: fifteen suites pass, one fails imports; all sixty-two executed tests pass.
+  Remaining failure: club-team-builder-tab on the same backend GraphQL ESM import, before assertions.
+- Club lint/build pass: twelve tasks, none cached, thirty-seven existing warnings, zero errors.
+  No full-suite-green or browser validation claim. Inherited visual limits remain unchecked.
+- Exact next action: review/approve DR-086f with disclosed limits before committing.
+  After approval, separately scope club-team-builder-tab with fresh mounted-consumer/runtime evidence.
+  Parent remains open; no second implementation slice started.
+- DR-086f corrective review feedback on 2026-12-04 explicitly requested reverting test-driven data types
+  to existing models, including survey players, and making the tests work with those models.
+  Removed SubEventChoice, SurveyPlayer and EditSurveyPlayer; restored model declarations/fixtures and
+  removed the DR-086a/b/c model mocks. The unrelated pre-existing team-edit mock remains unchanged.
+- Root cause: native ESM Nest dependencies cannot load through the original CommonJS dependency transforms.
+  Club-local Nx command now enables VM modules; node_modules are not transformed, preserving import.meta.url.
+  No global setup/configuration or dependency changes; native model constructors/getters/decorators execute.
+- Final default uncached full suite without shell overrides: sixteen suites, seventy-two tests pass,
+  31.084 seconds. This includes all original sub-event and builder-tab tests and API identity/ranking regressions.
+  The last builder-tab import failure is resolved by the same loading fix; no separate child is required.
+- Final club lint/build: twelve tasks pass, ten cached; club lint/build execute with thirty-seven existing
+  warnings, zero errors. No browser checks or production markup/runtime/style changes.
+- Parent and DR-086f are Review pending approval; full-suite green is now verified, inherited visual limits are not.
+  Exact next action: obtain corrected DR-086f review/approval, then reconcile parent completion and commit only
+  the approved correction/handoff. Next candidate is separately scoping DR-030 header overflow at 320px;
+  no Ready item exists and no second implementation slice has begun.
+- User selected `Approve corrected DR-086f with documented limits and commit`, and `Nothing else`,
+  on 2026-12-04. Approval covers the corrected model-backed approach, absent browser checks, existing
+  lint/ts-jest/Angular warnings and Node's experimental VM-module warning.
+  All required children are now reviewed and default full-suite green is verified; parent DR-086 is Done.
+  Inherited visual limits remain unchecked. Commit only the approved correction/handoff, without pushing.
+  Exact next invocation: separately scope DR-030 shared header overflow at 320px with fresh consumer evidence.
+- Required pre-commit workspace lint on 2026-12-04: twenty-two of thirty-four projects pass;
+  twelve reproduce recorded dependency-check failures. Club lint passes from cache.
+  No unrelated fixes or full-workspace-green claim; approved correction remains scoped to DR-086f.

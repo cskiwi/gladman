@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
+import { Player, RankingLastPlace } from '@app/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import type { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
+import type { TeamBuilderPlayer } from '../../pages/detail/tabs/team-builder/types/team-builder.types';
 import { EditSurveyDialogComponent } from './edit-survey-dialog.component';
-import type { EditSurveyPlayer } from './edit-survey-dialog.component';
 
 describe('EditSurveyDialogComponent', () => {
   const survey: SurveyResponse = {
@@ -34,15 +35,26 @@ describe('EditSurveyDialogComponent', () => {
     matchConfidence: 'medium',
   };
 
-  async function render(existing?: SurveyResponse, overrides: Partial<EditSurveyPlayer> = {}) {
-    const player: EditSurveyPlayer = {
+  async function render(existing?: SurveyResponse, overrides: Partial<TeamBuilderPlayer> = {}) {
+    const { fullName, ...data } = overrides;
+    const player: TeamBuilderPlayer = Object.assign(new Player(), {
       id: 'example-player',
-      fullName: 'Example Player',
       firstName: 'Example',
       lastName: 'Player',
       survey: existing,
-      ...overrides,
-    };
+      membershipType: 'REGULAR' as const,
+      lowPerformance: false,
+      lowPresence: false,
+      performancePercent: 100,
+      presencePercent: 100,
+      isNewPlayer: false,
+      isStopping: false,
+      ...data,
+    });
+    if (fullName !== undefined) {
+      // API responses can supply a display name independently of the model getter.
+      Object.defineProperty(player, 'fullName', { value: fullName, enumerable: true });
+    }
     const close = jest.fn();
     await TestBed.configureTestingModule({
       imports: [EditSurveyDialogComponent, TranslateModule.forRoot()],
@@ -138,10 +150,10 @@ describe('EditSurveyDialogComponent', () => {
     expect(player.survey).toBeUndefined();
   });
 
-  it('renders API display names and rankings without entity behavior and preserves manual matching identity', async () => {
+  it('renders API display names and rankings with model-backed fixtures and preserves manual matching identity', async () => {
     const { element, close, button, player } = await render(undefined, {
       fullName: 'Example API Display Name',
-      rankingLastPlaces: [{ id: 'example-ranking', single: 3, double: 4, mix: 5 }],
+      rankingLastPlaces: [Object.assign(new RankingLastPlace(), { id: 'example-ranking', single: 3, double: 4, mix: 5 })],
     });
     expect(element.querySelector('.font-semibold')?.textContent).toBe('Example API Display Name');
     expect(element.querySelector('[role="img"]')?.textContent?.trim()).toBe('3 - 4 - 5');

@@ -9,20 +9,6 @@ import { TeamBuilderPlayer, TeamBuilderTeam } from '../../pages/detail/tabs/team
 import { BuilderTeamCardComponent } from './builder-team-card.component';
 import { PlayerChipComponent } from './player-chip.component';
 
-// UI fixtures need player names, not backend ORM/GraphQL decorators.
-jest.mock('@app/models', () => ({
-  Player: class {
-    declare firstName: string;
-    declare lastName: string;
-
-    get fullName(): string {
-      return `${this.firstName} ${this.lastName}`;
-    }
-  },
-  Team: class {},
-  CompetitionSubEvent: class {},
-}));
-
 describe('BuilderTeamCardComponent', () => {
   const prefix = 'all.club.teamBuilder.card.';
 

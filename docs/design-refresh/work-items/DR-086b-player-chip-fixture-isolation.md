@@ -5,6 +5,10 @@ description: 'Execute player-chip behavior regressions without importing backend
 
 ## Identity
 
+- Current implementation note, 2026-12-04: [DR-086f](DR-086f-sub-event-data-boundary.md) removes this
+  slice's model mock after explicit user feedback and repairs club-local native ESM model loading.
+  Original approval/evidence below remains historical; chip tests now execute with actual models.
+
 - ID: DR-086b. Authoritative status: [backlog](../backlog.md).
 - Parent: [DR-086](DR-086-club-builder-model-import-isolation.md); prerequisite DR-059 is complete.
 - Selected on 2026-12-02 on existing `main`, starting with a clean worktree.

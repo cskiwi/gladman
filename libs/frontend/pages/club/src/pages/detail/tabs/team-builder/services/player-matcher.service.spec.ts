@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { Player, RankingLastPlace } from '@app/models';
 import { Apollo } from 'apollo-angular';
 import { of } from 'rxjs';
 import { SurveyResponse } from '../types/survey-response';
 import { PlayerMatcherService } from './player-matcher.service';
-import type { SurveyPlayer } from './player-matcher.service';
 
 describe('PlayerMatcherService', () => {
   let service: PlayerMatcherService;
@@ -48,17 +48,21 @@ describe('PlayerMatcherService', () => {
     expect(http.get).not.toHaveBeenCalled();
   });
 
-  it('preserves API display names and hydrated ranking data using plain player objects', async () => {
+  it('preserves API display names and hydrated ranking data with model-backed fixtures', async () => {
     http.get.mockReturnValue(of([{ hit: { objectID: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example P. Player' } }]));
     const suggestions = await service.searchPlayerByName('Example', []);
     expect(suggestions).toEqual([{ id: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example P. Player' }]);
 
-    const hydrated: SurveyPlayer = {
-      ...suggestions[0],
-      gender: 'F',
+    const hydrated = Object.assign(new Player(), {
+      id: 'example-player',
+      firstName: 'Example',
+      lastName: 'Player',
+      gender: 'F' as const,
       slug: 'example-player',
-      rankingLastPlaces: [{ id: 'example-ranking', single: 4, double: 5, mix: 6 }],
-    };
+      rankingLastPlaces: [Object.assign(new RankingLastPlace(), { id: 'example-ranking', single: 4, double: 5, mix: 6 })],
+    });
+    // Preserve the API's supplied display name rather than replacing it with the getter.
+    Object.defineProperty(hydrated, 'fullName', { value: suggestions[0].fullName, enumerable: true });
     apollo.query.mockReturnValue(of({ data: { players: [hydrated] } }));
     const survey = createSurvey('Example P. Player');
     const results = await service.matchPlayers([survey], 'system-id', []);
@@ -71,16 +75,15 @@ describe('PlayerMatcherService', () => {
   });
 });
 
-function createPlayer(id: string, fullName: string): SurveyPlayer {
+function createPlayer(id: string, fullName: string): Player {
   const [firstName, ...rest] = fullName.split(' ');
 
-  return {
+  return Object.assign(new Player(), {
     id,
-    fullName,
     firstName,
     lastName: rest.join(' '),
     rankingLastPlaces: [],
-  };
+  });
 }
 
 function createSurvey(fullName: string): SurveyResponse {

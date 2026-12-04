@@ -5,7 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { ButtonModule } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { CompetitionSubEvent } from '@app/models';
+import type { CompetitionSubEvent } from '@app/models';
 import { TEAM_BUILDER_AUTO_SUB_EVENT } from '../../pages/detail/tabs/team-builder/types/team-builder.types';
 
 interface SubEventGroup {

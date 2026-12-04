@@ -2,20 +2,6 @@ import { CompetitionSubEvent, Player, Team } from '@app/models';
 import { DEFAULT_TEAM_BUILDER_CONFIG, TeamBuilderPlayer, TeamBuilderTeam } from '../types/team-builder.types';
 import { recalculateTeam, validateTeam } from './team-index-calculator';
 
-// Calculator fixtures need player names, not backend ORM/GraphQL decorators.
-jest.mock('@app/models', () => ({
-  Player: class {
-    declare firstName: string;
-    declare lastName: string;
-
-    get fullName(): string {
-      return `${this.firstName} ${this.lastName}`;
-    }
-  },
-  Team: class {},
-  CompetitionSubEvent: class {},
-}));
-
 describe('Team builder validation messages', () => {
   const prefix = 'all.club.teamBuilder.validation.';
 

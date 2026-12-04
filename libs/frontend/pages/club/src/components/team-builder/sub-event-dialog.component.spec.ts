@@ -71,6 +71,9 @@ describe('SubEventDialogComponent', () => {
     expect(radios.every((radio) => radio.labels?.length === 1 && radio.labels[0].textContent?.trim())).toBe(true);
     expect(radios.map((radio) => radio.checked)).toEqual([false, false, true, false]);
     expect([...element.querySelectorAll('h3')].map((heading) => heading.textContent?.trim())).toEqual(['LIGA', 'Other sub-events']);
+    expect(element.querySelector('p')?.textContent).toContain('Second division');
+    expect(element.querySelector('label[for=sub-event-first]')?.textContent).toContain('First division');
+    expect(element.querySelector('label[for=sub-event-second]')?.textContent).toContain('Second division');
     expect(element.querySelector('label[for=sub-event-first]')?.textContent).toContain('0 – 32');
     expect(element.querySelector('label[for=sub-event-unnamed]')?.textContent).toContain('Level ?');
     expect(element.querySelector('label[for=sub-event-unnamed]')?.textContent).toContain('? – ?');
@@ -83,6 +86,15 @@ describe('SubEventDialogComponent', () => {
     action('apply').click();
     expect(close).toHaveBeenCalledWith(first.id);
     expect(options[1].value).toBe(second.id);
+    expect(data.allSubEvents).toEqual([second, first, unnamed]);
+    expect(data.currentSubEvent).toEqual({
+      id: 'second',
+      name: 'Second division',
+      level: 2,
+      maxLevel: 4,
+      minBaseIndex: 20,
+      maxBaseIndex: 52,
+    });
   });
 
   it('supports Auto as the only option when no current division or matching options exist', async () => {

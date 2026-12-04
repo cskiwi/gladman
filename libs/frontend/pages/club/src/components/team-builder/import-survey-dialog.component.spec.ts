@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Player } from '@app/models';
 import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -6,7 +7,7 @@ import { FileUpload } from 'primeng/fileupload';
 import { Tag } from 'primeng/tag';
 import { ExcelParserService } from '../../pages/detail/tabs/team-builder/services/excel-parser.service';
 import { PlayerMatcherService } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
-import type { MatchResult, SurveyPlayer } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
+import type { MatchResult } from '../../pages/detail/tabs/team-builder/services/player-matcher.service';
 import { SurveyResponse } from '../../pages/detail/tabs/team-builder/types/survey-response';
 import { ImportSurveyDialogComponent } from './import-survey-dialog.component';
 
@@ -124,7 +125,7 @@ describe('ImportSurveyDialogComponent', () => {
     fixture.detectChanges();
     const input = element.querySelector<HTMLInputElement>('input[role="combobox"]');
     expect(input?.labels?.[0]?.textContent).toContain(prefix + 'selectPlayer');
-    const player: SurveyPlayer = { id: 'example-player', firstName: 'Example', lastName: 'Player', fullName: 'Example Player' };
+    const player = Object.assign(new Player(), { id: 'example-player', firstName: 'Example', lastName: 'Player' });
     component.onPlayerSelected(results[0], player);
     fixture.detectChanges();
     expect(component.matchedCount).toBe(1);
@@ -155,7 +156,7 @@ describe('ImportSurveyDialogComponent', () => {
     component.matchResults.set(
       (['high', 'medium', 'low'] as const).map((confidence) => ({
         survey: { ...survey },
-        player: { id: `example-${confidence}`, firstName: 'Example', lastName: 'Player', fullName: 'Example Player' },
+        player: Object.assign(new Player(), { id: `example-${confidence}`, firstName: 'Example', lastName: 'Player' }),
         confidence,
       })),
     );

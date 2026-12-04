@@ -201,6 +201,24 @@ export const BadmanPreset = definePreset(Aura, {
   // background/border, which in our inverted dark.surface scale is
   // the LIGHTEST color. Remap it to the dark end of the scale.
   components: {
+    checkbox: {
+      colorScheme: {
+        light: {
+          root: {
+            borderColor: '{text.muted.color}',
+            hoverBorderColor: '{text.hover.muted.color}',
+            focusBorderColor: '{text.muted.color}',
+          },
+        },
+        dark: {
+          root: {
+            borderColor: '{form.field.border.color}',
+            hoverBorderColor: '{form.field.hover.border.color}',
+            focusBorderColor: '{form.field.border.color}',
+          },
+        },
+      },
+    },
     floatlabel: {
       colorScheme: {
         light: {

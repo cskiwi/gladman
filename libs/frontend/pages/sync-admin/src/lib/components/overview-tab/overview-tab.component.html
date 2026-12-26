@@ -52,7 +52,7 @@
 
   <!-- Queue Statistics -->
   <p-panel [header]="'all.sync.dashboard.queue.title' | translate">
-    @if (loadingStats()) {
+    @if (loadingStats() && !queueStats()) {
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         @for (i of [1, 2, 3, 4]; track i) {
           <div class="text-center">
@@ -63,22 +63,20 @@
       </div>
     } @else {
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="text-center">
-          <div class="text-2xl font-bold text-primary">{{ queueStats()?.waiting || 0 }}</div>
-          <div class="text-sm text-muted-color">{{ 'all.sync.dashboard.queue.status.waiting' | translate }}</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold text-primary-emphasis">{{ queueStats()?.active || 0 }}</div>
-          <div class="text-sm text-muted-color">{{ 'all.sync.dashboard.queue.status.active' | translate }}</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold text-color">{{ queueStats()?.completed || 0 }}</div>
-          <div class="text-sm text-muted-color">{{ 'all.sync.dashboard.queue.status.completed' | translate }}</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold text-color-emphasis">{{ queueStats()?.failed || 0 }}</div>
-          <div class="text-sm text-muted-color">{{ 'all.sync.dashboard.queue.status.failed' | translate }}</div>
-        </div>
+        @for (status of statuses; track status) {
+          <button
+            pButton
+            type="button"
+            class="flex-col"
+            [severity]="getJobStatusSeverity(status)"
+            [text]="selectedStatus() !== status"
+            [attr.aria-pressed]="selectedStatus() === status"
+            (click)="toggleStatus(status)"
+          >
+            <strong class="text-2xl">{{ queueStats()?.[status] ?? '—' }}</strong>
+            <span pButtonLabel>{{ 'all.sync.dashboard.queue.status.' + status | translate }}</span>
+          </button>
+        }
       </div>
     }
   </p-panel>
@@ -90,12 +88,12 @@
         pInputText
         type="text"
         [ngModel]="jobSearchQuery()"
-        (ngModelChange)="jobSearchQuery.set($event)"
+        (ngModelChange)="jobSearchQuery.set($event); firstJob.set(0)"
         [placeholder]="'all.sync.dashboard.jobs.search' | translate"
         class="w-full"
       />
     </div>
-    <p-table [value]="displayJobs()" [loading]="loadingJobs()" [paginator]="true" [rows]="20">
+    <p-table [value]="displayJobs()" [loading]="loadingJobs()" [paginator]="true" [rows]="20" [(first)]="firstJob">
       <ng-template #header>
         <tr>
           <th style="width: 3rem"></th>

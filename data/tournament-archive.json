@@ -1,0 +1,4793 @@
+{
+  "calendars": {
+    "2024": [
+      {
+        "eventPath": "/calendarevent/70091/BC-Beaumontois-2024-Jeunes-Veterans",
+        "eventName": "BC Beaumontois 2024 - Jeunes & Vétérans",
+        "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69894/Tournoi-du-Badminton-Leglise-2023",
+        "eventName": "Tournoi du Badminton Léglise 2023",
+        "category": "9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69712/Yonex-BJMC-WL-Zilver",
+        "eventName": "Yonex BJMC W&L; Zilver",
+        "category": "-11 -13 -15",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69711/Internationaal-tornooi-De-Nekker-BC",
+        "eventName": "Internationaal tornooi De Nekker BC",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70092/PERFORMANCE-ESNEUX-34-56-78-910-11-12",
+        "eventName": "PERFORMANCE ESNEUX 3/4 - 5/6 - 7/8 - 9/10 - 11 - 12",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69716/BAF-FERNELMONT-JEUNES-U9-U11-U13-U15-U17",
+        "eventName": "BAF FERNELMONT JEUNES U9 U11 U13 U15 U17",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/70093/De-Bokkerijder-Pelt-Pouletoernooi",
+        "eventName": "De Bokkerijder Pelt Pouletoernooi",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69896/Les-Volants-jeunes-et-veterans",
+        "eventName": "Les Volants jeunes et veterans",
+        "category": "Minibad -11 -13 -15 -17 -19 +35 +40",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69897/52e-Internationaal-toernooi-Koninklijke-Brugse-BC",
+        "eventName": "52e Internationaal toernooi Koninklijke Brugse BC",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69898/Bc-ohey",
+        "eventName": "Bc ohey",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70815/Bierset-Jeunes-veterans-2024",
+        "eventName": "Bierset Jeunes & vétérans 2024",
+        "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69721/MBC-Drop-Internationaal-Jeugdtoernooi-2024",
+        "eventName": "MBC Drop Internationaal Jeugdtoernooi 2024",
+        "category": "-11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69899/29e-Leietornooi-Badmintonclub-LatemDe-Pinte",
+        "eventName": "29e Leietornooi Badmintonclub Latem-De Pinte",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70094/East-Belgian-Cup-Eynatten-2024",
+        "eventName": "East Belgian Cup Eynatten 2024",
+        "category": "3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69900/JetPlume-2024",
+        "eventName": "Jet'Plume 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69723/Tournoi-Nambad-doubles-2024",
+        "eventName": "Tournoi Nambad doubles 2024",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69902/BK-Elite-CB-Elites-2024",
+        "eventName": "BK Elite - CB Elites 2024",
+        "category": "1/2",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69903/Tournoi-de-doubles-en-poules-du-BC-Soignies",
+        "eventName": "Tournoi de doubles en poules du BC Soignies",
+        "category": "7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69908/Charleroi-BC",
+        "eventName": "Charleroi BC",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69904/Internationaal-Pouletornooi-Brasschaat",
+        "eventName": "Internationaal Pouletornooi Brasschaat",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69905/PK-Jeugd-en-Senioren-Limburg-2023",
+        "eventName": "PK Jeugd en Senioren Limburg 2023",
+        "category": "Minibad -11 -13 -15 -17 +35 +40 +45 +50",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69729/Provinciaal-Kampioenschap-PBO-jeugdveteranen-en-Gbadminton",
+        "eventName": "Provinciaal Kampioenschap PBO jeugd/veteranen en G-badminton",
+        "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69907/Provinciale-Kampioenschappen-Jeugd-WVBF",
+        "eventName": "Provinciale Kampioenschappen Jeugd WVBF",
+        "category": "-11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69906/VVBBC-PK-jeugd-en-senioren",
+        "eventName": "VVBBC PK jeugd en senioren",
+        "category": "Minibad -11 -13 -15 -17 -19 +35 +45",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69909/Waremme-Fevrier-2023",
+        "eventName": "Waremme Février 2023",
+        "category": "2 3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70095/42e-Internationaal-De-Dijlevallei-tornooi",
+        "eventName": "42e Internationaal De Dijlevallei tornooi",
+        "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69910/9e-Nationaal-Toernooi-BC-Ombesa-2024",
+        "eventName": "9e Nationaal Toernooi BC Ombesa 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70097/Bertrix-fevrier-2024-5-a-12",
+        "eventName": "Bertrix février 2024 5 à 12",
+        "category": "5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69739/Jodoigne-Jeunes-U11-U13-U15-U17-U19-et-Legendes-V1-V2-V3-2024",
+        "eventName": "Jodoigne Jeunes U11, U13, U15, U17, U19 et Légendes V1, V2, V3 2024",
+        "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/70096/Walhain-2024",
+        "eventName": "Walhain 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69740/YBJM-WVBF",
+        "eventName": "YBJM WVBF",
+        "category": "-11 -13 -15",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69747/BC-Nivellois-National-9-a-12-2024",
+        "eventName": "B.C. Nivellois National 9 à 12 (2024)",
+        "category": "9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69913/Badminton-Buggenhout-tornooi-2024",
+        "eventName": "Badminton Buggenhout tornooi 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69915/Tournoi-BC-Peruwelz-2024",
+        "eventName": "Tournoi BC Peruwelz 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69914/TOURNOI-NATIONAL-DU-COQ-MOSAN",
+        "eventName": "TOURNOI NATIONAL DU COQ MOSAN",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69744/Jeugdtornooi-Tienen-2024",
+        "eventName": "Jeugdtornooi Tienen 2024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69918/20ste-Internationaal-Tornooi-BC-Barloke-2024",
+        "eventName": "20ste Internationaal Tornooi BC Barloke 2024",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69917/33e-Internationaal-tornooi-Badmintonclub-Dibad",
+        "eventName": "33e Internationaal tornooi Badmintonclub Dibad",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69920/NBC-HUY-48eme-Tournoi-de-Mars",
+        "eventName": "NBC HUY - 48eme Tournoi de Mars",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69921/GRACE-JEUNE-11-13-15-17",
+        "eventName": "GRACE JEUNE -11 -13 -15 -17",
+        "category": "-11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69924/BC-LIENNE-78-910-11-12-EN-POULES",
+        "eventName": "BC LIENNE 7/8 - 9/10 - 11 - 12 EN POULES",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69925/La-bourlette-Anderlues",
+        "eventName": "La bourlette Anderlues",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69923/La-Fine-Plume-2024-MontSaintGuilbert",
+        "eventName": "La Fine Plume 2024 Mont-Saint-Guilbert",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69922/Regenboogtornooi-Waregem-9-10-maart-2024",
+        "eventName": "Regenboogtornooi Waregem 9 & 10 maart 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69926/Tournoi-double-Rixensart-BC",
+        "eventName": "Tournoi double Rixensart BC",
+        "category": "7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69928/BC-Challenge-Poule",
+        "eventName": "BC Challenge Poule",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69758/Tournoi-312-BadBastogne",
+        "eventName": "Tournoi 3-12 Bad'Bastogne",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69929/Tournoi-du-BC-Enghien-Silly-majoritairement-en-poules",
+        "eventName": "Tournoi du BC Enghien - Silly (majoritairement en poules)",
+        "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69927/Tournoi-jeune-Rixensart-BC",
+        "eventName": "Tournoi jeune Rixensart BC",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69931/BC-Ecaussinnois-Jeunes-24",
+        "eventName": "BC Ecaussinnois - Jeunes 24",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69934/Internationaal-Poule-Tornooi-Rijkerack-BC",
+        "eventName": "Internationaal Poule Tornooi Rijkerack BC",
+        "category": "3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69933/MBC-Drop-Internationaal-Open-2024",
+        "eventName": "MBC Drop Internationaal Open 2024",
+        "category": "3/4 5/6 7/8 9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69935/Mont-sur-Marchienne-1-a-8",
+        "eventName": "Mont sur Marchienne 1 à 8",
+        "category": "1/2 3/4 5/6 7/8",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69932/BC-Ecaussinnois-Veterans-24",
+        "eventName": "BC Ecaussinnois - Vétérans 24",
+        "category": "+35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69937/Victor-Olve-Tournament",
+        "eventName": "Victor Olve Tournament",
+        "category": "-11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69936/TOURNOI-JEUNES-VETERANS-DU-COQ-MOSAN",
+        "eventName": "TOURNOI JEUNES VETERANS DU COQ MOSAN",
+        "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69940/BABOLAT-BrainelAlleud-BCCM-International-Championship-2024",
+        "eventName": "BABOLAT Braine-l'Alleud (BCCM) International Championship 2024",
+        "category": "2/3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69938/Paastornooi",
+        "eventName": "Paastornooi",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69767/Tournoi-BC-Namur-Mars-2024",
+        "eventName": "Tournoi BC Namur Mars 2024",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69941/BRUSSELS-BADMINTON-CLUB",
+        "eventName": "BRUSSELS BADMINTON CLUB",
+        "category": "Minibad -11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69943/Dropshot-Houthalen",
+        "eventName": "Dropshot Houthalen",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69944/Loverval-Avril-2024-Doubles-en-Poules",
+        "eventName": "Loverval Avril 2024 Doubles en Poules",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69942/Ciney-Jeunes-2024",
+        "eventName": "Ciney Jeunes 2024",
+        "category": "-11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69773/Yonex-Belgian-Junior-Master-Circuit-Brons-Buggenhout-2024",
+        "eventName": "Yonex Belgian Junior Master Circuit Brons Buggenhout 2024",
+        "category": "Minibad -11 -13 -15",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69947/BADSAX-AVRIL-2024",
+        "eventName": "BADSAX AVRIL 2024",
+        "category": "7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69720/BLOCRY-BC-2024",
+        "eventName": "BLOCRY B.C. 2024",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69946/International-Badminton-Tournament-Roeselare-BC",
+        "eventName": "International Badminton Tournament Roeselare BC",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69951/BC-Valeureux-Liegeois-2024",
+        "eventName": "BC Valeureux Liegeois 2024",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69948/ChestroBad-BC-Neufchateau-2024",
+        "eventName": "Chestro'Bad - BC Neufchâteau 2024",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69777/Les-Volants-Frameries-2024",
+        "eventName": "Les Volants Frameries 2024",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69950/Orneau-Bad-Club-Gembloux-2024",
+        "eventName": "Orneau Bad Club Gembloux 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69952/Seniors-Bad79-2024",
+        "eventName": "Seniors Bad79 2024",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69953/Jeugdtornooi-De-Dijlevallei-2024",
+        "eventName": "Jeugdtornooi De Dijlevallei 2024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69782/Plume-Boraine-SaintGhislain",
+        "eventName": "Plume Boraine Saint-Ghislain",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69955/ABCDtoernooi-Lokerse",
+        "eventName": "ABCD-toernooi Lokerse",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69956/BC-La-Hulle-2024Profondeville-34-56-7-8-9-10-11-12-Novices",
+        "eventName": "BC La Hulle 2024-Profondeville 3/4 5/6 7 8 9 10 11 12 Novices",
+        "category": "3/4 5/6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69957/4Ghent-BC-2024-22ste-eendaags-pouletoernooi",
+        "eventName": "4Ghent BC 2024 - 22ste eendaags pouletoernooi",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/70656/BK-Gbadminton-CB-Parabadminton-2024",
+        "eventName": "BK G-badminton - CB Parabadminton 2024",
+        "category": "A B C Rolstoel/Fauteuil roulant",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69786/Python-2024",
+        "eventName": "Python 2024",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69960/BAF-FERNELMONT-TOP-12-34-56-78",
+        "eventName": "BAF FERNELMONT TOP 1/2 - 3/4 - 5/6 - 7/8",
+        "category": "1/2 3/4 5/6 7/8",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69961/BC-Marche-2024-312",
+        "eventName": "BC Marche 2024 3-12",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69787/End-of-Season-Tornooi-Tots",
+        "eventName": "End of Season Tornooi Tots",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69962/ASD-Internationaal-dubbeltoernooi-Izegem-2024",
+        "eventName": "ASD Internationaal dubbeltoernooi Izegem 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69966/BC-Limal-2024",
+        "eventName": "BC Limal 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69963/BC-SaintLeger-2024",
+        "eventName": "BC Saint-Léger 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69792/Manage-2024",
+        "eventName": "Manage 2024",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69965/Orneau-Bad-Club-Gembloux-Jeunes-2024",
+        "eventName": "Orneau Bad Club Gembloux Jeunes 2024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69969/BC-Ecaussinnois-Adultes-23",
+        "eventName": "BC Ecaussinnois - Adultes 23",
+        "category": "5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69968/Ciney-Badminton-2024-3-a-12",
+        "eventName": "Ciney Badminton 2024 (3 à 12)",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69967/IPJO",
+        "eventName": "IPJO",
+        "category": "",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69970/BADCLUB-EGHEZEE-56789101112-EN-POULES",
+        "eventName": "BADCLUB EGHEZEE 5-6-7-8-9-10-11-12 EN POULES",
+        "category": "5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69973/BC-VillersWanze-Mai-2024",
+        "eventName": "B.C. Villers-Wanze Mai 2024",
+        "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69972/Opbad-Internationaal-Tornooi-Edmond-Bauduin",
+        "eventName": "Opbad Internationaal Tornooi Edmond Bauduin",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69974/Tournoi-512-BC-VISE-2024",
+        "eventName": "Tournoi 5-12 BC VISE 2024",
+        "category": "5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69977/CB-Seniors-BK-Senioren-2024",
+        "eventName": "CB Seniors - BK Senioren 2024",
+        "category": "+35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69975/Les-fous-du-volant-thudinien-2023",
+        "eventName": "Les fous du volant thudinien 2023",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69976/Tournoi-de-Seraing-2023",
+        "eventName": "Tournoi de Seraing (2023)",
+        "category": "1/2 3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69978/Jembad-Jeunes-Veterans-2024",
+        "eventName": "Jembad Jeunes & Vétérans (2024)",
+        "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69979/BC-Soignies-juin-2024",
+        "eventName": "BC Soignies - juin 2024",
+        "category": "1/2 3/4 5/6 7/8",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69982/Plume-Volante-2024",
+        "eventName": "Plume Volante 2024",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69980/Tornooi-BC-Beveren-2024",
+        "eventName": "Tornooi BC Beveren 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69981/Waterloo-Juin-2024",
+        "eventName": "Waterloo Juin 2024",
+        "category": "1 2 3 4 5 6 7 8",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/69983/27th-Chocolate-Championship",
+        "eventName": "27th Chocolate Championship",
+        "category": "1/2 3/4 5/6 7/8 9/10 11 12 -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69984/BRUSSELS-BADMINTON-CLUB",
+        "eventName": "BRUSSELS BADMINTON CLUB",
+        "category": "+35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/69985/Tournoi-National-Malmedy-BC-2024",
+        "eventName": "Tournoi National Malmedy BC 2024",
+        "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77055/Summer-Event-2024",
+        "eventName": "Summer Event 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77056/Apres-Conge-tornooi-Plumula-2024",
+        "eventName": "Après Congé tornooi Plumula 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77057/La-Plume-StephanoiseOttignies-2024",
+        "eventName": "La Plume Stéphanoise-Ottignies 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77058/Yonex-Belgian-Junior-Master-Brons-Lokeren-2024",
+        "eventName": "Yonex Belgian Junior Master Brons Lokeren 2024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77060/BC-VillersWanze-2024",
+        "eventName": "B.C. Villers-Wanze 2024",
+        "category": "5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77059/Saint-Job-2024",
+        "eventName": "Saint Job 2024",
+        "category": "1/2 3/4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77061/Yonex-Belgian-International-2024",
+        "eventName": "Yonex Belgian International 2024",
+        "category": "1",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77062/30th-International-Tournament-BC-De-Pluimplukkers",
+        "eventName": "30th International Tournament BC De Pluimplukkers",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77064/Yonex-Belgian-Junior",
+        "eventName": "Yonex Belgian Junior",
+        "category": "1",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77065/BC-Beaumontois-2024",
+        "eventName": "BC Beaumontois 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77063/NBC-Huy-Tournoi-Septembre",
+        "eventName": "NBC Huy - Tournoi Septembre",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77067/17e-Internationaal-Toernooi-BC-Tielt",
+        "eventName": "17e Internationaal Toernooi BC Tielt",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77066/Yonex-BJMC-Zilver-De-Bokkerijder-Pelt-2024",
+        "eventName": "Yonex BJMC Zilver De Bokkerijder Pelt 2024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77068/ATHOIS-LE-VOLANT",
+        "eventName": "ATHOIS LE VOLANT",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77069/Bertrix-septembre-2024-3-a-11",
+        "eventName": "Bertrix septembre 2024 3 à 11",
+        "category": "3/4 5/6 7/8 9/10 11",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77070/30ste-Leietornooi-Badmintonclub-LatemDe-Pinte",
+        "eventName": "30ste Leietornooi Badmintonclub Latem-De Pinte",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77071/BC-Nivellois-National-2-a-11-2024",
+        "eventName": "B.C. Nivellois National 2 à 11 (2024)",
+        "category": "2 3 4 5 6 7 8 9 10 11",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77076/BAF-FERNELMONT-INT-5-6-OCTOBRE-2024",
+        "eventName": "BAF FERNELMONT INT 5 & 6 OCTOBRE 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77072/MontsurMarchienne-RBC-Jeunes-et-Veterans-octobre-2024",
+        "eventName": "Mont-sur-Marchienne RBC - Jeunes et Vétérans - octobre 2024",
+        "category": "-11 -13 -15 -17 +35",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77073/Opbad-Internationaal-Pouletornooi",
+        "eventName": "Opbad Internationaal Pouletornooi",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77075/As-du-Volant-Wellin-2024-7-a-12",
+        "eventName": "As du Volant Wellin 2024 (7 à 12)",
+        "category": "7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77074/Rixensart-BC-Tournoi-Octobre",
+        "eventName": "Rixensart BC Tournoi Octobre",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77077/MontsurMarchienne-RBC-7-a-12-octobre-2024",
+        "eventName": "Mont-sur-Marchienne RBC - 7 à 12 - octobre 2024",
+        "category": "7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77079/Waterloo-Octobre-2024-Adultes-",
+        "eventName": "Waterloo Octobre 2024 Adultes ★★",
+        "category": "9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77078/Yonex-BJMC-brons-Georges-Rogiers-2024",
+        "eventName": "Yonex BJMC brons - Georges Rogiers 2024",
+        "category": "Minibad -11 -13 -15",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77081/In-Flanders-Fields-Tournament-Ieper",
+        "eventName": "In Flanders Fields Tournament Ieper",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77083/JLS-Badminton-Roux",
+        "eventName": "JLS Badminton Roux",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77080/Ros-Beiaardcup-2024",
+        "eventName": "Ros Beiaardcup 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77082/Tournoi-international-Badminton-Club-de-Saive-2024",
+        "eventName": "Tournoi international Badminton Club de Saive 2024",
+        "category": "4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77084/Waterloo-Octobre-2024-Jeunes-",
+        "eventName": "Waterloo Octobre 2024 Jeunes ★",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77085/43e-internationaal-tornooi-DZ99",
+        "eventName": "43e internationaal tornooi DZ99",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77086/Bad-Oupeye-2024",
+        "eventName": "Bad Oupeye 2024",
+        "category": "1/2 3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77087/Tournoi-de-la-Toussaint-Chimay",
+        "eventName": "Tournoi de la Toussaint Chimay",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77088/PK-Antwerpen-Volwassenen-2024",
+        "eventName": "PK Antwerpen Volwassenen 2024",
+        "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77093/Championnats-de-Ligue-Elites",
+        "eventName": "Championnats de Ligue Elites",
+        "category": "1/2 3",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77090/PK-Limburg-2024",
+        "eventName": "PK Limburg 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77089/Provinciaal-Kampioenschap-PBO",
+        "eventName": "Provinciaal Kampioenschap PBO",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77092/Provinciale-Kampioenschappen-WVBF",
+        "eventName": "Provinciale Kampioenschappen WVBF",
+        "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77091/VVBBC-PK-volwassenen",
+        "eventName": "VVBBC PK volwassenen",
+        "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77095/Bacss-International-2024",
+        "eventName": "Bacss International 2024",
+        "category": "4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77097/Tournoi-712-de-doubles-du-BadBastogne",
+        "eventName": "Tournoi 7-12 de doubles du Bad'Bastogne",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77098/Tournoi-jeunes-du-BadBastogne",
+        "eventName": "Tournoi jeunes du Bad'Bastogne",
+        "category": "-11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77096/Yonex-BJMC-Brons",
+        "eventName": "Yonex BJMC Brons",
+        "category": "-11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77099/Jodoigne-2024-3-a-12",
+        "eventName": "Jodoigne 2024 3 à 12",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77100/Loverval-Novembre-2024",
+        "eventName": "Loverval Novembre 2024",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77094/Blauwput-Jeugdtornooi-10112024",
+        "eventName": "Blauwput Jeugdtornooi 10112024",
+        "category": "Minibad -11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77101/BK-Jeugd-CB-Juniors-2024",
+        "eventName": "BK Jeugd - CB Juniors 2024",
+        "category": "-11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77105/BRUSSELS-BADMINTON-CLUB",
+        "eventName": "BRUSSELS BADMINTON CLUB",
+        "category": "6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77104/GRACE-INTERNATIONAL-112",
+        "eventName": "GRACE INTERNATIONAL 1-12",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77102/Internationaal-Tornooi-WitWit-Ronse-2024",
+        "eventName": "Internationaal Tornooi Wit-Wit Ronse 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77103/Sportsa-2024",
+        "eventName": "Sportsa 2024",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77107/BC-K2-2024",
+        "eventName": "BC K2 2024",
+        "category": "5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77106/Waremme-Novembre-2024",
+        "eventName": "Waremme Novembre 2024",
+        "category": "3/4 5/6 7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77109/KRAAINEM-2024",
+        "eventName": "KRAAINEM 2024",
+        "category": "3 4/5 6/7 8/9 10/11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77108/Vlaamse-Kampioenschappen-2024",
+        "eventName": "Vlaamse Kampioenschappen 2024",
+        "category": "1/2 3/4",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77112/Tournoi-jeunes-BC-K2-2024",
+        "eventName": "Tournoi jeunes BC K2 2024",
+        "category": "Minibad -11 -13 -15 -17 -19",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77111/Waremme-Jeunes-et-Veterans-2024",
+        "eventName": "Waremme Jeunes et Vétérans 2024",
+        "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77113/Yonex-Belgian-Junior-Master-Circuit-Brons-Gitse-BC-2024",
+        "eventName": "Yonex Belgian Junior Master Circuit Brons Gitse BC 2024",
+        "category": "Minibad -11 -13 -15",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77114/Badminton-SaintGhislain",
+        "eventName": "Badminton Saint-Ghislain",
+        "category": "1 2 3 4 5 6 7 8",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77115/Tournoi-BC-Namur-decembre-2024",
+        "eventName": "Tournoi BC Namur décembre 2024",
+        "category": "7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77118/BADSAX-DECEMBRE-2024",
+        "eventName": "BADSAX DECEMBRE 2024",
+        "category": "4/5 6/7 8/9",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77116/Herne-2024",
+        "eventName": "Herne 2024",
+        "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77117/TOURNOI-EN-POULES",
+        "eventName": "TOURNOI EN POULES",
+        "category": "7/8 9/10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/83514/CB-Etudiants-BK-Studenten-2024",
+        "eventName": "CB Etudiants - BK Studenten 2024",
+        "category": "1/2/3/4 5/6",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77119/Tournoi-International-Jeunes-Yonex-BJMC",
+        "eventName": "Tournoi International Jeunes Yonex BJMC",
+        "category": "-11 -13 -15 -17",
+        "official": false
+      },
+      {
+        "eventPath": "/calendarevent/77120/Poule-tornooi-De-Mintons",
+        "eventName": "Poule tornooi De Mintons",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77121/Kersttornooi-TORHOUT",
+        "eventName": "Kersttornooi TORHOUT",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77122/Tots-Kersttornooi",
+        "eventName": "Tots Kersttornooi",
+        "category": "3 4 5 6 7 8 9 10 11 12",
+        "official": true
+      },
+      {
+        "eventPath": "/calendarevent/77123/Gullegemse-BC-2024",
+        "eventName": "Gullegemse BC 2024",
+        "category": "3/4 5/6 7/8 9/10 11/12",
+        "official": true
+      }
+    ]
+  },
+  "modernCalendars": {
+    "2026": {
+      "isFinal": false,
+      "tournaments": [
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/02DAFCDA-D862-49E3-ABA1-6459C0DB49CB",
+          "visualCode": "02DAFCDA-D862-49E3-ABA1-6459C0DB49CB",
+          "eventName": "Tournoi international 7-12 de DOUBLES en poules – Léglise 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/93DF96FD-5C27-44AA-AB95-D6B875606EB4",
+          "visualCode": "93DF96FD-5C27-44AA-AB95-D6B875606EB4",
+          "eventName": "BC Valeureux Liégeois jeune D",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6C14D0C4-CC93-47BB-B7A6-C1FEA16576BC",
+          "visualCode": "6C14D0C4-CC93-47BB-B7A6-C1FEA16576BC",
+          "eventName": "Tournoi international Jeunes Débutants et Compétiteurs – Léglise 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/79AB9269-A08D-4E13-B736-3FB27EC5D6CF",
+          "visualCode": "79AB9269-A08D-4E13-B736-3FB27EC5D6CF",
+          "eventName": "De Bokkerijder Internationaal Poule Toernooi 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/5DBCC1C5-6319-4811-AA95-9115CA9FBB94",
+          "visualCode": "5DBCC1C5-6319-4811-AA95-9115CA9FBB94",
+          "eventName": "Tournoi Jeunes D Malmedy BC 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/13AB457A-B155-47D5-AEE0-C900A0A52FF2",
+          "visualCode": "13AB457A-B155-47D5-AEE0-C900A0A52FF2",
+          "eventName": "BAD79 International Jeunes D (2026)",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1A51895B-DC9D-4185-9E86-F97EA77077A8",
+          "visualCode": "1A51895B-DC9D-4185-9E86-F97EA77077A8",
+          "eventName": "54e Internationaal Toernooi Brugse BC",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/71E2F0E5-D3EB-4473-BCA5-AEF06D878125",
+          "visualCode": "71E2F0E5-D3EB-4473-BCA5-AEF06D878125",
+          "eventName": "BC Limal 2026",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/93D52A3E-0C27-4BD4-93D7-566CE0BC3CB4",
+          "visualCode": "93D52A3E-0C27-4BD4-93D7-566CE0BC3CB4",
+          "eventName": "bc ohey 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3B2CB9BE-E8FE-44BB-8542-7E359793D0DA",
+          "visualCode": "3B2CB9BE-E8FE-44BB-8542-7E359793D0DA",
+          "eventName": "BAD79 International Vétérans 2026",
+          "category": "Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/5619583F-888A-4063-9F21-0C1D27BA1E87",
+          "visualCode": "5619583F-888A-4063-9F21-0C1D27BA1E87",
+          "eventName": "Les Volants jeunes (D & C) Vétérans",
+          "category": "Jeugd & Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AE13DB0D-6597-4B52-B7B2-AA117727EC16",
+          "visualCode": "AE13DB0D-6597-4B52-B7B2-AA117727EC16",
+          "eventName": "MBC Drop Internationaal Jeugdtoernooi",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AE4B728C-7020-44E0-9801-AC3674E59F60",
+          "visualCode": "AE4B728C-7020-44E0-9801-AC3674E59F60",
+          "eventName": "Jet’Plume 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/130EF79B-809C-49B6-A9E5-51834759846F",
+          "visualCode": "130EF79B-809C-49B6-A9E5-51834759846F",
+          "eventName": "Tournoi Nambad Doubles 2026",
+          "category": "6 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/7CC113BB-AA57-4979-BD5B-F19080914564",
+          "visualCode": "7CC113BB-AA57-4979-BD5B-F19080914564",
+          "eventName": "Tournoi Jeunes Débutants – Chestro’Bad 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1ADC00BD-92AB-4A21-BBCF-5A9118FD9BF0",
+          "visualCode": "1ADC00BD-92AB-4A21-BBCF-5A9118FD9BF0",
+          "eventName": "BC Enghien-Silly Jeunes D & C 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3A308E8C-F6AE-4148-BA45-DC8D0B87F5E3",
+          "visualCode": "3A308E8C-F6AE-4148-BA45-DC8D0B87F5E3",
+          "eventName": "YBJMC BAF FERNELMONT",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/31D0F8CB-9E6C-45C5-8616-06435A96C03C",
+          "visualCode": "31D0F8CB-9E6C-45C5-8616-06435A96C03C",
+          "eventName": "BK Elite – CB Elites 2026",
+          "category": "1 - 2",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/95E49182-BEA9-4C29-8DDE-61AA6879CF9C",
+          "visualCode": "95E49182-BEA9-4C29-8DDE-61AA6879CF9C",
+          "eventName": "Tournoi de Doubles en Poules du B.C. Soignies 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3BC22E7B-8751-4C38-8EF6-B6095FEF2A63",
+          "visualCode": "3BC22E7B-8751-4C38-8EF6-B6095FEF2A63",
+          "eventName": "BC Waremme Février 2026",
+          "category": "2 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/CEAFF586-426C-4CB6-BDD9-4F1302232DA3",
+          "visualCode": "CEAFF586-426C-4CB6-BDD9-4F1302232DA3",
+          "eventName": "Internationaal Pouletornooi Brasschaat 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AE0660C8-B6A3-4486-98B0-384C1B8DB3D5",
+          "visualCode": "AE0660C8-B6A3-4486-98B0-384C1B8DB3D5",
+          "eventName": "PK Jeugd WVBF",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6B138E74-61BA-4427-A4C8-42C82C9DEDFB",
+          "visualCode": "6B138E74-61BA-4427-A4C8-42C82C9DEDFB",
+          "eventName": "PK jeugd, veteranen en G-sport",
+          "category": "Minibad - Jeugd & Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F4D4B298-E18E-49E4-BDC0-73080CD33958",
+          "visualCode": "F4D4B298-E18E-49E4-BDC0-73080CD33958",
+          "eventName": "Tournoi Jeunes D-C du BC Soignies 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/0ED1C897-A594-49F4-8DE6-B98B1288A0CB",
+          "visualCode": "0ED1C897-A594-49F4-8DE6-B98B1288A0CB",
+          "eventName": "11e Nationaal toernooi Ombesa",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8821E2BB-B694-4122-BCF4-A94CB64183FB",
+          "visualCode": "8821E2BB-B694-4122-BCF4-A94CB64183FB",
+          "eventName": "44e Internationaal De Dijlevallei tornooi",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/B076FD67-5195-4F1B-A387-CE46A37318A2",
+          "visualCode": "B076FD67-5195-4F1B-A387-CE46A37318A2",
+          "eventName": "Bertrix février 2026",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/68FF26CC-4D31-4F9F-9DE3-26EB89AD52E8",
+          "visualCode": "68FF26CC-4D31-4F9F-9DE3-26EB89AD52E8",
+          "eventName": "WALHAIN 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F4540FC3-A89A-4845-A6E2-85CD6342E64D",
+          "visualCode": "F4540FC3-A89A-4845-A6E2-85CD6342E64D",
+          "eventName": "YBJMC (samedi) Tournoi Jeunes D (dimanche)",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/91F133CA-DC2B-4AB4-B91D-D83201712ED3",
+          "visualCode": "91F133CA-DC2B-4AB4-B91D-D83201712ED3",
+          "eventName": "BK G-badminton – CB Parabadminton 2026",
+          "category": "A B C Rolstoel",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/9F8AF699-E959-4246-8A0D-DFFCC9A77B69",
+          "visualCode": "9F8AF699-E959-4246-8A0D-DFFCC9A77B69",
+          "eventName": "YBJM WVBF",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/279070B0-21BA-44F6-8E0D-765766E1159D",
+          "visualCode": "279070B0-21BA-44F6-8E0D-765766E1159D",
+          "eventName": "B.C. Nivellois National 8 à 12 (2026)",
+          "category": "8 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3A9CBC43-1250-4F5A-9E3B-E3777128245B",
+          "visualCode": "3A9CBC43-1250-4F5A-9E3B-E3777128245B",
+          "eventName": "COQ MOSAN 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/E08A73D7-F4E1-40D6-A2FD-26955C7971C9",
+          "visualCode": "E08A73D7-F4E1-40D6-A2FD-26955C7971C9",
+          "eventName": "Tournoi BC Peruwelz 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/C62AC759-D867-4F40-BFA4-A5D408DB8528",
+          "visualCode": "C62AC759-D867-4F40-BFA4-A5D408DB8528",
+          "eventName": "Manage Jeunes D+C 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/BD157F57-0736-4E83-A27B-11B5C49651DA",
+          "visualCode": "BD157F57-0736-4E83-A27B-11B5C49651DA",
+          "eventName": "35e Internationaal toernooi Dibad",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6DF620DD-0987-4633-90F5-80E39F6AFC9D",
+          "visualCode": "6DF620DD-0987-4633-90F5-80E39F6AFC9D",
+          "eventName": "BC FLOREFFE 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3469DE55-5BDB-4EBB-BAE9-C6651FEBCDAD",
+          "visualCode": "3469DE55-5BDB-4EBB-BAE9-C6651FEBCDAD",
+          "eventName": "Buggenhout 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6E8F80AC-DD75-4CD7-AA10-026E9BF1FAE1",
+          "visualCode": "6E8F80AC-DD75-4CD7-AA10-026E9BF1FAE1",
+          "eventName": "Tournoi du BC Saint-Job 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/9D8A9526-6028-43FD-BBFC-CAF76C20B260",
+          "visualCode": "9D8A9526-6028-43FD-BBFC-CAF76C20B260",
+          "eventName": "Jeugdtornooi Tienen 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3EB34AFC-620A-4AF6-B503-5B9791314F56",
+          "visualCode": "3EB34AFC-620A-4AF6-B503-5B9791314F56",
+          "eventName": "[AXIS PARC] – La Fine Plume – 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8A6B9D48-FDB1-4774-9DF9-281A3F55F138",
+          "visualCode": "8A6B9D48-FDB1-4774-9DF9-281A3F55F138",
+          "eventName": "La Bourlette Anderlues",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/258F4E91-A900-4B65-8FFD-E679DACD6976",
+          "visualCode": "258F4E91-A900-4B65-8FFD-E679DACD6976",
+          "eventName": "Regenboogtornooi Waregem 7 & 8 maart 2026",
+          "category": "1 - 10",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F61C5856-57C6-4D19-9DCB-3186109F1453",
+          "visualCode": "F61C5856-57C6-4D19-9DCB-3186109F1453",
+          "eventName": "Tournoi Jeunes Rixensart D et C 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/46477A56-990D-4C41-9D3F-2686D6343260",
+          "visualCode": "46477A56-990D-4C41-9D3F-2686D6343260",
+          "eventName": "BC Challenge Poule 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/116A2E73-DE2E-47C3-9BC1-DFBD7ADC4C53",
+          "visualCode": "116A2E73-DE2E-47C3-9BC1-DFBD7ADC4C53",
+          "eventName": "Tournoi 3 à 12 du Bad’Bastogne",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/02728039-DB2F-435F-9860-E5E97264C3B8",
+          "visualCode": "02728039-DB2F-435F-9860-E5E97264C3B8",
+          "eventName": "Tournoi BC Enghien-Silly 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/B33B02D9-238D-4553-B08B-CB55901BCAC5",
+          "visualCode": "B33B02D9-238D-4553-B08B-CB55901BCAC5",
+          "eventName": "BK Studenten – CB Etudiants 2026",
+          "category": "1 - 6",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1391C6CF-1E11-43DF-9FB3-3A6EE7DA85CF",
+          "visualCode": "1391C6CF-1E11-43DF-9FB3-3A6EE7DA85CF",
+          "eventName": "Tournoi pour jeunes (D et C) du B.C. Villers-Wanze 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/BA46F2EF-448A-4E6D-BF67-2FBAD218B3B7",
+          "visualCode": "BA46F2EF-448A-4E6D-BF67-2FBAD218B3B7",
+          "eventName": "BC Ecaussinnois – Jeunes D & C/Vétérans 2026",
+          "category": "Jeugd & Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/45269BEC-A89B-482C-B436-A367F2AC4DE4",
+          "visualCode": "45269BEC-A89B-482C-B436-A367F2AC4DE4",
+          "eventName": "MBC Drop Internationaal Open",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3881E635-397E-4658-9A4D-5C4FFC62BDA8",
+          "visualCode": "3881E635-397E-4658-9A4D-5C4FFC62BDA8",
+          "eventName": "MsM 1 à 8 International mars 2026",
+          "category": "1 - 8",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/281433D2-4C81-4182-91FB-0F6DEED8FF5B",
+          "visualCode": "281433D2-4C81-4182-91FB-0F6DEED8FF5B",
+          "eventName": "Tournoi BC Namur mars 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/89DA9098-F299-4DD0-9AAD-88D6F3E68C24",
+          "visualCode": "89DA9098-F299-4DD0-9AAD-88D6F3E68C24",
+          "eventName": "1ste KiLL Leuven Pouletornooi 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AC6C3922-2444-45A2-B928-A1834BB5F09B",
+          "visualCode": "AC6C3922-2444-45A2-B928-A1834BB5F09B",
+          "eventName": "BABOLAT Braine-l’Alleud (BCCM) International Championship 2026",
+          "category": "2 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8C8F9327-2B78-43DB-87AD-B476BC4D492F",
+          "visualCode": "8C8F9327-2B78-43DB-87AD-B476BC4D492F",
+          "eventName": "Loverval Avril 2026 doubles en poule",
+          "category": "6 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/92702F50-32D5-4743-A981-81F499D1441D",
+          "visualCode": "92702F50-32D5-4743-A981-81F499D1441D",
+          "eventName": "NBC HUY – Tournoi d’Avril",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/FE7828D0-1ACF-4C56-B04D-D8299B35D746",
+          "visualCode": "FE7828D0-1ACF-4C56-B04D-D8299B35D746",
+          "eventName": "Paastornooi",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/19999F28-5BCF-4C66-A431-9E28901D5056",
+          "visualCode": "19999F28-5BCF-4C66-A431-9E28901D5056",
+          "eventName": "BRUSSELS BADMINTON ClUB Jeunes D & C (2026)",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/CD89F8DB-C3E4-439F-B1EA-559B197E910A",
+          "visualCode": "CD89F8DB-C3E4-439F-B1EA-559B197E910A",
+          "eventName": "Lob’Bad 2026",
+          "category": "9 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/A027F4F5-F7FD-4E12-835C-BF7AC03EC617",
+          "visualCode": "A027F4F5-F7FD-4E12-835C-BF7AC03EC617",
+          "eventName": "Yonex Belgian Junior Master Brons Badminton Buggenhout 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/33C69769-F432-4A20-977C-5099AD1EFE6D",
+          "visualCode": "33C69769-F432-4A20-977C-5099AD1EFE6D",
+          "eventName": "BADSAX AVRIL 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/7E3FB5C4-4040-4602-A9C9-46F3592908D4",
+          "visualCode": "7E3FB5C4-4040-4602-A9C9-46F3592908D4",
+          "eventName": "Ciney Jeunes 2026 (D & C)",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/0276C08E-2F6E-4BF7-8DCD-6A1277239A5B",
+          "visualCode": "0276C08E-2F6E-4BF7-8DCD-6A1277239A5B",
+          "eventName": "BC Valeureux Liégeois 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/C88A4168-871C-434E-9DF2-7EBA2C608150",
+          "visualCode": "C88A4168-871C-434E-9DF2-7EBA2C608150",
+          "eventName": "Chestro’Bad 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/67ED12D9-B414-404F-8349-2EB210519CBC",
+          "visualCode": "67ED12D9-B414-404F-8349-2EB210519CBC",
+          "eventName": "Les Volants",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/9CA634AB-FDDE-4FAB-85D9-888A748D24D7",
+          "visualCode": "9CA634AB-FDDE-4FAB-85D9-888A748D24D7",
+          "eventName": "Tournoi Orneau Bad Club 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1F08C216-8DAC-47D0-B2EC-EE85BCBB8F05",
+          "visualCode": "1F08C216-8DAC-47D0-B2EC-EE85BCBB8F05",
+          "eventName": "BC La Hulle 2026 en poules – Profondeville 3-4 5-6 7 8 9 10 11 12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/536DB6E6-3717-4FA1-A084-94A68632F262",
+          "visualCode": "536DB6E6-3717-4FA1-A084-94A68632F262",
+          "eventName": "4Ghent BC 2026 – 24ste ééndaags pouletoernooi",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1E3C4371-9698-44D9-ACAA-17F396FEE45F",
+          "visualCode": "1E3C4371-9698-44D9-ACAA-17F396FEE45F",
+          "eventName": "Python 2026",
+          "category": "6 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/89961E7B-C690-4129-BFBA-C3A909D7CB40",
+          "visualCode": "89961E7B-C690-4129-BFBA-C3A909D7CB40",
+          "eventName": "BC Marche 2026 3-12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/A46EF94E-0E29-4CC6-A54F-69D585D80C97",
+          "visualCode": "A46EF94E-0E29-4CC6-A54F-69D585D80C97",
+          "eventName": "ASD Internationaal dubbeltoernooi Izegem 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/A2813CD6-2EF3-4928-A05A-72562692C36B",
+          "visualCode": "A2813CD6-2EF3-4928-A05A-72562692C36B",
+          "eventName": "Manage 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/89E65CD2-4B80-4B38-B84E-8F887AA0B006",
+          "visualCode": "89E65CD2-4B80-4B38-B84E-8F887AA0B006",
+          "eventName": "Saint-Léger 2026",
+          "category": "5 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/0D1F59D0-C343-481F-AFF3-356921536412",
+          "visualCode": "0D1F59D0-C343-481F-AFF3-356921536412",
+          "eventName": "BC GRACE VICTOR INTERNATIONAL JEUNES MARS 2024 U11 U13 U15 U17 (D & C)",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AF9B0D9B-3BED-4EE6-A00B-46BE66D0BF61",
+          "visualCode": "AF9B0D9B-3BED-4EE6-A00B-46BE66D0BF61",
+          "eventName": "BC Ecaussinnois 2026",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/11EB4AFF-09DF-49E3-A32D-92502B02B785",
+          "visualCode": "11EB4AFF-09DF-49E3-A32D-92502B02B785",
+          "eventName": "Ciney Badminton 2026 (3 à 12)",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6E04A18D-0F56-48B4-AB48-DCBD5DF61C70",
+          "visualCode": "6E04A18D-0F56-48B4-AB48-DCBD5DF61C70",
+          "eventName": "BADCLUBEGHEZEE",
+          "category": "5 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/53480866-1726-42B7-A1DC-435A41B2D43E",
+          "visualCode": "53480866-1726-42B7-A1DC-435A41B2D43E",
+          "eventName": "Opbad Internationaal Toernooi Edmond Bauduin",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/league?id=388e2991-d735-4a68-8ca5-19d13e62f4fd",
+          "visualCode": "388E2991-D735-4A68-8CA5-19D13E62F4FD",
+          "eventName": "Coupe des écoles des jeunes (Finale)",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=884F54A2-099B-4426-8259-0E9E40BAE311",
+          "visualCode": "884F54A2-099B-4426-8259-0E9E40BAE311",
+          "eventName": "Tournoi du BC Seraing ASBL",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=3A31F6EF-3133-4348-A56F-7D47E31F4BE5",
+          "visualCode": "3A31F6EF-3133-4348-A56F-7D47E31F4BE5",
+          "eventName": "CB Seniors – BK Senioren 2026",
+          "category": "Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=2548C84A-59F3-4A6A-B2C7-E49D74AF4D2A",
+          "visualCode": "2548C84A-59F3-4A6A-B2C7-E49D74AF4D2A",
+          "eventName": "Les fous du volant thudinien 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=74090030-4AFB-4F31-B613-E84A27B85B13",
+          "visualCode": "74090030-4AFB-4F31-B613-E84A27B85B13",
+          "eventName": "Tournoi 2026 du B.C. Soignies 1-10",
+          "category": "1 - 10",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=4E02F1F9-109B-4C28-9D61-1B4B34727BE6",
+          "visualCode": "4E02F1F9-109B-4C28-9D61-1B4B34727BE6",
+          "eventName": "Plume Volante 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=CA3ED0BB-D6BD-424F-BEF1-740C90330F48",
+          "visualCode": "CA3ED0BB-D6BD-424F-BEF1-740C90330F48",
+          "eventName": "Waterloo International 2026 – From Level 1 to 10",
+          "category": "1 - 10",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=7CB9A0E1-5E7D-4312-9518-5C660F78F51D",
+          "visualCode": "7CB9A0E1-5E7D-4312-9518-5C660F78F51D",
+          "eventName": "Tournoi Doubles en Poules 3 à 12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/5333F793-8F43-4CCD-BAEA-FFAD5B066700",
+          "visualCode": "5333F793-8F43-4CCD-BAEA-FFAD5B066700",
+          "eventName": "29th European Chocolate Championship",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F3D969F5-30D0-4AA2-86CC-9259F190EBEE",
+          "visualCode": "F3D969F5-30D0-4AA2-86CC-9259F190EBEE",
+          "eventName": "Tournoi National Malmedy BC",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3644777a-ea0c-4f6e-8a32-90b3c084812f",
+          "visualCode": "3644777A-EA0C-4F6E-8A32-90B3C084812F",
+          "eventName": "Belgian Senior Open 2026",
+          "category": "Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/E43794FC-9096-460D-9F40-4BDB1406549B",
+          "visualCode": "E43794FC-9096-460D-9F40-4BDB1406549B",
+          "eventName": "Summer Event",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/CF424FD9-2BE8-4439-88C7-143DCB267A77",
+          "visualCode": "CF424FD9-2BE8-4439-88C7-143DCB267A77",
+          "eventName": "Les Volanteux – Andenne 2026",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/040CEFF4-A84C-460D-9115-488428BD81B5",
+          "visualCode": "040CEFF4-A84C-460D-9115-488428BD81B5",
+          "eventName": "Après Congé tornooi Plumula 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/615EB1F0-7049-4D0C-8F84-B0C05A328311",
+          "visualCode": "615EB1F0-7049-4D0C-8F84-B0C05A328311",
+          "eventName": "La Plume Stéphanoise-Ottignies 2026",
+          "category": "2 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/E69BD265-BA62-4FFF-95F2-EC1EC2A5E3AC",
+          "visualCode": "E69BD265-BA62-4FFF-95F2-EC1EC2A5E3AC",
+          "eventName": "Yonex Belgian Junior Master Brons Lokeren 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/633A24D6-B70C-44B5-A57A-598587473584",
+          "visualCode": "633A24D6-B70C-44B5-A57A-598587473584",
+          "eventName": "Les Plumeurs de Tenneville 2026 3-12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8C3176A0-F8C8-44CF-B0B5-4615CD482A73",
+          "visualCode": "8C3176A0-F8C8-44CF-B0B5-4615CD482A73",
+          "eventName": "B.C. Villers-Wanze 2026",
+          "category": "2 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6CA62163-BABC-46E0-B093-DEE1D0F03DCA",
+          "visualCode": "6CA62163-BABC-46E0-B093-DEE1D0F03DCA",
+          "eventName": "32nd International Tournament BC De Pluimplukkers",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F6D388C1-06A8-4CC5-9405-B1C9C39993B5",
+          "visualCode": "F6D388C1-06A8-4CC5-9405-B1C9C39993B5",
+          "eventName": "Tournoi de Septembre NBC Huy",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8F38C43B-25C6-47C3-AC88-7CB13127925A",
+          "visualCode": "8F38C43B-25C6-47C3-AC88-7CB13127925A",
+          "eventName": "Tournoi Adultes Bad’Attert 8-12",
+          "category": "8 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/D544010A-0F31-4614-9997-92E8DDA9380F",
+          "visualCode": "D544010A-0F31-4614-9997-92E8DDA9380F",
+          "eventName": "Yonex BJMC Zilver De Bokkerijder Pelt 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/D6170224-FA23-4BE1-BE00-FBC0AD77EF87",
+          "visualCode": "D6170224-FA23-4BE1-BE00-FBC0AD77EF87",
+          "eventName": "Smash Zoersel Toernooi",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/4A8BA3FA-6C61-4A6B-B430-C23233A6C0B9",
+          "visualCode": "4A8BA3FA-6C61-4A6B-B430-C23233A6C0B9",
+          "eventName": "ATHOIS LE VOLANT",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/BC7AE5C6-58BB-4157-A64D-F58D5480C756",
+          "visualCode": "BC7AE5C6-58BB-4157-A64D-F58D5480C756",
+          "eventName": "Bertrix septembre 2026 3 à 12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3B6CBA82-9647-4CE1-90A5-1A4A8E29F1C2",
+          "visualCode": "3B6CBA82-9647-4CE1-90A5-1A4A8E29F1C2",
+          "eventName": "31ste Leietornooi Badmintonclub Latem-De Pinte",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/39D0C359-3615-485A-9E3B-98581562B73B",
+          "visualCode": "39D0C359-3615-485A-9E3B-98581562B73B",
+          "eventName": "BAF FERNELMONT 3/4-5/6-7/8-9/10-11-12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/01D5D0B4-CE22-4E46-9CB4-2F3AB4E2D1A6",
+          "visualCode": "01D5D0B4-CE22-4E46-9CB4-2F3AB4E2D1A6",
+          "eventName": "Opbad Internationaal Pouletornooi",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/5BEC6357-E0AC-4E7D-BA16-965695364A74",
+          "visualCode": "5BEC6357-E0AC-4E7D-BA16-965695364A74",
+          "eventName": "Tournoi Jeunes D – BC Marche 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/DBC303AB-CCCB-4DEA-9292-6108302FB30A",
+          "visualCode": "DBC303AB-CCCB-4DEA-9292-6108302FB30A",
+          "eventName": "Mont-sur-Marchienne 7 à 12",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/A617A213-D8B6-4F2F-BAC5-4FCFC01CCE32",
+          "visualCode": "A617A213-D8B6-4F2F-BAC5-4FCFC01CCE32",
+          "eventName": "Rixensart BC 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/FAAD4E25-C988-4916-803D-A8B8E33A45D7",
+          "visualCode": "FAAD4E25-C988-4916-803D-A8B8E33A45D7",
+          "eventName": "As du Volant Wellin – 2026 (3 à 12)",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/63EBA0DC-6159-46E4-9020-F5566A676FFB",
+          "visualCode": "63EBA0DC-6159-46E4-9020-F5566A676FFB",
+          "eventName": "Mont-sur-Marchienne jeunes D & C et vétérans 2026",
+          "category": "Jeugd & Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/EFB7DB58-9EBA-41DB-A17B-126BD34A7964",
+          "visualCode": "EFB7DB58-9EBA-41DB-A17B-126BD34A7964",
+          "eventName": "YBJMC brons – Georges Rogiers 2026",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6D4A19AE-B4CE-49F6-A89D-44668A11992F",
+          "visualCode": "6D4A19AE-B4CE-49F6-A89D-44668A11992F",
+          "eventName": "Waterloo Cat 9-10-11-12 Samedi 17 octobre 2026",
+          "category": "9 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/407D1600-31FC-4C1E-AC8D-0B19637880E2",
+          "visualCode": "407D1600-31FC-4C1E-AC8D-0B19637880E2",
+          "eventName": "Ros Beiaardcup 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/AD9644C6-7953-4C96-B0B0-FD8EBEE60B83",
+          "visualCode": "AD9644C6-7953-4C96-B0B0-FD8EBEE60B83",
+          "eventName": "JLS Badminton Roux",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/E340CA47-BEF7-4C76-B816-031E5D960052",
+          "visualCode": "E340CA47-BEF7-4C76-B816-031E5D960052",
+          "eventName": "Tournoi international du BC Saive 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=07BCE0AD-F55B-4383-9F6B-FE2634853894",
+          "visualCode": "07BCE0AD-F55B-4383-9F6B-FE2634853894",
+          "eventName": "Tournoi Jeunes D Phoenix Badminton Club de Bouillon",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/7200187A-4BBF-4BCB-B143-297257D0C55E",
+          "visualCode": "7200187A-4BBF-4BCB-B143-297257D0C55E",
+          "eventName": "Waterloo Jeunes 18 octobre (D & C)",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/BF768D36-BF65-4763-87E4-7E3073698DFA",
+          "visualCode": "BF768D36-BF65-4763-87E4-7E3073698DFA",
+          "eventName": "45e internationaal tornooi DZ99",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/382B425A-BFD1-46A7-9FA3-5AF2FF3B85D9",
+          "visualCode": "382B425A-BFD1-46A7-9FA3-5AF2FF3B85D9",
+          "eventName": "Oupeye 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=BD39CE33-9BF5-4949-9FB5-F82931E443C6",
+          "visualCode": "BD39CE33-9BF5-4949-9FB5-F82931E443C6",
+          "eventName": "Tournoi de la Toussaint Chimay",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=9EDBE45F-CBFA-4F8A-955D-5603FE05F043",
+          "visualCode": "9EDBE45F-CBFA-4F8A-955D-5603FE05F043",
+          "eventName": "PK Antwerpen Volwassenen 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/A6356595-28E6-4942-A7E7-0AFDAB2CEC7A",
+          "visualCode": "A6356595-28E6-4942-A7E7-0AFDAB2CEC7A",
+          "eventName": "PK elite Badminton Limburg 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/7BEE50C0-36B4-4F4B-88E6-09D2BE4426ED",
+          "visualCode": "7BEE50C0-36B4-4F4B-88E6-09D2BE4426ED",
+          "eventName": "PK WVBF 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/4004A7E8-EB4A-43E1-B470-6813EC86E7A4",
+          "visualCode": "4004A7E8-EB4A-43E1-B470-6813EC86E7A4",
+          "eventName": "VVBBC PK Elite",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/4B8952DB-0974-4E48-B6AA-CFEF53A5308B",
+          "visualCode": "4B8952DB-0974-4E48-B6AA-CFEF53A5308B",
+          "eventName": "Provinciaal Kampioenschap PBO",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/117C4198-F960-4F82-A45C-0E2250471FDB",
+          "visualCode": "117C4198-F960-4F82-A45C-0E2250471FDB",
+          "eventName": "Championnats LFBB",
+          "category": "1 - 3",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=897EEEAB-8432-4747-8832-03508485A411",
+          "visualCode": "897EEEAB-8432-4747-8832-03508485A411",
+          "eventName": "Tournoi jeunes D du Bad’Bastogne",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=403A46AC-C832-42C7-BF03-A1B27B52084F",
+          "visualCode": "403A46AC-C832-42C7-BF03-A1B27B52084F",
+          "eventName": "Tournoi de doubles 7-12 du Bad’Bastogne",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/3E6E7E40-A87B-48F9-B94E-602184032150",
+          "visualCode": "3E6E7E40-A87B-48F9-B94E-602184032150",
+          "eventName": "Yonex BJMC Danlie",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=16914946-2DC1-4207-A3B7-434F8C36F46A",
+          "visualCode": "16914946-2DC1-4207-A3B7-434F8C36F46A",
+          "eventName": "Brussels Badminton Club",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/249D71FF-DD0D-4AFA-B8B2-20B0804F13F3",
+          "visualCode": "249D71FF-DD0D-4AFA-B8B2-20B0804F13F3",
+          "eventName": "Jodoigne en poule 3-12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=96C2B9D6-D8F7-4BEE-A152-5C5E196FA89F",
+          "visualCode": "96C2B9D6-D8F7-4BEE-A152-5C5E196FA89F",
+          "eventName": "Loverval Novembre 2026",
+          "category": "6 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/88AFCB5A-B4D9-48AC-BB3E-DDCAECFB62F7",
+          "visualCode": "88AFCB5A-B4D9-48AC-BB3E-DDCAECFB62F7",
+          "eventName": "Bacss International 2026",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/046F75E1-3C36-4755-BD5E-C6488E44DE36",
+          "visualCode": "046F75E1-3C36-4755-BD5E-C6488E44DE36",
+          "eventName": "BK Jeugd – CB Juniors 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/DE9EE46F-C9CA-4610-B052-FC5D23EC7C47",
+          "visualCode": "DE9EE46F-C9CA-4610-B052-FC5D23EC7C47",
+          "eventName": "Internationaal Toernooi Wit-Wit Ronse 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=B05B0F04-3DF3-4BC3-9713-7FEC2E5C5E55",
+          "visualCode": "B05B0F04-3DF3-4BC3-9713-7FEC2E5C5E55",
+          "eventName": "GRACE BC Victor International 1-12",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=8608840B-5871-4E9F-AE88-A830B56D838D",
+          "visualCode": "8608840B-5871-4E9F-AE88-A830B56D838D",
+          "eventName": "Sportsa 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/sport/tournament?id=140BA6B0-ED4F-4994-990A-A97D5CC021BE",
+          "visualCode": "140BA6B0-ED4F-4994-990A-A97D5CC021BE",
+          "eventName": "Tournoi Jeunes BadArlon 2026 (D & C)",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/0BD15BDF-E2B2-4F60-B0FB-DAB67FFFD402",
+          "visualCode": "0BD15BDF-E2B2-4F60-B0FB-DAB67FFFD402",
+          "eventName": "Vlaamse Kampioenschappen 2026",
+          "category": "1 - 4",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/259DAD27-4EB7-4383-B93E-A092715004E8",
+          "visualCode": "259DAD27-4EB7-4383-B93E-A092715004E8",
+          "eventName": "BC Waremme Novembre 2026",
+          "category": "2 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1C486FB4-6964-4594-AFD3-50B4829A870E",
+          "visualCode": "1C486FB4-6964-4594-AFD3-50B4829A870E",
+          "eventName": "Yonex BJMC Brons Gitse BC",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/F3EDE8EF-F073-4ADC-BAEE-623D2CCFCF00",
+          "visualCode": "F3EDE8EF-F073-4ADC-BAEE-623D2CCFCF00",
+          "eventName": "Tournoi BC Namur Novembre 2026",
+          "category": "5 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/C9FA3639-E734-4F05-B94A-DD652C1D9BE6",
+          "visualCode": "C9FA3639-E734-4F05-B94A-DD652C1D9BE6",
+          "eventName": "KRAAINEM 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/2CB89849-20BB-4A1B-BC79-5E61CA1C936F",
+          "visualCode": "2CB89849-20BB-4A1B-BC79-5E61CA1C936F",
+          "eventName": "Badminton Saint-Ghislain 3 à 12",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/72EE5B23-5BEC-4501-9E60-15DC26C433FD",
+          "visualCode": "72EE5B23-5BEC-4501-9E60-15DC26C433FD",
+          "eventName": "Tournoi Adultes – Chestro’Bad 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/8A10F96E-D53C-4D04-B614-6B7F54387F6C",
+          "visualCode": "8A10F96E-D53C-4D04-B614-6B7F54387F6C",
+          "eventName": "Bad79 International Jeunes D & C 2026",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/2C5539B6-CEB2-40F5-A145-8B1434B832E8",
+          "visualCode": "2C5539B6-CEB2-40F5-A145-8B1434B832E8",
+          "eventName": "Bad79 Vétérans 2026",
+          "category": "Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/CA3AFEC5-59FA-4C04-8A1D-0EBA61D7666B",
+          "visualCode": "CA3AFEC5-59FA-4C04-8A1D-0EBA61D7666B",
+          "eventName": "Herne 2026",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/309226B0-44E5-40B5-B612-3238EBC3C6AF",
+          "visualCode": "309226B0-44E5-40B5-B612-3238EBC3C6AF",
+          "eventName": "BADSAX DECEMBRE 2026",
+          "category": "4 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/46546714-8311-4934-9D8C-874E66AC430C",
+          "visualCode": "46546714-8311-4934-9D8C-874E66AC430C",
+          "eventName": "RBC VERVIERS – Tournoi international Jeunes YBJMC",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/9BE38B85-42CF-4B97-ABBF-71003964FB7B",
+          "visualCode": "9BE38B85-42CF-4B97-ABBF-71003964FB7B",
+          "eventName": "Poule tornooi De Mintons",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/0D9C9C3E-6D6C-48B8-9E2C-4C117B343A7F",
+          "visualCode": "0D9C9C3E-6D6C-48B8-9E2C-4C117B343A7F",
+          "eventName": "Kersttornooi TORHOUT",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/E8A166F8-2BC9-427A-A4CE-139B635025C0",
+          "visualCode": "E8A166F8-2BC9-427A-A4CE-139B635025C0",
+          "eventName": "Tots Kersttornooi 2026",
+          "category": "3 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/6BC37034-3561-49B5-9671-73A79293BC79",
+          "visualCode": "6BC37034-3561-49B5-9671-73A79293BC79",
+          "eventName": "3de G-badminton Kersttoernooi",
+          "category": "Para-badminton (Rolstoel + staand), VE-badminton",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/C6DA9122-F427-4D32-937F-941B6FFEF286",
+          "visualCode": "C6DA9122-F427-4D32-937F-941B6FFEF286",
+          "eventName": "Gullegem BC 2026",
+          "category": "3 - 12",
+          "official": true
+        }
+      ]
+    },
+    "2027": {
+      "isFinal": false,
+      "tournaments": [
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/835927F6-394F-4420-87A8-D171BDD420C8",
+          "visualCode": "835927F6-394F-4420-87A8-D171BDD420C8",
+          "eventName": "Tournoi international 7 à 12 doubles en poules 2027 de Badminton Léglise asbl",
+          "category": "7 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/7808BADF-ED38-408D-883F-4BC600F65901",
+          "visualCode": "7808BADF-ED38-408D-883F-4BC600F65901",
+          "eventName": "Internationaal tornooi De Nekker BC",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/157CAC8D-EAC0-49B2-8B21-DA2DCABAD372",
+          "visualCode": "157CAC8D-EAC0-49B2-8B21-DA2DCABAD372",
+          "eventName": "BC Les Valeureux Liégeois Jeunes D (dimanche) & C (samedi) et Vétérans (samedi)",
+          "category": "Jeugd & Senioren",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/9D44E092-BBB0-4D5B-965E-5EAA0308CEB6",
+          "visualCode": "9D44E092-BBB0-4D5B-965E-5EAA0308CEB6",
+          "eventName": "Tournoi international Jeunes Débutants et Compétiteurs 2027 Badminton Léglise asbl",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/1902B3F8-BD53-4384-9EE0-46C5263F3690",
+          "visualCode": "1902B3F8-BD53-4384-9EE0-46C5263F3690",
+          "eventName": "Yonex BJMC W&L Zilver",
+          "category": "Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/5F15EA65-8226-410D-AE34-DF8B49AF6DF5",
+          "visualCode": "5F15EA65-8226-410D-AE34-DF8B49AF6DF5",
+          "eventName": "MBC Drop Jeugdtornooi",
+          "category": "Minibad - Jeugd",
+          "official": false
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/B101FACE-B490-44E6-A136-94E3AF293101",
+          "visualCode": "B101FACE-B490-44E6-A136-94E3AF293101",
+          "eventName": "55e Internationaal Toernooi Brugse BC",
+          "category": "1 - 12",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/48C65895-70EE-486A-8C0D-6EC0AEC33253",
+          "visualCode": "48C65895-70EE-486A-8C0D-6EC0AEC33253",
+          "eventName": "CB Elites – BK Elite 2027",
+          "category": "1 - 2",
+          "official": true
+        },
+        {
+          "eventUrl": "https://badvla.tournamentsoftware.com/tournament/52226B3F-D62F-4ADC-9429-7863DF9018AB",
+          "visualCode": "52226B3F-D62F-4ADC-9429-7863DF9018AB",
+          "eventName": "Internationaal Pouletornooi Brasschaat 2027",
+          "category": "3 - 12",
+          "official": true
+        }
+      ]
+    }
+  },
+  "events": {
+    "69711": {
+      "eventPath": "/calendarevent/69711/Internationaal-tornooi-De-Nekker-BC",
+      "eventName": "Internationaal tornooi De Nekker BC",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-01-06",
+      "endDate": "2024-01-07",
+      "visualCodes": [
+        "4167F998-B8A6-4834-A4AB-67E3090D41F3"
+      ]
+    },
+    "69712": {
+      "eventPath": "/calendarevent/69712/Yonex-BJMC-WL-Zilver",
+      "eventName": "Yonex BJMC W&L; Zilver",
+      "category": "-11 -13 -15",
+      "official": false,
+      "startDate": "2024-01-06",
+      "endDate": "2024-01-06",
+      "visualCodes": [
+        "A9231026-6155-4154-95D8-AA44F293BB53"
+      ]
+    },
+    "69716": {
+      "eventPath": "/calendarevent/69716/BAF-FERNELMONT-JEUNES-U9-U11-U13-U15-U17",
+      "eventName": "BAF FERNELMONT JEUNES U9 U11 U13 U15 U17",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-01-13",
+      "endDate": "2024-01-13",
+      "visualCodes": [
+        "CD6AE579-BA4B-40DB-A601-1F5CAFBA0A4A"
+      ]
+    },
+    "69720": {
+      "eventPath": "/calendarevent/69720/BLOCRY-BC-2024",
+      "eventName": "BLOCRY B.C. 2024",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-04-13",
+      "endDate": "2024-04-14",
+      "visualCodes": []
+    },
+    "69721": {
+      "eventPath": "/calendarevent/69721/MBC-Drop-Internationaal-Jeugdtoernooi-2024",
+      "eventName": "MBC Drop Internationaal Jeugdtoernooi 2024",
+      "category": "-11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-27",
+      "visualCodes": [
+        "9080F0B3-8CCB-4949-98D3-76C3885C9EDC"
+      ]
+    },
+    "69723": {
+      "eventPath": "/calendarevent/69723/Tournoi-Nambad-doubles-2024",
+      "eventName": "Tournoi Nambad doubles 2024",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-28",
+      "visualCodes": [
+        "6711CF48-0225-4756-AA21-8DE5166CCBD8"
+      ]
+    },
+    "69729": {
+      "eventPath": "/calendarevent/69729/Provinciaal-Kampioenschap-PBO-jeugdveteranen-en-Gbadminton",
+      "eventName": "Provinciaal Kampioenschap PBO jeugd/veteranen en G-badminton",
+      "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "22D546B5-CDEE-4EA4-A053-EE86296FC632"
+      ]
+    },
+    "69739": {
+      "eventPath": "/calendarevent/69739/Jodoigne-Jeunes-U11-U13-U15-U17-U19-et-Legendes-V1-V2-V3-2024",
+      "eventName": "Jodoigne Jeunes U11, U13, U15, U17, U19 et Légendes V1, V2, V3 2024",
+      "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-02-17",
+      "endDate": "2024-02-18",
+      "visualCodes": [
+        "46043FBD-321F-4BD4-AEE1-1502691C2782"
+      ]
+    },
+    "69740": {
+      "eventPath": "/calendarevent/69740/YBJM-WVBF",
+      "eventName": "YBJM WVBF",
+      "category": "-11 -13 -15",
+      "official": false,
+      "startDate": "2024-02-24",
+      "endDate": "2024-02-24",
+      "visualCodes": [
+        "9327D08C-FB26-483E-8889-CA44480B775A"
+      ]
+    },
+    "69744": {
+      "eventPath": "/calendarevent/69744/Jeugdtornooi-Tienen-2024",
+      "eventName": "Jeugdtornooi Tienen 2024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-03-02",
+      "endDate": "2024-03-02",
+      "visualCodes": [
+        "D1C0713B-A24F-4177-A3A8-BCBAEF328F9A"
+      ]
+    },
+    "69747": {
+      "eventPath": "/calendarevent/69747/BC-Nivellois-National-9-a-12-2024",
+      "eventName": "B.C. Nivellois National 9 à 12 (2024)",
+      "category": "9 10 11 12",
+      "official": true,
+      "startDate": "2024-02-24",
+      "endDate": "2024-02-25",
+      "visualCodes": [
+        "422F3F79-31EC-4CEF-A952-7A1F0EB92F55"
+      ]
+    },
+    "69758": {
+      "eventPath": "/calendarevent/69758/Tournoi-312-BadBastogne",
+      "eventName": "Tournoi 3-12 Bad'Bastogne",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-03-16",
+      "endDate": "2024-03-17",
+      "visualCodes": [
+        "30D856EC-A6BE-43C3-A6AE-139C70570B86"
+      ]
+    },
+    "69767": {
+      "eventPath": "/calendarevent/69767/Tournoi-BC-Namur-Mars-2024",
+      "eventName": "Tournoi BC Namur Mars 2024",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-03-30",
+      "endDate": "2024-03-31",
+      "visualCodes": [
+        "6D1672C3-120B-42B5-89D7-302508BA6836"
+      ]
+    },
+    "69773": {
+      "eventPath": "/calendarevent/69773/Yonex-Belgian-Junior-Master-Circuit-Brons-Buggenhout-2024",
+      "eventName": "Yonex Belgian Junior Master Circuit Brons Buggenhout 2024",
+      "category": "Minibad -11 -13 -15",
+      "official": false,
+      "startDate": "2024-04-13",
+      "endDate": "2024-04-13",
+      "visualCodes": [
+        "10318B04-6C60-400B-B5E4-E26F6F045C3A"
+      ]
+    },
+    "69777": {
+      "eventPath": "/calendarevent/69777/Les-Volants-Frameries-2024",
+      "eventName": "Les Volants Frameries 2024",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-04-20",
+      "endDate": "2024-04-21",
+      "visualCodes": [
+        "CB0188C5-DB16-457D-8B7E-4D9163A44B5B"
+      ]
+    },
+    "69786": {
+      "eventPath": "/calendarevent/69786/Python-2024",
+      "eventName": "Python 2024",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-04",
+      "visualCodes": [
+        "78FACF90-80A1-4807-95BE-08BAC72008A6"
+      ]
+    },
+    "69787": {
+      "eventPath": "/calendarevent/69787/End-of-Season-Tornooi-Tots",
+      "eventName": "End of Season Tornooi Tots",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-05",
+      "visualCodes": [
+        "E00084A0-A1B2-4014-820B-8B551339F16B"
+      ]
+    },
+    "69792": {
+      "eventPath": "/calendarevent/69792/Manage-2024",
+      "eventName": "Manage 2024",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-05-11",
+      "endDate": "2024-05-12",
+      "visualCodes": [
+        "1A9B23AF-2249-469B-8CD8-4F147A8450DA"
+      ]
+    },
+    "69894": {
+      "eventPath": "/calendarevent/69894/Tournoi-du-Badminton-Leglise-2023",
+      "eventName": "Tournoi du Badminton Léglise 2023",
+      "category": "9/10 11 12",
+      "official": true,
+      "startDate": "2024-01-06",
+      "endDate": "2024-01-06",
+      "visualCodes": [
+        "520A46DA-25F0-4679-919A-D74034C5C792"
+      ]
+    },
+    "69896": {
+      "eventPath": "/calendarevent/69896/Les-Volants-jeunes-et-veterans",
+      "eventName": "Les Volants jeunes et veterans",
+      "category": "Minibad -11 -13 -15 -17 -19 +35 +40",
+      "official": false,
+      "startDate": "2024-01-20",
+      "endDate": "2024-01-20",
+      "visualCodes": [
+        "D43F63B8-9167-45AE-8C4C-A6B592A4C8E1"
+      ]
+    },
+    "69897": {
+      "eventPath": "/calendarevent/69897/52e-Internationaal-toernooi-Koninklijke-Brugse-BC",
+      "eventName": "52e Internationaal toernooi Koninklijke Brugse BC",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-01-20",
+      "endDate": "2024-01-21",
+      "visualCodes": [
+        "4CEE150D-1A67-403D-862F-5BC8E491E2E5"
+      ]
+    },
+    "69898": {
+      "eventPath": "/calendarevent/69898/Bc-ohey",
+      "eventName": "Bc ohey",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-01-20",
+      "endDate": "2024-01-21",
+      "visualCodes": [
+        "E613F48A-B67F-45AC-91AE-D80C6BD8A0EE"
+      ]
+    },
+    "69899": {
+      "eventPath": "/calendarevent/69899/29e-Leietornooi-Badmintonclub-LatemDe-Pinte",
+      "eventName": "29e Leietornooi Badmintonclub Latem-De Pinte",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-28",
+      "visualCodes": [
+        "587343D3-BA92-4504-AA85-C8ABF157242E"
+      ]
+    },
+    "69900": {
+      "eventPath": "/calendarevent/69900/JetPlume-2024",
+      "eventName": "Jet'Plume 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-28",
+      "visualCodes": [
+        "19FCEBA0-148A-42F6-999F-0B47351152D1"
+      ]
+    },
+    "69902": {
+      "eventPath": "/calendarevent/69902/BK-Elite-CB-Elites-2024",
+      "eventName": "BK Elite - CB Elites 2024",
+      "category": "1/2",
+      "official": true,
+      "startDate": "2024-02-03",
+      "endDate": "2024-02-04",
+      "visualCodes": [
+        "042C9B6F-64BA-448E-B633-B8D9CCCD8A37"
+      ]
+    },
+    "69903": {
+      "eventPath": "/calendarevent/69903/Tournoi-de-doubles-en-poules-du-BC-Soignies",
+      "eventName": "Tournoi de doubles en poules du BC Soignies",
+      "category": "7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-10",
+      "visualCodes": [
+        "8254F9CD-3814-4C2F-A991-136CAE724A2D"
+      ]
+    },
+    "69904": {
+      "eventPath": "/calendarevent/69904/Internationaal-Pouletornooi-Brasschaat",
+      "eventName": "Internationaal Pouletornooi Brasschaat",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "D0983897-3379-4610-838A-76278BE9B949"
+      ]
+    },
+    "69905": {
+      "eventPath": "/calendarevent/69905/PK-Jeugd-en-Senioren-Limburg-2023",
+      "eventName": "PK Jeugd en Senioren Limburg 2023",
+      "category": "Minibad -11 -13 -15 -17 +35 +40 +45 +50",
+      "official": false,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "192C7308-0CD2-4B78-8226-2323C2C569FE"
+      ]
+    },
+    "69906": {
+      "eventPath": "/calendarevent/69906/VVBBC-PK-jeugd-en-senioren",
+      "eventName": "VVBBC PK jeugd en senioren",
+      "category": "Minibad -11 -13 -15 -17 -19 +35 +45",
+      "official": false,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "4D9B1356-DB92-46D5-AF24-2BF8BFA3572D"
+      ]
+    },
+    "69907": {
+      "eventPath": "/calendarevent/69907/Provinciale-Kampioenschappen-Jeugd-WVBF",
+      "eventName": "Provinciale Kampioenschappen Jeugd WVBF",
+      "category": "-11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "94EE3C3E-27B8-4015-B87C-7687E180407F"
+      ]
+    },
+    "69908": {
+      "eventPath": "/calendarevent/69908/Charleroi-BC",
+      "eventName": "Charleroi BC",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "2D2825E9-4C6E-4AF5-8489-895EB8DD60D3"
+      ]
+    },
+    "69909": {
+      "eventPath": "/calendarevent/69909/Waremme-Fevrier-2023",
+      "eventName": "Waremme Février 2023",
+      "category": "2 3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-02-10",
+      "endDate": "2024-02-11",
+      "visualCodes": [
+        "8A46CE43-DFCF-4732-8EB2-451DCEFC566C"
+      ]
+    },
+    "69910": {
+      "eventPath": "/calendarevent/69910/9e-Nationaal-Toernooi-BC-Ombesa-2024",
+      "eventName": "9e Nationaal Toernooi BC Ombesa 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-17",
+      "endDate": "2024-02-18",
+      "visualCodes": [
+        "221226F2-E531-476D-BF9F-C868FA8595D3"
+      ]
+    },
+    "69913": {
+      "eventPath": "/calendarevent/69913/Badminton-Buggenhout-tornooi-2024",
+      "eventName": "Badminton Buggenhout tornooi 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-24",
+      "endDate": "2024-02-25",
+      "visualCodes": [
+        "24CAE3B7-743A-4CC0-BCD5-DAFCB95983DC"
+      ]
+    },
+    "69914": {
+      "eventPath": "/calendarevent/69914/TOURNOI-NATIONAL-DU-COQ-MOSAN",
+      "eventName": "TOURNOI NATIONAL DU COQ MOSAN",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-02-24",
+      "endDate": "2024-02-25",
+      "visualCodes": [
+        "903D0C7C-F64D-4E19-9783-AD565E640269"
+      ]
+    },
+    "69915": {
+      "eventPath": "/calendarevent/69915/Tournoi-BC-Peruwelz-2024",
+      "eventName": "Tournoi BC Peruwelz 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-24",
+      "endDate": "2024-02-25",
+      "visualCodes": [
+        "81B9272E-1B2E-40A2-8601-384F234FBD1D"
+      ]
+    },
+    "69917": {
+      "eventPath": "/calendarevent/69917/33e-Internationaal-tornooi-Badmintonclub-Dibad",
+      "eventName": "33e Internationaal tornooi Badmintonclub Dibad",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-03-02",
+      "endDate": "2024-03-03",
+      "visualCodes": [
+        "B9728596-1DCB-47C7-8A44-F3A2B765D707"
+      ]
+    },
+    "69918": {
+      "eventPath": "/calendarevent/69918/20ste-Internationaal-Tornooi-BC-Barloke-2024",
+      "eventName": "20ste Internationaal Tornooi BC Barloke 2024",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-03-02",
+      "endDate": "2024-03-03",
+      "visualCodes": [
+        "25735D3E-F584-416D-89F0-5B38FA7AAEED"
+      ]
+    },
+    "69920": {
+      "eventPath": "/calendarevent/69920/NBC-HUY-48eme-Tournoi-de-Mars",
+      "eventName": "NBC HUY - 48eme Tournoi de Mars",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-03-02",
+      "endDate": "2024-03-03",
+      "visualCodes": [
+        "8E007BA2-3E17-45E1-8B34-0E34B02F432D"
+      ]
+    },
+    "69921": {
+      "eventPath": "/calendarevent/69921/GRACE-JEUNE-11-13-15-17",
+      "eventName": "GRACE JEUNE -11 -13 -15 -17",
+      "category": "-11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-03-09",
+      "endDate": "2024-03-09",
+      "visualCodes": [
+        "42AE2EFE-85F2-44F7-B294-34ECB0ADC484"
+      ]
+    },
+    "69922": {
+      "eventPath": "/calendarevent/69922/Regenboogtornooi-Waregem-9-10-maart-2024",
+      "eventName": "Regenboogtornooi Waregem 9 & 10 maart 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10",
+      "official": true,
+      "startDate": "2024-03-09",
+      "endDate": "2024-03-10",
+      "visualCodes": [
+        "AF090692-BFD3-464B-9291-C6268185E37F"
+      ]
+    },
+    "69923": {
+      "eventPath": "/calendarevent/69923/La-Fine-Plume-2024-MontSaintGuilbert",
+      "eventName": "La Fine Plume 2024 Mont-Saint-Guilbert",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-03-09",
+      "endDate": "2024-03-10",
+      "visualCodes": [
+        "57960412-2C63-4FF6-8960-699E47208DC0"
+      ]
+    },
+    "69924": {
+      "eventPath": "/calendarevent/69924/BC-LIENNE-78-910-11-12-EN-POULES",
+      "eventName": "BC LIENNE 7/8 - 9/10 - 11 - 12 EN POULES",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-03-09",
+      "endDate": "2024-03-10",
+      "visualCodes": [
+        "19FF8DCC-5E71-4F39-B8E0-1EE0FDA4DCF0"
+      ]
+    },
+    "69925": {
+      "eventPath": "/calendarevent/69925/La-bourlette-Anderlues",
+      "eventName": "La bourlette Anderlues",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-03-09",
+      "endDate": "2024-03-10",
+      "visualCodes": [
+        "732799F1-CA3F-4C75-B4ED-D4473E7E274E"
+      ]
+    },
+    "69926": {
+      "eventPath": "/calendarevent/69926/Tournoi-double-Rixensart-BC",
+      "eventName": "Tournoi double Rixensart BC",
+      "category": "7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-03-16",
+      "endDate": "2024-03-16",
+      "visualCodes": [
+        "F27F2138-7261-4188-97A4-B5ACEE8CB2A7"
+      ]
+    },
+    "69927": {
+      "eventPath": "/calendarevent/69927/Tournoi-jeune-Rixensart-BC",
+      "eventName": "Tournoi jeune Rixensart BC",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-03-17",
+      "endDate": "2024-03-17",
+      "visualCodes": [
+        "158DA548-8B1C-4E58-ADE4-C2A1EF7764D2"
+      ]
+    },
+    "69928": {
+      "eventPath": "/calendarevent/69928/BC-Challenge-Poule",
+      "eventName": "BC Challenge Poule",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-03-16",
+      "endDate": "2024-03-17",
+      "visualCodes": [
+        "CDA17AF0-5D2E-489B-95E8-AF1260BEACB3"
+      ]
+    },
+    "69929": {
+      "eventPath": "/calendarevent/69929/Tournoi-du-BC-Enghien-Silly-majoritairement-en-poules",
+      "eventName": "Tournoi du BC Enghien - Silly (majoritairement en poules)",
+      "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-03-16",
+      "endDate": "2024-03-17",
+      "visualCodes": [
+        "A1A56A0B-66EA-4357-9D5F-58FEABD9398B"
+      ]
+    },
+    "69931": {
+      "eventPath": "/calendarevent/69931/BC-Ecaussinnois-Jeunes-24",
+      "eventName": "BC Ecaussinnois - Jeunes 24",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-03-23",
+      "endDate": "2024-03-23",
+      "visualCodes": [
+        "B361F86A-AA70-42F7-AC2F-CE57945443A4"
+      ]
+    },
+    "69932": {
+      "eventPath": "/calendarevent/69932/BC-Ecaussinnois-Veterans-24",
+      "eventName": "BC Ecaussinnois - Vétérans 24",
+      "category": "+35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-03-24",
+      "endDate": "2024-03-24",
+      "visualCodes": [
+        "6CD7FCE0-4A1A-4B45-9DE0-EDBF0294D99D"
+      ]
+    },
+    "69933": {
+      "eventPath": "/calendarevent/69933/MBC-Drop-Internationaal-Open-2024",
+      "eventName": "MBC Drop Internationaal Open 2024",
+      "category": "3/4 5/6 7/8 9 10/11 12",
+      "official": true,
+      "startDate": "2024-03-23",
+      "endDate": "2024-03-24",
+      "visualCodes": [
+        "89C31E79-8C44-42E3-9147-8147FD319B88"
+      ]
+    },
+    "69934": {
+      "eventPath": "/calendarevent/69934/Internationaal-Poule-Tornooi-Rijkerack-BC",
+      "eventName": "Internationaal Poule Tornooi Rijkerack BC",
+      "category": "3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-03-23",
+      "endDate": "2024-03-24",
+      "visualCodes": [
+        "B94CA4AB-B9CB-41E3-A15F-C9EC247568A4"
+      ]
+    },
+    "69935": {
+      "eventPath": "/calendarevent/69935/Mont-sur-Marchienne-1-a-8",
+      "eventName": "Mont sur Marchienne 1 à 8",
+      "category": "1/2 3/4 5/6 7/8",
+      "official": true,
+      "startDate": "2024-03-23",
+      "endDate": "2024-03-24",
+      "visualCodes": [
+        "02A9298A-D5C8-45E4-B6C4-4453C88E7881"
+      ]
+    },
+    "69936": {
+      "eventPath": "/calendarevent/69936/TOURNOI-JEUNES-VETERANS-DU-COQ-MOSAN",
+      "eventName": "TOURNOI JEUNES VETERANS DU COQ MOSAN",
+      "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-03-30",
+      "endDate": "2024-03-30",
+      "visualCodes": [
+        "1AD4B7CA-97DE-452C-A953-A22865D40164"
+      ]
+    },
+    "69938": {
+      "eventPath": "/calendarevent/69938/Paastornooi",
+      "eventName": "Paastornooi",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-03-30",
+      "endDate": "2024-03-31",
+      "visualCodes": [
+        "948BC900-81E9-4B00-97DE-8FDBE2335122"
+      ]
+    },
+    "69940": {
+      "eventPath": "/calendarevent/69940/BABOLAT-BrainelAlleud-BCCM-International-Championship-2024",
+      "eventName": "BABOLAT Braine-l'Alleud (BCCM) International Championship 2024",
+      "category": "2/3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-03-30",
+      "endDate": "2024-03-31",
+      "visualCodes": [
+        "6E2529DB-EE78-4977-B8F1-D7691CAF1C1F"
+      ]
+    },
+    "69941": {
+      "eventPath": "/calendarevent/69941/BRUSSELS-BADMINTON-CLUB",
+      "eventName": "BRUSSELS BADMINTON CLUB",
+      "category": "Minibad -11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-04-06",
+      "endDate": "2024-04-06",
+      "visualCodes": [
+        "1A7FF9F8-60A2-4D34-A324-562B9DA79E06"
+      ]
+    },
+    "69942": {
+      "eventPath": "/calendarevent/69942/Ciney-Jeunes-2024",
+      "eventName": "Ciney Jeunes 2024",
+      "category": "-11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-04-07",
+      "endDate": "2024-04-07",
+      "visualCodes": [
+        "BB3FBCE4-B9A0-4CB9-BE4E-5293599D748A"
+      ]
+    },
+    "69943": {
+      "eventPath": "/calendarevent/69943/Dropshot-Houthalen",
+      "eventName": "Dropshot Houthalen",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-04-06",
+      "endDate": "2024-04-07",
+      "visualCodes": [
+        "AA29F3A0-5259-47FA-BF3D-376FDE421F25"
+      ]
+    },
+    "69944": {
+      "eventPath": "/calendarevent/69944/Loverval-Avril-2024-Doubles-en-Poules",
+      "eventName": "Loverval Avril 2024 Doubles en Poules",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-04-06",
+      "endDate": "2024-04-07",
+      "visualCodes": [
+        "57F06969-4753-4005-9C6B-189ACAA33496"
+      ]
+    },
+    "69946": {
+      "eventPath": "/calendarevent/69946/International-Badminton-Tournament-Roeselare-BC",
+      "eventName": "International Badminton Tournament Roeselare BC",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-04-13",
+      "endDate": "2024-04-14",
+      "visualCodes": [
+        "B6C57E51-ECCD-40AA-8D35-9C0794313601"
+      ]
+    },
+    "69947": {
+      "eventPath": "/calendarevent/69947/BADSAX-AVRIL-2024",
+      "eventName": "BADSAX AVRIL 2024",
+      "category": "7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-04-13",
+      "endDate": "2024-04-14",
+      "visualCodes": [
+        "3D947956-10A2-4ED6-A49D-793A884B34AE"
+      ]
+    },
+    "69948": {
+      "eventPath": "/calendarevent/69948/ChestroBad-BC-Neufchateau-2024",
+      "eventName": "Chestro'Bad - BC Neufchâteau 2024",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-04-20",
+      "endDate": "2024-04-21",
+      "visualCodes": [
+        "8BBAFC02-54AF-46FA-8B8C-40A33DA3542E"
+      ]
+    },
+    "69950": {
+      "eventPath": "/calendarevent/69950/Orneau-Bad-Club-Gembloux-2024",
+      "eventName": "Orneau Bad Club Gembloux 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-04-20",
+      "endDate": "2024-04-21",
+      "visualCodes": [
+        "B80CC4C4-585D-46E8-AD92-64D6D4A92B6E"
+      ]
+    },
+    "69951": {
+      "eventPath": "/calendarevent/69951/BC-Valeureux-Liegeois-2024",
+      "eventName": "BC Valeureux Liegeois 2024",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-04-20",
+      "endDate": "2024-04-21",
+      "visualCodes": [
+        "6C942BC4-5B0C-41BD-A36F-246A153531DF"
+      ]
+    },
+    "69952": {
+      "eventPath": "/calendarevent/69952/Seniors-Bad79-2024",
+      "eventName": "Seniors Bad79 2024",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-04-20",
+      "endDate": "2024-04-21",
+      "visualCodes": []
+    },
+    "69953": {
+      "eventPath": "/calendarevent/69953/Jeugdtornooi-De-Dijlevallei-2024",
+      "eventName": "Jeugdtornooi De Dijlevallei 2024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-04-27",
+      "endDate": "2024-04-27",
+      "visualCodes": [
+        "B857D72D-F9C4-4985-AF41-8BDC3A18575D"
+      ]
+    },
+    "69955": {
+      "eventPath": "/calendarevent/69955/ABCDtoernooi-Lokerse",
+      "eventName": "ABCD-toernooi Lokerse",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-04-27",
+      "endDate": "2024-04-28",
+      "visualCodes": [
+        "DC720C90-8486-4D6E-B4C4-DB6E460A1B2C"
+      ]
+    },
+    "69956": {
+      "eventPath": "/calendarevent/69956/BC-La-Hulle-2024Profondeville-34-56-7-8-9-10-11-12-Novices",
+      "eventName": "BC La Hulle 2024-Profondeville 3/4 5/6 7 8 9 10 11 12 Novices",
+      "category": "3/4 5/6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-04-27",
+      "endDate": "2024-04-28",
+      "visualCodes": [
+        "0ECFF65A-5322-4303-96A3-E042A4927175"
+      ]
+    },
+    "69957": {
+      "eventPath": "/calendarevent/69957/4Ghent-BC-2024-22ste-eendaags-pouletoernooi",
+      "eventName": "4Ghent BC 2024 - 22ste eendaags pouletoernooi",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-04",
+      "visualCodes": [
+        "110553D7-D646-45BA-BA2B-325ADB4D5780"
+      ]
+    },
+    "69960": {
+      "eventPath": "/calendarevent/69960/BAF-FERNELMONT-TOP-12-34-56-78",
+      "eventName": "BAF FERNELMONT TOP 1/2 - 3/4 - 5/6 - 7/8",
+      "category": "1/2 3/4 5/6 7/8",
+      "official": true,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-05",
+      "visualCodes": [
+        "B0566AAB-96F6-4231-A3B0-09882AAAE271"
+      ]
+    },
+    "69961": {
+      "eventPath": "/calendarevent/69961/BC-Marche-2024-312",
+      "eventName": "BC Marche 2024 3-12",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-05",
+      "visualCodes": [
+        "3CE400B7-7E69-46EE-8506-554CBC9C6905"
+      ]
+    },
+    "69962": {
+      "eventPath": "/calendarevent/69962/ASD-Internationaal-dubbeltoernooi-Izegem-2024",
+      "eventName": "ASD Internationaal dubbeltoernooi Izegem 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-11",
+      "endDate": "2024-05-11",
+      "visualCodes": [
+        "8AB228A3-6897-44F7-8215-F773455CDB90"
+      ]
+    },
+    "69963": {
+      "eventPath": "/calendarevent/69963/BC-SaintLeger-2024",
+      "eventName": "BC Saint-Léger 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-11",
+      "endDate": "2024-05-12",
+      "visualCodes": [
+        "5A2BB3B1-F32D-4B91-AF40-BC75E45D5A6E"
+      ]
+    },
+    "69965": {
+      "eventPath": "/calendarevent/69965/Orneau-Bad-Club-Gembloux-Jeunes-2024",
+      "eventName": "Orneau Bad Club Gembloux Jeunes 2024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-05-11",
+      "endDate": "2024-05-12",
+      "visualCodes": [
+        "855DABA8-0DB5-4830-9A06-CAAA3F08FBA3"
+      ]
+    },
+    "69966": {
+      "eventPath": "/calendarevent/69966/BC-Limal-2024",
+      "eventName": "BC Limal 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-11",
+      "endDate": "2024-05-12",
+      "visualCodes": [
+        "EE96198A-C3B6-4537-8289-BD390F5FFF30"
+      ]
+    },
+    "69967": {
+      "eventPath": "/calendarevent/69967/IPJO",
+      "eventName": "IPJO",
+      "category": "",
+      "official": false,
+      "startDate": "2024-05-18",
+      "endDate": "2024-05-19",
+      "visualCodes": [
+        "0BE7EF53-1796-4D77-9BCB-435691CD9C71"
+      ]
+    },
+    "69968": {
+      "eventPath": "/calendarevent/69968/Ciney-Badminton-2024-3-a-12",
+      "eventName": "Ciney Badminton 2024 (3 à 12)",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-18",
+      "endDate": "2024-05-19",
+      "visualCodes": [
+        "4DB4F4E8-2E78-4D02-868C-962A72FAD9E5"
+      ]
+    },
+    "69969": {
+      "eventPath": "/calendarevent/69969/BC-Ecaussinnois-Adultes-23",
+      "eventName": "BC Ecaussinnois - Adultes 23",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-05-18",
+      "endDate": "2024-05-19",
+      "visualCodes": [
+        "F863A7AA-2459-49C9-BC84-2829C0F6DDD3"
+      ]
+    },
+    "69970": {
+      "eventPath": "/calendarevent/69970/BADCLUB-EGHEZEE-56789101112-EN-POULES",
+      "eventName": "BADCLUB EGHEZEE 5-6-7-8-9-10-11-12 EN POULES",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-05-25",
+      "endDate": "2024-05-25",
+      "visualCodes": [
+        "14A197D7-BBD7-4136-A706-6BB3C76A752F"
+      ]
+    },
+    "69972": {
+      "eventPath": "/calendarevent/69972/Opbad-Internationaal-Tornooi-Edmond-Bauduin",
+      "eventName": "Opbad Internationaal Tornooi Edmond Bauduin",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-05-25",
+      "endDate": "2024-05-26",
+      "visualCodes": [
+        "16D56180-4BEC-4585-9C96-EEF3FD98C7C5"
+      ]
+    },
+    "69973": {
+      "eventPath": "/calendarevent/69973/BC-VillersWanze-Mai-2024",
+      "eventName": "B.C. Villers-Wanze Mai 2024",
+      "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-05-25",
+      "endDate": "2024-05-26",
+      "visualCodes": []
+    },
+    "69974": {
+      "eventPath": "/calendarevent/69974/Tournoi-512-BC-VISE-2024",
+      "eventName": "Tournoi 5-12 BC VISE 2024",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-06-01",
+      "endDate": "2024-06-01",
+      "visualCodes": [
+        "780789AD-CDB1-4C1D-8B9D-02A380202364"
+      ]
+    },
+    "69975": {
+      "eventPath": "/calendarevent/69975/Les-fous-du-volant-thudinien-2023",
+      "eventName": "Les fous du volant thudinien 2023",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-06-01",
+      "endDate": "2024-06-02",
+      "visualCodes": [
+        "0A49E263-44F6-4CF5-8A2F-BA4F2876F972"
+      ]
+    },
+    "69976": {
+      "eventPath": "/calendarevent/69976/Tournoi-de-Seraing-2023",
+      "eventName": "Tournoi de Seraing (2023)",
+      "category": "1/2 3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-06-08",
+      "endDate": "2024-06-09",
+      "visualCodes": [
+        "F6597D18-CC54-4F92-810A-BCF27E0D46DC"
+      ]
+    },
+    "69977": {
+      "eventPath": "/calendarevent/69977/CB-Seniors-BK-Senioren-2024",
+      "eventName": "CB Seniors - BK Senioren 2024",
+      "category": "+35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-06-01",
+      "endDate": "2024-06-02",
+      "visualCodes": [
+        "562B76EE-63F2-40F3-86C9-A2D10C0681CD"
+      ]
+    },
+    "69978": {
+      "eventPath": "/calendarevent/69978/Jembad-Jeunes-Veterans-2024",
+      "eventName": "Jembad Jeunes & Vétérans (2024)",
+      "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-06-15",
+      "endDate": "2024-06-15",
+      "visualCodes": [
+        "C3AD7292-5D8B-4933-90D6-E589B2254946"
+      ]
+    },
+    "69979": {
+      "eventPath": "/calendarevent/69979/BC-Soignies-juin-2024",
+      "eventName": "BC Soignies - juin 2024",
+      "category": "1/2 3/4 5/6 7/8",
+      "official": true,
+      "startDate": "2024-06-15",
+      "endDate": "2024-06-16",
+      "visualCodes": [
+        "4FBEBBFE-3428-466E-A6F3-9C73815CA137"
+      ]
+    },
+    "69980": {
+      "eventPath": "/calendarevent/69980/Tornooi-BC-Beveren-2024",
+      "eventName": "Tornooi BC Beveren 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-06-22",
+      "endDate": "2024-06-23",
+      "visualCodes": [
+        "038C5D1C-D8CC-48D3-A6D0-6AC79624B14B"
+      ]
+    },
+    "69981": {
+      "eventPath": "/calendarevent/69981/Waterloo-Juin-2024",
+      "eventName": "Waterloo Juin 2024",
+      "category": "1 2 3 4 5 6 7 8",
+      "official": true,
+      "startDate": "2024-06-22",
+      "endDate": "2024-06-23",
+      "visualCodes": [
+        "D0CE0712-9E3D-43DE-845E-0EB649102AE4"
+      ]
+    },
+    "69982": {
+      "eventPath": "/calendarevent/69982/Plume-Volante-2024",
+      "eventName": "Plume Volante 2024",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-06-22",
+      "endDate": "2024-06-23",
+      "visualCodes": [
+        "DE107BEB-C128-44A5-8F5E-FFD7BB26DCC3"
+      ]
+    },
+    "69983": {
+      "eventPath": "/calendarevent/69983/27th-Chocolate-Championship",
+      "eventName": "27th Chocolate Championship",
+      "category": "1/2 3/4 5/6 7/8 9/10 11 12 -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-06-29",
+      "endDate": "2024-06-30",
+      "visualCodes": [
+        "803F18B9-F13B-43E8-92E8-0767CBB613A6"
+      ]
+    },
+    "69984": {
+      "eventPath": "/calendarevent/69984/BRUSSELS-BADMINTON-CLUB",
+      "eventName": "BRUSSELS BADMINTON CLUB",
+      "category": "+35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-07-01",
+      "endDate": "2024-07-01",
+      "visualCodes": []
+    },
+    "69985": {
+      "eventPath": "/calendarevent/69985/Tournoi-National-Malmedy-BC-2024",
+      "eventName": "Tournoi National Malmedy BC 2024",
+      "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-07-06",
+      "endDate": "2024-07-07",
+      "visualCodes": [
+        "E1E86D14-F3E4-4DAE-8C92-B7393E3746A7"
+      ]
+    },
+    "70091": {
+      "eventPath": "/calendarevent/70091/BC-Beaumontois-2024-Jeunes-Veterans",
+      "eventName": "BC Beaumontois 2024 - Jeunes & Vétérans",
+      "category": "Minibad -11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-01-06",
+      "endDate": "2024-01-06",
+      "visualCodes": []
+    },
+    "70092": {
+      "eventPath": "/calendarevent/70092/PERFORMANCE-ESNEUX-34-56-78-910-11-12",
+      "eventName": "PERFORMANCE ESNEUX 3/4 - 5/6 - 7/8 - 9/10 - 11 - 12",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-01-06",
+      "endDate": "2024-01-07",
+      "visualCodes": [
+        "05B6F792-67BD-4F9E-B8D1-8D99DE953107"
+      ]
+    },
+    "70093": {
+      "eventPath": "/calendarevent/70093/De-Bokkerijder-Pelt-Pouletoernooi",
+      "eventName": "De Bokkerijder Pelt Pouletoernooi",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-01-13",
+      "endDate": "2024-01-14",
+      "visualCodes": [
+        "6329B6F8-B2E9-459C-AD10-9D499EC59A5F"
+      ]
+    },
+    "70094": {
+      "eventPath": "/calendarevent/70094/East-Belgian-Cup-Eynatten-2024",
+      "eventName": "East Belgian Cup Eynatten 2024",
+      "category": "3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-28",
+      "visualCodes": []
+    },
+    "70095": {
+      "eventPath": "/calendarevent/70095/42e-Internationaal-De-Dijlevallei-tornooi",
+      "eventName": "42e Internationaal De Dijlevallei tornooi",
+      "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-02-17",
+      "endDate": "2024-02-18",
+      "visualCodes": [
+        "2D777558-41EB-4E06-8919-776225353BCD"
+      ]
+    },
+    "70096": {
+      "eventPath": "/calendarevent/70096/Walhain-2024",
+      "eventName": "Walhain 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-02-17",
+      "endDate": "2024-02-18",
+      "visualCodes": [
+        "5061E667-5F42-43AC-A773-6DA8EB875668"
+      ]
+    },
+    "70097": {
+      "eventPath": "/calendarevent/70097/Bertrix-fevrier-2024-5-a-12",
+      "eventName": "Bertrix février 2024 5 à 12",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-02-17",
+      "endDate": "2024-02-18",
+      "visualCodes": [
+        "0714B15D-D361-43BF-B4BC-6EFD497E4FC6"
+      ]
+    },
+    "70656": {
+      "eventPath": "/calendarevent/70656/BK-Gbadminton-CB-Parabadminton-2024",
+      "eventName": "BK G-badminton - CB Parabadminton 2024",
+      "category": "A B C Rolstoel/Fauteuil roulant",
+      "official": false,
+      "startDate": "2024-05-04",
+      "endDate": "2024-05-04",
+      "visualCodes": [
+        "0986472F-C1B3-4FFA-A99A-969D294FD933"
+      ]
+    },
+    "70815": {
+      "eventPath": "/calendarevent/70815/Bierset-Jeunes-veterans-2024",
+      "eventName": "Bierset Jeunes & vétérans 2024",
+      "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-01-27",
+      "endDate": "2024-01-27",
+      "visualCodes": [
+        "E06CC6D8-ED20-4CAC-8A89-ABE4FBD90352"
+      ]
+    },
+    "77055": {
+      "eventPath": "/calendarevent/77055/Summer-Event-2024",
+      "eventName": "Summer Event 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-08-17",
+      "endDate": "2024-08-18",
+      "visualCodes": [
+        "6CCB297F-DDBA-45F2-B66A-37F551BF0E13"
+      ]
+    },
+    "77056": {
+      "eventPath": "/calendarevent/77056/Apres-Conge-tornooi-Plumula-2024",
+      "eventName": "Après Congé tornooi Plumula 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-08-31",
+      "endDate": "2024-09-01",
+      "visualCodes": [
+        "E0936B60-C8D2-4691-92E5-38C0C7057D72"
+      ]
+    },
+    "77057": {
+      "eventPath": "/calendarevent/77057/La-Plume-StephanoiseOttignies-2024",
+      "eventName": "La Plume Stéphanoise-Ottignies 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-08-31",
+      "endDate": "2024-09-01",
+      "visualCodes": [
+        "515801D3-8D0E-48B0-9D53-16C5009D3978"
+      ]
+    },
+    "77058": {
+      "eventPath": "/calendarevent/77058/Yonex-Belgian-Junior-Master-Brons-Lokeren-2024",
+      "eventName": "Yonex Belgian Junior Master Brons Lokeren 2024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-09-07",
+      "endDate": "2024-09-07",
+      "visualCodes": [
+        "097A1876-EBDB-4D07-8112-8CD9885F33D1"
+      ]
+    },
+    "77059": {
+      "eventPath": "/calendarevent/77059/Saint-Job-2024",
+      "eventName": "Saint Job 2024",
+      "category": "1/2 3/4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-09-07",
+      "endDate": "2024-09-08",
+      "visualCodes": [
+        "F7561434-2AF2-432D-80E7-086A9CDD2A34"
+      ]
+    },
+    "77060": {
+      "eventPath": "/calendarevent/77060/BC-VillersWanze-2024",
+      "eventName": "B.C. Villers-Wanze 2024",
+      "category": "5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-09-07",
+      "endDate": "2024-09-08",
+      "visualCodes": [
+        "67DA199C-FE44-465D-BC6E-B8554EC5DE29"
+      ]
+    },
+    "77061": {
+      "eventPath": "/calendarevent/77061/Yonex-Belgian-International-2024",
+      "eventName": "Yonex Belgian International 2024",
+      "category": "1",
+      "official": true,
+      "startDate": "2024-09-11",
+      "endDate": "2024-09-14",
+      "visualCodes": []
+    },
+    "77062": {
+      "eventPath": "/calendarevent/77062/30th-International-Tournament-BC-De-Pluimplukkers",
+      "eventName": "30th International Tournament BC De Pluimplukkers",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-09-20",
+      "endDate": "2024-09-22",
+      "visualCodes": [
+        "E384DFB4-2F27-4DC9-BFF9-902052A3035C"
+      ]
+    },
+    "77063": {
+      "eventPath": "/calendarevent/77063/NBC-Huy-Tournoi-Septembre",
+      "eventName": "NBC Huy - Tournoi Septembre",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-09-21",
+      "endDate": "2024-09-22",
+      "visualCodes": [
+        "743376F8-6226-4A90-93EC-BA874EE68200"
+      ]
+    },
+    "77064": {
+      "eventPath": "/calendarevent/77064/Yonex-Belgian-Junior",
+      "eventName": "Yonex Belgian Junior",
+      "category": "1",
+      "official": true,
+      "startDate": "2024-09-20",
+      "endDate": "2024-09-22",
+      "visualCodes": []
+    },
+    "77065": {
+      "eventPath": "/calendarevent/77065/BC-Beaumontois-2024",
+      "eventName": "BC Beaumontois 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-09-21",
+      "endDate": "2024-09-22",
+      "visualCodes": [
+        "CD03CB7B-64EC-49A1-A070-8986232F7626"
+      ]
+    },
+    "77066": {
+      "eventPath": "/calendarevent/77066/Yonex-BJMC-Zilver-De-Bokkerijder-Pelt-2024",
+      "eventName": "Yonex BJMC Zilver De Bokkerijder Pelt 2024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-09-28",
+      "endDate": "2024-09-28",
+      "visualCodes": [
+        "64A62971-4320-445F-80A4-2C5C11DF7567"
+      ]
+    },
+    "77067": {
+      "eventPath": "/calendarevent/77067/17e-Internationaal-Toernooi-BC-Tielt",
+      "eventName": "17e Internationaal Toernooi BC Tielt",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-09-28",
+      "endDate": "2024-09-28",
+      "visualCodes": [
+        "29816FBC-463C-49F7-80BD-368AA1B18C44"
+      ]
+    },
+    "77068": {
+      "eventPath": "/calendarevent/77068/ATHOIS-LE-VOLANT",
+      "eventName": "ATHOIS LE VOLANT",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-09-28",
+      "endDate": "2024-09-29",
+      "visualCodes": [
+        "F070ED2A-7D15-467E-82B5-7240AB47BD1E"
+      ]
+    },
+    "77069": {
+      "eventPath": "/calendarevent/77069/Bertrix-septembre-2024-3-a-11",
+      "eventName": "Bertrix septembre 2024 3 à 11",
+      "category": "3/4 5/6 7/8 9/10 11",
+      "official": true,
+      "startDate": "2024-09-28",
+      "endDate": "2024-09-29",
+      "visualCodes": [
+        "2C57162B-522D-4371-A75C-1395FDBDDE22"
+      ]
+    },
+    "77070": {
+      "eventPath": "/calendarevent/77070/30ste-Leietornooi-Badmintonclub-LatemDe-Pinte",
+      "eventName": "30ste Leietornooi Badmintonclub Latem-De Pinte",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-05",
+      "endDate": "2024-10-06",
+      "visualCodes": [
+        "BD2F02DF-0C40-4CC8-A37E-EADCF8078E2A"
+      ]
+    },
+    "77071": {
+      "eventPath": "/calendarevent/77071/BC-Nivellois-National-2-a-11-2024",
+      "eventName": "B.C. Nivellois National 2 à 11 (2024)",
+      "category": "2 3 4 5 6 7 8 9 10 11",
+      "official": true,
+      "startDate": "2024-10-05",
+      "endDate": "2024-10-06",
+      "visualCodes": [
+        "0D5FEA62-FA42-44C4-92E0-E874ABAB803E"
+      ]
+    },
+    "77072": {
+      "eventPath": "/calendarevent/77072/MontsurMarchienne-RBC-Jeunes-et-Veterans-octobre-2024",
+      "eventName": "Mont-sur-Marchienne RBC - Jeunes et Vétérans - octobre 2024",
+      "category": "-11 -13 -15 -17 +35",
+      "official": false,
+      "startDate": "2024-10-12",
+      "endDate": "2024-10-12",
+      "visualCodes": [
+        "CA7FD702-DD16-41A2-9C1A-A9EC9888FC09"
+      ]
+    },
+    "77073": {
+      "eventPath": "/calendarevent/77073/Opbad-Internationaal-Pouletornooi",
+      "eventName": "Opbad Internationaal Pouletornooi",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-12",
+      "endDate": "2024-10-12",
+      "visualCodes": [
+        "6F9D50E0-DE9B-4D97-86AD-E0A364AA12A6"
+      ]
+    },
+    "77074": {
+      "eventPath": "/calendarevent/77074/Rixensart-BC-Tournoi-Octobre",
+      "eventName": "Rixensart BC Tournoi Octobre",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-12",
+      "endDate": "2024-10-13",
+      "visualCodes": [
+        "09D563D9-C67E-4363-B15A-9EF3CA7FE6F6"
+      ]
+    },
+    "77075": {
+      "eventPath": "/calendarevent/77075/As-du-Volant-Wellin-2024-7-a-12",
+      "eventName": "As du Volant Wellin 2024 (7 à 12)",
+      "category": "7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-12",
+      "endDate": "2024-10-13",
+      "visualCodes": [
+        "D9BA7E8F-3462-4C41-A062-0458120FDD1D"
+      ]
+    },
+    "77076": {
+      "eventPath": "/calendarevent/77076/BAF-FERNELMONT-INT-5-6-OCTOBRE-2024",
+      "eventName": "BAF FERNELMONT INT 5 & 6 OCTOBRE 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-05",
+      "endDate": "2024-10-06",
+      "visualCodes": [
+        "15224BA5-1A3E-41EB-9D35-CB759671FBF6"
+      ]
+    },
+    "77077": {
+      "eventPath": "/calendarevent/77077/MontsurMarchienne-RBC-7-a-12-octobre-2024",
+      "eventName": "Mont-sur-Marchienne RBC - 7 à 12 - octobre 2024",
+      "category": "7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-13",
+      "endDate": "2024-10-13",
+      "visualCodes": [
+        "5274DF6F-B002-4FF2-8D85-B39BB8A523C8"
+      ]
+    },
+    "77078": {
+      "eventPath": "/calendarevent/77078/Yonex-BJMC-brons-Georges-Rogiers-2024",
+      "eventName": "Yonex BJMC brons - Georges Rogiers 2024",
+      "category": "Minibad -11 -13 -15",
+      "official": false,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-19",
+      "visualCodes": [
+        "4288D985-E7A6-4459-9C3B-08C0263E9AE3"
+      ]
+    },
+    "77079": {
+      "eventPath": "/calendarevent/77079/Waterloo-Octobre-2024-Adultes-",
+      "eventName": "Waterloo Octobre 2024 Adultes ★★",
+      "category": "9 10 11 12",
+      "official": true,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-19",
+      "visualCodes": [
+        "DCEC0C9D-1F4B-4EAD-8484-7CAD2D2E6180"
+      ]
+    },
+    "77080": {
+      "eventPath": "/calendarevent/77080/Ros-Beiaardcup-2024",
+      "eventName": "Ros Beiaardcup 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-20",
+      "visualCodes": [
+        "E771BF8B-7BE1-439A-B4D0-785F25A607E2"
+      ]
+    },
+    "77081": {
+      "eventPath": "/calendarevent/77081/In-Flanders-Fields-Tournament-Ieper",
+      "eventName": "In Flanders Fields Tournament Ieper",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-20",
+      "visualCodes": [
+        "41D19813-BB7A-4E3C-BA99-D9F82AFA3549"
+      ]
+    },
+    "77082": {
+      "eventPath": "/calendarevent/77082/Tournoi-international-Badminton-Club-de-Saive-2024",
+      "eventName": "Tournoi international Badminton Club de Saive 2024",
+      "category": "4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-20",
+      "visualCodes": [
+        "06EF605A-3B2E-4EF6-85E0-994E7B226DF8"
+      ]
+    },
+    "77083": {
+      "eventPath": "/calendarevent/77083/JLS-Badminton-Roux",
+      "eventName": "JLS Badminton Roux",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-10-19",
+      "endDate": "2024-10-20",
+      "visualCodes": [
+        "5DB45F91-5587-4FC5-8CC7-4443C5C8741C"
+      ]
+    },
+    "77084": {
+      "eventPath": "/calendarevent/77084/Waterloo-Octobre-2024-Jeunes-",
+      "eventName": "Waterloo Octobre 2024 Jeunes ★",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-10-20",
+      "endDate": "2024-10-20",
+      "visualCodes": [
+        "E92847F2-392A-48FC-8F99-C7F7A5E020FC"
+      ]
+    },
+    "77085": {
+      "eventPath": "/calendarevent/77085/43e-internationaal-tornooi-DZ99",
+      "eventName": "43e internationaal tornooi DZ99",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-10-26",
+      "endDate": "2024-10-27",
+      "visualCodes": [
+        "475D04D1-5B8A-4BD3-84E1-8AD389E9D2B2"
+      ]
+    },
+    "77086": {
+      "eventPath": "/calendarevent/77086/Bad-Oupeye-2024",
+      "eventName": "Bad Oupeye 2024",
+      "category": "1/2 3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-10-26",
+      "endDate": "2024-10-27",
+      "visualCodes": [
+        "7B3F83E7-EBBC-4E53-ABF3-2AB01BAADDF2"
+      ]
+    },
+    "77087": {
+      "eventPath": "/calendarevent/77087/Tournoi-de-la-Toussaint-Chimay",
+      "eventName": "Tournoi de la Toussaint Chimay",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-10-26",
+      "endDate": "2024-10-27",
+      "visualCodes": [
+        "2BBC2221-E81E-43D3-B3C2-03D9CF21F594"
+      ]
+    },
+    "77088": {
+      "eventPath": "/calendarevent/77088/PK-Antwerpen-Volwassenen-2024",
+      "eventName": "PK Antwerpen Volwassenen 2024",
+      "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-02",
+      "visualCodes": [
+        "B76EAF05-60B3-412F-80AA-7DD8BEED87FF"
+      ]
+    },
+    "77089": {
+      "eventPath": "/calendarevent/77089/Provinciaal-Kampioenschap-PBO",
+      "eventName": "Provinciaal Kampioenschap PBO",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-03",
+      "visualCodes": [
+        "48420557-C241-4E6F-A7CC-E1A5CAC558EE"
+      ]
+    },
+    "77090": {
+      "eventPath": "/calendarevent/77090/PK-Limburg-2024",
+      "eventName": "PK Limburg 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-03",
+      "visualCodes": [
+        "5AEEDECF-631D-4713-AD1A-EE339F82D7EF"
+      ]
+    },
+    "77091": {
+      "eventPath": "/calendarevent/77091/VVBBC-PK-volwassenen",
+      "eventName": "VVBBC PK volwassenen",
+      "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-03",
+      "visualCodes": [
+        "E47466BA-1ABF-44C3-8BA4-E57F762C181E"
+      ]
+    },
+    "77092": {
+      "eventPath": "/calendarevent/77092/Provinciale-Kampioenschappen-WVBF",
+      "eventName": "Provinciale Kampioenschappen WVBF",
+      "category": "1 2/3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-03",
+      "visualCodes": [
+        "743C779E-61B0-4317-BDE0-BC4509040A5C"
+      ]
+    },
+    "77093": {
+      "eventPath": "/calendarevent/77093/Championnats-de-Ligue-Elites",
+      "eventName": "Championnats de Ligue Elites",
+      "category": "1/2 3",
+      "official": true,
+      "startDate": "2024-11-02",
+      "endDate": "2024-11-03",
+      "visualCodes": [
+        "28DB9045-3751-4B8D-B782-B441F3F1C6F7"
+      ]
+    },
+    "77094": {
+      "eventPath": "/calendarevent/77094/Blauwput-Jeugdtornooi-10112024",
+      "eventName": "Blauwput Jeugdtornooi 10112024",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-11-10",
+      "endDate": "2024-11-10",
+      "visualCodes": [
+        "9ACAD828-1C46-47B9-B465-0CA14A9EA7ED"
+      ]
+    },
+    "77095": {
+      "eventPath": "/calendarevent/77095/Bacss-International-2024",
+      "eventName": "Bacss International 2024",
+      "category": "4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-09",
+      "visualCodes": [
+        "8C8B81C3-7B61-4D11-AEBD-9EAF56607B0A"
+      ]
+    },
+    "77096": {
+      "eventPath": "/calendarevent/77096/Yonex-BJMC-Brons",
+      "eventName": "Yonex BJMC Brons",
+      "category": "-11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-09",
+      "visualCodes": [
+        "EE683817-31B4-438B-AF50-BB7D2A780A63"
+      ]
+    },
+    "77097": {
+      "eventPath": "/calendarevent/77097/Tournoi-712-de-doubles-du-BadBastogne",
+      "eventName": "Tournoi 7-12 de doubles du Bad'Bastogne",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-09",
+      "visualCodes": [
+        "0822DCF2-99A0-48E5-B1C2-47345F7CBAEF"
+      ]
+    },
+    "77098": {
+      "eventPath": "/calendarevent/77098/Tournoi-jeunes-du-BadBastogne",
+      "eventName": "Tournoi jeunes du Bad'Bastogne",
+      "category": "-11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-09",
+      "visualCodes": [
+        "1EF5DFA8-BC97-424A-821C-6DB410E77F9E"
+      ]
+    },
+    "77099": {
+      "eventPath": "/calendarevent/77099/Jodoigne-2024-3-a-12",
+      "eventName": "Jodoigne 2024 3 à 12",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-10",
+      "visualCodes": [
+        "6D5ED94E-58FE-49BE-B8BF-A496D56E99B6"
+      ]
+    },
+    "77100": {
+      "eventPath": "/calendarevent/77100/Loverval-Novembre-2024",
+      "eventName": "Loverval Novembre 2024",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-11-09",
+      "endDate": "2024-11-10",
+      "visualCodes": [
+        "8C9DE4D1-D61E-4EC3-B303-BE7904604167"
+      ]
+    },
+    "77101": {
+      "eventPath": "/calendarevent/77101/BK-Jeugd-CB-Juniors-2024",
+      "eventName": "BK Jeugd - CB Juniors 2024",
+      "category": "-11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-11-16",
+      "endDate": "2024-11-17",
+      "visualCodes": [
+        "3FD9BA05-5D0F-4A79-A52D-71D3F38C8331"
+      ]
+    },
+    "77102": {
+      "eventPath": "/calendarevent/77102/Internationaal-Tornooi-WitWit-Ronse-2024",
+      "eventName": "Internationaal Tornooi Wit-Wit Ronse 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-11-16",
+      "endDate": "2024-11-17",
+      "visualCodes": [
+        "8FD58BD2-5334-4121-BF53-8CB6B84AF614"
+      ]
+    },
+    "77103": {
+      "eventPath": "/calendarevent/77103/Sportsa-2024",
+      "eventName": "Sportsa 2024",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-11-16",
+      "endDate": "2024-11-17",
+      "visualCodes": [
+        "649013EB-B589-4F16-891F-4A20A69A7139"
+      ]
+    },
+    "77104": {
+      "eventPath": "/calendarevent/77104/GRACE-INTERNATIONAL-112",
+      "eventName": "GRACE INTERNATIONAL 1-12",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-11-16",
+      "endDate": "2024-11-17",
+      "visualCodes": [
+        "94BB82E1-F8D9-432B-A6A0-9272B2F3F147"
+      ]
+    },
+    "77105": {
+      "eventPath": "/calendarevent/77105/BRUSSELS-BADMINTON-CLUB",
+      "eventName": "BRUSSELS BADMINTON CLUB",
+      "category": "6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-16",
+      "endDate": "2024-11-17",
+      "visualCodes": [
+        "F54DD0E7-AF7E-4159-B098-9172E1B1F8A4"
+      ]
+    },
+    "77106": {
+      "eventPath": "/calendarevent/77106/Waremme-Novembre-2024",
+      "eventName": "Waremme Novembre 2024",
+      "category": "3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-11-23",
+      "endDate": "2024-11-23",
+      "visualCodes": [
+        "4EE9A78F-E602-4A60-8C9A-FFA738EA199B"
+      ]
+    },
+    "77107": {
+      "eventPath": "/calendarevent/77107/BC-K2-2024",
+      "eventName": "BC K2 2024",
+      "category": "5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-11-23",
+      "endDate": "2024-11-23",
+      "visualCodes": [
+        "934D2997-DDC9-4C81-B0CB-706538FEF548"
+      ]
+    },
+    "77108": {
+      "eventPath": "/calendarevent/77108/Vlaamse-Kampioenschappen-2024",
+      "eventName": "Vlaamse Kampioenschappen 2024",
+      "category": "1/2 3/4",
+      "official": true,
+      "startDate": "2024-11-23",
+      "endDate": "2024-11-24",
+      "visualCodes": [
+        "5B8FF05F-48D6-4A26-8A80-4A5B8C4D6F0D"
+      ]
+    },
+    "77109": {
+      "eventPath": "/calendarevent/77109/KRAAINEM-2024",
+      "eventName": "KRAAINEM 2024",
+      "category": "3 4/5 6/7 8/9 10/11 12",
+      "official": true,
+      "startDate": "2024-11-23",
+      "endDate": "2024-11-24",
+      "visualCodes": [
+        "DDEB5ABF-F162-4F4B-8EC5-5F898CEDABCE"
+      ]
+    },
+    "77111": {
+      "eventPath": "/calendarevent/77111/Waremme-Jeunes-et-Veterans-2024",
+      "eventName": "Waremme Jeunes et Vétérans 2024",
+      "category": "-11 -13 -15 -17 -19 +35 +40 +45 +50 +55 +60 +65",
+      "official": false,
+      "startDate": "2024-11-24",
+      "endDate": "2024-11-24",
+      "visualCodes": []
+    },
+    "77112": {
+      "eventPath": "/calendarevent/77112/Tournoi-jeunes-BC-K2-2024",
+      "eventName": "Tournoi jeunes BC K2 2024",
+      "category": "Minibad -11 -13 -15 -17 -19",
+      "official": false,
+      "startDate": "2024-11-24",
+      "endDate": "2024-11-24",
+      "visualCodes": [
+        "C975ED91-1F50-44F0-B4D3-597969F398B6"
+      ]
+    },
+    "77113": {
+      "eventPath": "/calendarevent/77113/Yonex-Belgian-Junior-Master-Circuit-Brons-Gitse-BC-2024",
+      "eventName": "Yonex Belgian Junior Master Circuit Brons Gitse BC 2024",
+      "category": "Minibad -11 -13 -15",
+      "official": false,
+      "startDate": "2024-11-30",
+      "endDate": "2024-11-30",
+      "visualCodes": [
+        "62C632A9-2B58-4B92-9A22-B64047665CC6"
+      ]
+    },
+    "77114": {
+      "eventPath": "/calendarevent/77114/Badminton-SaintGhislain",
+      "eventName": "Badminton Saint-Ghislain",
+      "category": "1 2 3 4 5 6 7 8",
+      "official": true,
+      "startDate": "2024-11-30",
+      "endDate": "2024-12-01",
+      "visualCodes": []
+    },
+    "77115": {
+      "eventPath": "/calendarevent/77115/Tournoi-BC-Namur-decembre-2024",
+      "eventName": "Tournoi BC Namur décembre 2024",
+      "category": "7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-11-30",
+      "endDate": "2024-12-01",
+      "visualCodes": [
+        "ED21DE73-C68E-4946-A850-9358F95896F3"
+      ]
+    },
+    "77116": {
+      "eventPath": "/calendarevent/77116/Herne-2024",
+      "eventName": "Herne 2024",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-12-07",
+      "endDate": "2024-12-08",
+      "visualCodes": [
+        "70F18047-19BF-4A27-9E95-2457B7ECF221"
+      ]
+    },
+    "77117": {
+      "eventPath": "/calendarevent/77117/TOURNOI-EN-POULES",
+      "eventName": "TOURNOI EN POULES",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2024-12-07",
+      "endDate": "2024-12-08",
+      "visualCodes": []
+    },
+    "77118": {
+      "eventPath": "/calendarevent/77118/BADSAX-DECEMBRE-2024",
+      "eventName": "BADSAX DECEMBRE 2024",
+      "category": "4/5 6/7 8/9",
+      "official": true,
+      "startDate": "2024-12-07",
+      "endDate": "2024-12-08",
+      "visualCodes": [
+        "AD797A46-FB7C-400B-B820-85AD56A45737"
+      ]
+    },
+    "77119": {
+      "eventPath": "/calendarevent/77119/Tournoi-International-Jeunes-Yonex-BJMC",
+      "eventName": "Tournoi International Jeunes Yonex BJMC",
+      "category": "-11 -13 -15 -17",
+      "official": false,
+      "startDate": "2024-12-14",
+      "endDate": "2024-12-14",
+      "visualCodes": [
+        "170EFEF7-9A95-4955-8CE0-6B93CE9B9E65"
+      ]
+    },
+    "77120": {
+      "eventPath": "/calendarevent/77120/Poule-tornooi-De-Mintons",
+      "eventName": "Poule tornooi De Mintons",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-12-21",
+      "endDate": "2024-12-21",
+      "visualCodes": [
+        "B651B93B-6900-431B-8FD2-6B54AFD8D555"
+      ]
+    },
+    "77121": {
+      "eventPath": "/calendarevent/77121/Kersttornooi-TORHOUT",
+      "eventName": "Kersttornooi TORHOUT",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-12-21",
+      "endDate": "2024-12-22",
+      "visualCodes": [
+        "FC373D26-22E8-4F7D-B97D-64498476B32D"
+      ]
+    },
+    "77122": {
+      "eventPath": "/calendarevent/77122/Tots-Kersttornooi",
+      "eventName": "Tots Kersttornooi",
+      "category": "3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2024-12-21",
+      "endDate": "2024-12-22",
+      "visualCodes": [
+        "5AD17142-0C58-4A05-96C8-152EA716A538"
+      ]
+    },
+    "77123": {
+      "eventPath": "/calendarevent/77123/Gullegemse-BC-2024",
+      "eventName": "Gullegemse BC 2024",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2024-12-28",
+      "endDate": "2024-12-29",
+      "visualCodes": [
+        "EC9E5BD2-6DCC-421C-AB43-40B4BF845277"
+      ]
+    },
+    "77134": {
+      "eventPath": "/calendarevent/77134/MBC-Drop-Internationaal-Jeugdtoernooi",
+      "eventName": "MBC Drop Internationaal Jeugdtoernooi",
+      "category": "Minibad -11 -13 -15 -17",
+      "official": false,
+      "startDate": "2025-01-25",
+      "endDate": "2025-01-25",
+      "visualCodes": [
+        "A682F652-2EFE-456E-BA41-D40290E1EBCB"
+      ]
+    },
+    "77136": {
+      "eventPath": "/calendarevent/77136/Tournoi-Nambad-doubles-2025",
+      "eventName": "Tournoi Nambad doubles 2025",
+      "category": "7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2025-01-25",
+      "endDate": "2025-01-26",
+      "visualCodes": [
+        "71CBDBBA-672C-4ED8-BF60-531AE3BD9493"
+      ]
+    },
+    "77137": {
+      "eventPath": "/calendarevent/77137/JetPlume-2025",
+      "eventName": "Jet'Plume 2025",
+      "category": "1/2 3/4 5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2025-01-25",
+      "endDate": "2025-01-26",
+      "visualCodes": [
+        "A28F7CF7-36D9-4C52-9A53-8BD8E1700C3A"
+      ]
+    },
+    "77139": {
+      "eventPath": "/calendarevent/77139/CB-ElitesBK-Elite-2025",
+      "eventName": "CB Elites - BK Elite 2025",
+      "category": "1/2",
+      "official": true,
+      "startDate": "2025-02-01",
+      "endDate": "2025-02-02",
+      "visualCodes": [
+        "29F755E3-EAB8-4220-A1B5-33F05A99EAFD"
+      ]
+    },
+    "77145": {
+      "eventPath": "/calendarevent/77145/Charleroi-BC",
+      "eventName": "Charleroi BC",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2025-02-08",
+      "endDate": "2025-02-09",
+      "visualCodes": [
+        "D25CD295-ED78-4A7A-B9AF-73778A76FDC4"
+      ]
+    },
+    "77212": {
+      "eventPath": "/calendarevent/77212/BADCLUBEGHEZEE",
+      "eventName": "BADCLUBEGHEZEE",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2025-05-24",
+      "endDate": "2025-05-24",
+      "visualCodes": [
+        "52EC9FE7-8745-4191-8A96-251C0FBF0712"
+      ]
+    },
+    "77214": {
+      "eventPath": "/calendarevent/77214/Opbad-Internationaal-Tornooi-Edmond-Bauduin",
+      "eventName": "Opbad Internationaal Tornooi Edmond Bauduin",
+      "category": "3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2025-05-24",
+      "endDate": "2025-05-25",
+      "visualCodes": [
+        "F871BAD3-8E12-42E8-A3AC-28D47FBF0338"
+      ]
+    },
+    "77215": {
+      "eventPath": "/calendarevent/77215/Les-fous-du-volant-thudinien-2025",
+      "eventName": "Les fous du volant thudinien 2025",
+      "category": "5/6 7/8 9/10 11 12",
+      "official": true,
+      "startDate": "2025-05-31",
+      "endDate": "2025-06-01",
+      "visualCodes": [
+        "5DD70C68-C6D7-4276-A58A-404E11836B60"
+      ]
+    },
+    "77216": {
+      "eventPath": "/calendarevent/77216/Tournoi-National-du-BC-Seraing",
+      "eventName": "Tournoi National du BC Seraing",
+      "category": "1/2 3/4 5/6 7/8 9/10 11/12",
+      "official": true,
+      "startDate": "2025-05-31",
+      "endDate": "2025-06-01",
+      "visualCodes": [
+        "F0EADEC4-2728-4A75-852B-B15B403B949D"
+      ]
+    },
+    "77218": {
+      "eventPath": "/calendarevent/77218/Tournoi-annuel-du-BC-Soignies",
+      "eventName": "Tournoi annuel du BC Soignies",
+      "category": "1/2 3/4 5/6 7/8 9/10",
+      "official": true,
+      "startDate": "2025-06-14",
+      "endDate": "2025-06-15",
+      "visualCodes": [
+        "D337A2CC-15AF-4639-8706-6812A14BD795"
+      ]
+    },
+    "77219": {
+      "eventPath": "/calendarevent/77219/Waterloo-International-2025",
+      "eventName": "Waterloo International 2025",
+      "category": "1 2 3 4 5 6 7 8 9 10",
+      "official": true,
+      "startDate": "2025-06-21",
+      "endDate": "2025-06-22",
+      "visualCodes": [
+        "DD354321-9656-44EE-B39C-7A8C76A86B7A"
+      ]
+    },
+    "77221": {
+      "eventPath": "/calendarevent/77221/28th-European-Chocolate-Championship",
+      "eventName": "28th European Chocolate Championship",
+      "category": "1/2 3/4 5/6 7/8 11 12",
+      "official": true,
+      "startDate": "2025-06-28",
+      "endDate": "2025-06-29",
+      "visualCodes": [
+        "940CA6A2-DB86-4A07-9E65-A4AE44A4709B"
+      ]
+    },
+    "77222": {
+      "eventPath": "/calendarevent/77222/Tournoi-National-Malmedy-BC-2025",
+      "eventName": "Tournoi National Malmedy BC 2025",
+      "category": "1 2 3 4 5 6 7 8 9 10 11 12",
+      "official": true,
+      "startDate": "2025-07-05",
+      "endDate": "2025-07-06",
+      "visualCodes": [
+        "7616FEB7-DF0A-45CC-9046-9CB6329E1782"
+      ]
+    },
+    "83514": {
+      "eventPath": "/calendarevent/83514/CB-Etudiants-BK-Studenten-2024",
+      "eventName": "CB Etudiants - BK Studenten 2024",
+      "category": "1/2/3/4 5/6",
+      "official": true,
+      "startDate": "2024-12-11",
+      "endDate": "2024-12-11",
+      "visualCodes": []
+    },
+    "87413": {
+      "eventPath": "/calendarevent/87413/31st-International-Tournament-BC-De-Pluimplukkers-2025",
+      "eventName": "31st International Tournament BC De Pluimplukkers 2025",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2025-09-19",
+      "endDate": "2025-09-21",
+      "visualCodes": [
+        "A8E9E2D6-D11D-4314-B029-3DE71F641ECC"
+      ]
+    },
+    "87415": {
+      "eventPath": "/calendarevent/87415/BC-Beaumontois-2025",
+      "eventName": "BC Beaumontois 2025",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2025-09-20",
+      "endDate": "2025-09-21",
+      "visualCodes": [
+        "B7B0A6E2-5B07-4A7E-9A1E-AF2AED177F5F"
+      ]
+    },
+    "87416": {
+      "eventPath": "/calendarevent/87416/NBC-HUYSeptembre",
+      "eventName": "NBC HUY - Septembre",
+      "category": "7 - 12",
+      "official": true,
+      "startDate": "2025-09-20",
+      "endDate": "2025-09-21",
+      "visualCodes": [
+        "E388E7B1-9C03-4AA9-886C-3A3F147FF4C4"
+      ]
+    },
+    "87417": {
+      "eventPath": "/calendarevent/87417/18e-Internationaal-toernooi-BC-Tielt",
+      "eventName": "18e Internationaal toernooi BC Tielt",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2025-09-27",
+      "endDate": "2025-09-27",
+      "visualCodes": [
+        "6FA26AAF-C896-48D1-A125-7A70FE9E2458"
+      ]
+    },
+    "87468": {
+      "eventPath": "/calendarevent/87468/Poule-tornooi-De-Mintons",
+      "eventName": "Poule tornooi De Mintons",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2025-12-20",
+      "endDate": "2025-12-20",
+      "visualCodes": [
+        "D729BDDA-9DBD-4112-A120-5EFB57BC2083"
+      ]
+    },
+    "87469": {
+      "eventPath": "/calendarevent/87469/Kersttornooi-TORHOUT",
+      "eventName": "Kersttornooi TORHOUT",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2025-12-20",
+      "endDate": "2025-12-21",
+      "visualCodes": [
+        "B4165BEC-DEAD-4021-8E82-52BC091D8A2B"
+      ]
+    },
+    "87471": {
+      "eventPath": "/calendarevent/87471/Gullegemse-BC-2025",
+      "eventName": "Gullegemse BC 2025",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2025-12-27",
+      "endDate": "2025-12-28",
+      "visualCodes": [
+        "C1596208-A54E-4420-AB7C-998F28D29DD1"
+      ]
+    },
+    "87472": {
+      "eventPath": "/calendarevent/87472/Internationaal-tornooi-De-Nekker-BC",
+      "eventName": "Internationaal tornooi De Nekker BC",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-01-03",
+      "endDate": "2026-01-04",
+      "visualCodes": [
+        "77CF8DE5-5ED6-49F4-A85F-7398E5CF3F48"
+      ]
+    },
+    "87473": {
+      "eventPath": "/calendarevent/87473/PERFORMANCE-ESNEUX",
+      "eventName": "PERFORMANCE ESNEUX",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-01-03",
+      "endDate": "2026-01-04",
+      "visualCodes": [
+        "BB35F7B9-AF95-4101-A522-4D044D48CDAB"
+      ]
+    },
+    "87476": {
+      "eventPath": "/calendarevent/87476/BC-Valeureux-Liegeois-Jeunes-C",
+      "eventName": "BC Valeureux Liégeois Jeunes C",
+      "category": "Jeugd",
+      "official": false,
+      "startDate": "2026-01-03",
+      "endDate": "2026-01-03",
+      "visualCodes": [
+        "93DF96FD-5C27-44AA-AB95-D6B875606EB4"
+      ]
+    },
+    "87481": {
+      "eventPath": "/calendarevent/87481/54e-Internationaal-Toernooi-Brugse-BC",
+      "eventName": "54e Internationaal Toernooi Brugse BC",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-01-17",
+      "endDate": "2026-01-18",
+      "visualCodes": [
+        "1A51895B-DC9D-4185-9E86-F97EA77077A8"
+      ]
+    },
+    "87482": {
+      "eventPath": "/calendarevent/87482/bc-ohey-2026",
+      "eventName": "bc ohey 2026",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-01-17",
+      "endDate": "2026-01-18",
+      "visualCodes": [
+        "93D52A3E-0C27-4BD4-93D7-566CE0BC3CB4"
+      ]
+    },
+    "87483": {
+      "eventPath": "/calendarevent/87483/BC-Limal-2026",
+      "eventName": "BC Limal 2026",
+      "category": "4 - 12",
+      "official": true,
+      "startDate": "2026-01-17",
+      "endDate": "2026-01-18",
+      "visualCodes": [
+        "71E2F0E5-D3EB-4473-BCA5-AEF06D878125"
+      ]
+    },
+    "87484": {
+      "eventPath": "/calendarevent/87484/BAD79-International-Jeunes-D-2026",
+      "eventName": "BAD79 International Jeunes D (2026)",
+      "category": "Jeugd",
+      "official": false,
+      "startDate": "2026-01-17",
+      "endDate": "2026-01-17",
+      "visualCodes": [
+        "13AB457A-B155-47D5-AEE0-C900A0A52FF2"
+      ]
+    },
+    "87485": {
+      "eventPath": "/calendarevent/87485/Les-Volants-jeunes-D-C-Veterans",
+      "eventName": "Les Volants jeunes (D & C) Vétérans",
+      "category": "Jeugd & Senioren",
+      "official": false,
+      "startDate": "2026-01-18",
+      "endDate": "2026-01-18",
+      "visualCodes": [
+        "5619583F-888A-4063-9F21-0C1D27BA1E87"
+      ]
+    },
+    "87486": {
+      "eventPath": "/calendarevent/87486/BAD79-International-Veterans-2026",
+      "eventName": "BAD79 International Vétérans 2026",
+      "category": "Senioren",
+      "official": false,
+      "startDate": "2026-01-18",
+      "endDate": "2026-01-18",
+      "visualCodes": [
+        "3B2CB9BE-E8FE-44BB-8542-7E359793D0DA"
+      ]
+    },
+    "87487": {
+      "eventPath": "/calendarevent/87487/JetPlume-2026",
+      "eventName": "Jet'Plume 2026",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-01-24",
+      "endDate": "2026-01-25",
+      "visualCodes": [
+        "AE4B728C-7020-44E0-9801-AC3674E59F60"
+      ]
+    },
+    "87488": {
+      "eventPath": "/calendarevent/87488/Tournoi-Nambad-Doubles-2026",
+      "eventName": "Tournoi Nambad Doubles 2026",
+      "category": "6 - 12",
+      "official": true,
+      "startDate": "2026-01-24",
+      "endDate": "2026-01-25",
+      "visualCodes": [
+        "130EF79B-809C-49B6-A9E5-51834759846F"
+      ]
+    },
+    "87489": {
+      "eventPath": "/calendarevent/87489/BIERSET-BC-JEUNES-DVETERANS",
+      "eventName": "BIERSET BC JEUNES (D) - VETERANS",
+      "category": "Jeugd & Senioren",
+      "official": false,
+      "startDate": "2026-01-24",
+      "endDate": "2026-01-24",
+      "visualCodes": []
+    },
+    "87490": {
+      "eventPath": "/calendarevent/87490/MBC-Drop-Internationaal-Jeugdtoernooi",
+      "eventName": "MBC Drop Internationaal Jeugdtoernooi",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-01-24",
+      "endDate": "2026-01-24",
+      "visualCodes": [
+        "AE13DB0D-6597-4B52-B7B2-AA117727EC16"
+      ]
+    },
+    "87491": {
+      "eventPath": "/calendarevent/87491/Tournoi-Jeunes-DebutantsChestroBad-2026",
+      "eventName": "Tournoi Jeunes Débutants - Chestro'Bad 2026",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-01-25",
+      "endDate": "2026-01-25",
+      "visualCodes": [
+        "7CC113BB-AA57-4979-BD5B-F19080914564"
+      ]
+    },
+    "87492": {
+      "eventPath": "/calendarevent/87492/BK-EliteCB-Elites-2026",
+      "eventName": "BK Elite - CB Elites 2026",
+      "category": "1 - 2",
+      "official": true,
+      "startDate": "2026-01-31",
+      "endDate": "2026-02-01",
+      "visualCodes": [
+        "31D0F8CB-9E6C-45C5-8616-06435A96C03C"
+      ]
+    },
+    "87494": {
+      "eventPath": "/calendarevent/87494/BC-EnghienSilly-Jeunes-D-C-2026",
+      "eventName": "BC Enghien-Silly Jeunes D & C 2026",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-01-31",
+      "endDate": "2026-01-31",
+      "visualCodes": [
+        "1ADC00BD-92AB-4A21-BBCF-5A9118FD9BF0"
+      ]
+    },
+    "87495": {
+      "eventPath": "/calendarevent/87495/BC-Waremme-Fevrier-2026",
+      "eventName": "BC Waremme Février 2026",
+      "category": "2 - 12",
+      "official": true,
+      "startDate": "2026-02-07",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "3BC22E7B-8751-4C38-8EF6-B6095FEF2A63"
+      ]
+    },
+    "87496": {
+      "eventPath": "/calendarevent/87496/Internationaal-Pouletornooi-Brasschaat-2026",
+      "eventName": "Internationaal Pouletornooi Brasschaat 2026",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-02-07",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "CEAFF586-426C-4CB6-BDD9-4F1302232DA3"
+      ]
+    },
+    "87497": {
+      "eventPath": "/calendarevent/87497/Charleroi-BC",
+      "eventName": "Charleroi BC",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-02-07",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "2CB6B206-B6DE-4016-BEC4-6480E01DC45B"
+      ]
+    },
+    "87500": {
+      "eventPath": "/calendarevent/87500/PK-Jeugd-WVBF",
+      "eventName": "PK Jeugd WVBF",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-02-07",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "AE0660C8-B6A3-4486-98B0-384C1B8DB3D5"
+      ]
+    },
+    "87502": {
+      "eventPath": "/calendarevent/87502/VVBBC-PK-jeugd-en-senioren",
+      "eventName": "VVBBC PK jeugd en senioren",
+      "category": "Minibad - Jeugd & Senioren",
+      "official": false,
+      "startDate": "2026-02-07",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "756C20E1-3C0D-49E6-A1C7-D8E57DEBFE81"
+      ]
+    },
+    "87503": {
+      "eventPath": "/calendarevent/87503/Tournoi-Jeunes-DC-du-BC-Soignies-2026",
+      "eventName": "Tournoi Jeunes D-C du BC Soignies 2026",
+      "category": "Jeugd",
+      "official": false,
+      "startDate": "2026-02-08",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "F4D4B298-E18E-49E4-BDC0-73080CD33958"
+      ]
+    },
+    "87504": {
+      "eventPath": "/calendarevent/87504/44e-Internationaal-De-Dijlevallei-tornooi",
+      "eventName": "44e Internationaal De Dijlevallei tornooi",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-02-14",
+      "endDate": "2026-02-15",
+      "visualCodes": [
+        "8821E2BB-B694-4122-BCF4-A94CB64183FB"
+      ]
+    },
+    "87505": {
+      "eventPath": "/calendarevent/87505/11e-Nationaal-toernooi-Ombesa",
+      "eventName": "11e Nationaal toernooi Ombesa",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-02-14",
+      "endDate": "2026-02-15",
+      "visualCodes": [
+        "0ED1C897-A594-49F4-8DE6-B98B1288A0CB"
+      ]
+    },
+    "87506": {
+      "eventPath": "/calendarevent/87506/WALHAIN-2026",
+      "eventName": "WALHAIN 2026",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-02-14",
+      "endDate": "2026-02-15",
+      "visualCodes": [
+        "68FF26CC-4D31-4F9F-9DE3-26EB89AD52E8"
+      ]
+    },
+    "87507": {
+      "eventPath": "/calendarevent/87507/Bertrix-fevrier-2026",
+      "eventName": "Bertrix février 2026",
+      "category": "4 - 12",
+      "official": true,
+      "startDate": "2026-02-14",
+      "endDate": "2026-02-15",
+      "visualCodes": [
+        "B076FD67-5195-4F1B-A387-CE46A37318A2"
+      ]
+    },
+    "87509": {
+      "eventPath": "/calendarevent/87509/PK-jeugd-veteranen-en-Gsport",
+      "eventName": "PK jeugd, veteranen en G-sport",
+      "category": "Minibad - Jeugd & Senioren",
+      "official": false,
+      "startDate": "2026-02-08",
+      "endDate": "2026-02-08",
+      "visualCodes": [
+        "6B138E74-61BA-4427-A4C8-42C82C9DEDFB"
+      ]
+    },
+    "87538": {
+      "eventPath": "/calendarevent/87538/Dropshot-Houthalen",
+      "eventName": "Dropshot Houthalen",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-04-11",
+      "endDate": "2026-04-12",
+      "visualCodes": [
+        "0BEEE45F-0CEB-4471-9D76-BF58CC9BEB6C"
+      ]
+    },
+    "87543": {
+      "eventPath": "/calendarevent/87543/BADSAX-AVRIL-2026",
+      "eventName": "BADSAX AVRIL 2026",
+      "category": "7 - 12",
+      "official": true,
+      "startDate": "2026-04-11",
+      "endDate": "2026-04-12",
+      "visualCodes": [
+        "33C69769-F432-4A20-977C-5099AD1EFE6D"
+      ]
+    },
+    "87544": {
+      "eventPath": "/calendarevent/87544/LobBad-2026",
+      "eventName": "Lob'Bad 2026",
+      "category": "9 - 12",
+      "official": true,
+      "startDate": "2026-04-11",
+      "endDate": "2026-04-11",
+      "visualCodes": [
+        "CD89F8DB-C3E4-439F-B1EA-559B197E910A"
+      ]
+    },
+    "87545": {
+      "eventPath": "/calendarevent/87545/Yonex-Belgian-Junior-Master-Brons-Badminton-Buggenhout-2026",
+      "eventName": "Yonex Belgian Junior Master Brons Badminton Buggenhout 2026",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-04-11",
+      "endDate": "2026-04-11",
+      "visualCodes": [
+        "A027F4F5-F7FD-4E12-835C-BF7AC03EC617"
+      ]
+    },
+    "87546": {
+      "eventPath": "/calendarevent/87546/BRUSSELS-BADMINTON-ClUB-Jeunes-D-C-2026",
+      "eventName": "BRUSSELS BADMINTON ClUB Jeunes D & C (2026)",
+      "category": "Minibad - Jeugd",
+      "official": false,
+      "startDate": "2026-04-11",
+      "endDate": "2026-04-11",
+      "visualCodes": [
+        "19999F28-5BCF-4C66-A431-9E28901D5056"
+      ]
+    },
+    "87547": {
+      "eventPath": "/calendarevent/87547/Ciney-Jeunes-2026-D-C",
+      "eventName": "Ciney Jeunes 2026 (D & C)",
+      "category": "Jeugd",
+      "official": false,
+      "startDate": "2026-04-12",
+      "endDate": "2026-04-12",
+      "visualCodes": [
+        "7E3FB5C4-4040-4602-A9C9-46F3592908D4"
+      ]
+    },
+    "87548": {
+      "eventPath": "/calendarevent/87548/BAD79-International-Seniors-2026",
+      "eventName": "BAD79 International Seniors 2026",
+      "category": "1 - 12",
+      "official": true,
+      "startDate": "2026-06-06",
+      "endDate": "2026-06-07",
+      "visualCodes": [
+        "EF09922E-5D9D-4D5B-90F1-1D5C04581205"
+      ]
+    },
+    "87568": {
+      "eventPath": "/calendarevent/87568/Opbad-Internationaal-Toernooi-Edmond-Bauduin",
+      "eventName": "Opbad Internationaal Toernooi Edmond Bauduin",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-05-23",
+      "endDate": "2026-05-24",
+      "visualCodes": [
+        "53480866-1726-42B7-A1DC-435A41B2D43E"
+      ]
+    },
+    "87569": {
+      "eventPath": "/calendarevent/87569/BRUSSELS-BADMINTON-CLUB",
+      "eventName": "BRUSSELS BADMINTON CLUB",
+      "category": "3 - 12",
+      "official": true,
+      "startDate": "2026-05-23",
+      "endDate": "2026-05-24",
+      "visualCodes": [
+        "811D0059-4044-4E99-BF23-48375D3A8C6F"
+      ]
+    },
+    "87570": {
+      "eventPath": "/calendarevent/87570/BADCLUBEGHEZEE",
+      "eventName": "BADCLUBEGHEZEE",
+      "category": "5 - 12",
+      "official": true,
+      "startDate": "2026-05-23",
+      "endDate": "2026-05-23",
+      "visualCodes": [
+        "6E04A18D-0F56-48B4-AB48-DCBD5DF61C70"
+      ]
+    },
+    "89594": {
+      "eventPath": "/calendarevent/89594/Recreantentornooi-BaZo",
+      "eventName": "Recreantentornooi BaZo",
+      "category": "Enkel, dubbel",
+      "official": false,
+      "startDate": "2026-03-08",
+      "endDate": "2026-03-08",
+      "visualCodes": []
+    },
+    "89776": {
+      "eventPath": "/calendarevent/89776/Recreantentornooi-Antverpino-Koninklijke-BC",
+      "eventName": "Recreantentornooi Antverpino Koninklijke BC",
+      "category": "Dubbel en gemengd",
+      "official": false,
+      "startDate": "2026-01-31",
+      "endDate": "2026-01-31",
+      "visualCodes": []
+    },
+    "90096": {
+      "eventPath": "/calendarevent/90096/Recreantentornooi-W-L",
+      "eventName": "Recreantentornooi W & L",
+      "category": "Dubbel en gemengd",
+      "official": false,
+      "startDate": "2026-01-04",
+      "endDate": "2026-01-04",
+      "visualCodes": []
+    },
+    "90296": {
+      "eventPath": "/calendarevent/90296/Recreantenchallenge-Smasj-Oudenburg-en-Gisbad-Gistel",
+      "eventName": "Recreantenchallenge Smasj Oudenburg en Gisbad Gistel",
+      "category": "Dubbel heren, dames en gemengd",
+      "official": false,
+      "startDate": "2026-02-17",
+      "endDate": "2026-02-17",
+      "visualCodes": []
+    },
+    "90565": {
+      "eventPath": "/calendarevent/90565/Recreantentornooi-OBTC-Oostende",
+      "eventName": "Recreantentornooi OBTC Oostende",
+      "category": "Dubbel en gemengd",
+      "official": false,
+      "startDate": "2026-04-06",
+      "endDate": "2026-04-06",
+      "visualCodes": []
+    },
+    "90641": {
+      "eventPath": "/calendarevent/90641/Recreantentornooi-BC-De-Pluimplukkers",
+      "eventName": "Recreantentornooi BC De Pluimplukkers",
+      "category": "Enkel, dubbel, gemengd",
+      "official": false,
+      "startDate": "2026-02-28",
+      "endDate": "2026-02-28",
+      "visualCodes": [
+        "F338F276-923E-48BF-94AA-7607B41D46AF"
+      ]
+    },
+    "90653": {
+      "eventPath": "/calendarevent/90653/Recreantentornooi-BC-Rivierenland",
+      "eventName": "Recreantentornooi BC Rivierenland",
+      "category": "Dubbel en gemengd",
+      "official": false,
+      "startDate": "2026-03-15",
+      "endDate": "2026-03-15",
+      "visualCodes": []
+    },
+    "90855": {
+      "eventPath": "/calendarevent/90855/Recreantentornooi-Steenokkerzeel-Badmintonclub-B52s",
+      "eventName": "Recreantentornooi Steenokkerzeel Badmintonclub B52's",
+      "category": "Dubbel en gemengd",
+      "official": false,
+      "startDate": "2026-04-26",
+      "endDate": "2026-04-26",
+      "visualCodes": []
+    }
+  }
+}

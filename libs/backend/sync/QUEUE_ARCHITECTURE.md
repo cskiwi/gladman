@@ -100,6 +100,34 @@ Each queue has its own event listener:
 
 All listeners extend a shared `BaseQueueEventsListener` class to avoid code duplication.
 
+## Tournament Archive
+
+`TournamentScrapeService` stores everything it scrapes in `data/tournament-archive.json` and reads that file first, so
+finished years are only scraped once.
+
+- **Legacy site (up to 2025):** `calendars` and `events` come from the web archive, which is heavily rate limited. They
+  never change once stored.
+- **Current site:** `modernCalendars` holds the tournaments that have a tournament link. One request returns every year the
+  site offers, and all of them are stored. A year is refreshed on each scrape until it is scraped after it ended; then
+  `isFinal` is set and it is never fetched again.
+- **Dropped years:** if the site removes a year before it became final, scraping uses the last stored version. Cleanup
+  refuses to run, because late additions could be missing.
+
+Working with the file:
+
+- `official` records whether the category made the tournament official. The scraper recalculates it from `category`, so
+  change `category` rather than `official` to correct an entry.
+- Commit the file after a scrape to share the results.
+- Set `TOURNAMENT_ARCHIVE_PATH` to store it elsewhere, such as on a persistent volume.
+- Workers on the same machine can write to it at the same time.
+- To fetch an entry again, remove it from the file.
+
+Import a local mirror of the legacy site with:
+
+```bash
+npx nx run backend-sync:import-tournament-archive --mirror="C:\path\to\www.badmintonvlaanderen.be"
+```
+
 ## Benefits
 
 1. **Proper separation of concerns** - Each processor handles its specific job types

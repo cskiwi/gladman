@@ -3,6 +3,7 @@ import { Job, Queue } from 'bullmq';
 import { And, In, LessThan, MoreThanOrEqual, Not } from 'typeorm';
 import { JOB_TYPES, TournamentScrapeEventJobData, TournamentScrapeYearCleanupJobData, TournamentScrapeYearJobData } from '../../queues/sync.queue';
 import { SyncService } from '../../services/sync.service';
+import { TournamentArchiveStore } from './tournament-archive.store';
 import { TournamentScrapeService } from './tournament-scrape.service';
 
 jest.mock('@app/models', () => ({ TournamentEvent: { findOne: jest.fn(), find: jest.fn() } }), { virtual: true });
@@ -50,14 +51,22 @@ describe('TournamentScrapeService', () => {
   let mockRecalc: jest.Mock;
   let mockProgress: jest.Mock;
   let mockFetch: jest.SpiedFunction<typeof fetch>;
+  let mockStore: { findCalendar: jest.Mock; findModernCalendar: jest.Mock; findEvent: jest.Mock; add: jest.Mock };
 
   beforeEach(() => {
     mockAdd = jest.fn().mockResolvedValue(undefined);
     mockRecalc = jest.fn().mockResolvedValue(undefined);
     mockProgress = jest.fn().mockResolvedValue(undefined);
+    mockStore = {
+      findCalendar: jest.fn().mockResolvedValue(undefined),
+      findModernCalendar: jest.fn().mockResolvedValue(undefined),
+      findEvent: jest.fn().mockResolvedValue(undefined),
+      add: jest.fn().mockResolvedValue(undefined),
+    };
     service = new TournamentScrapeService(
       { add: mockAdd } as unknown as Queue,
       { queueTournamentRankingRecalc: mockRecalc } as unknown as SyncService,
+      mockStore as unknown as TournamentArchiveStore,
     );
     mockFetch = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(createCalendar(createRow(2026, FIRST_CODE, '7 - 12'))));
     jest.mocked(TournamentEvent.find).mockResolvedValue([]);
@@ -396,5 +405,129 @@ describe('TournamentScrapeService', () => {
     expect(inputTournament.official).toBe(false);
     expect(mockSave).toHaveBeenCalledTimes(1);
     expect(mockRecalc).toHaveBeenCalledWith(expect.objectContaining({ tournamentId: 'missing-id', action: 'remove' }));
+  });
+
+  describe('tournament archive', () => {
+    const eventPath = '/calendarevent/123/Legacy';
+    const calendarEvent = { eventPath, eventName: 'Legacy & Club', category: '1 - 12', official: true };
+    const eventJob = {
+      data: { year: 2024, eventName: 'Legacy', eventUrl: `${ARCHIVE_URL}${eventPath}`, category: '1 - 12' },
+    } as Job<TournamentScrapeEventJobData>;
+    const cleanupJob = { data: { year: 2024 } } as Job<TournamentScrapeYearCleanupJobData>;
+
+    it('processes a stored year without any web request', async () => {
+      mockStore.findCalendar.mockResolvedValue([calendarEvent]);
+      mockStore.findEvent.mockResolvedValue({ eventPath, category: '1 - 12', visualCodes: [FIRST_CODE] });
+      await service.processScrapeYear({ data: { year: 2024 } } as Job<TournamentScrapeYearJobData>, mockProgress);
+      await service.processScrapeEvent(eventJob, mockProgress);
+      await service.processScrapeYearCleanup(cleanupJob, mockProgress);
+      expect(mockFetch).not.toHaveBeenCalled();
+      expect(mockAdd).toHaveBeenCalledWith(
+        JOB_TYPES.TOURNAMENT_SCRAPE_EVENT,
+        expect.objectContaining({ eventUrl: `${ARCHIVE_URL}${eventPath}`, eventName: 'Legacy & Club', category: '1 - 12' }),
+      );
+      expect(TournamentEvent.findOne).toHaveBeenCalledWith({ where: { visualCode: FIRST_CODE } });
+      expect(TournamentEvent.find).toHaveBeenCalledWith(
+        expect.objectContaining({ where: expect.objectContaining({ visualCode: Not(In([FIRST_CODE])) }) }),
+      );
+    });
+
+    it('stores fetched calendars and event pages', async () => {
+      mockFetch.mockResolvedValueOnce(new Response(createArchivedCalendar(2024))).mockResolvedValueOnce(new Response(createArchivedEvent()));
+      await service.processScrapeYearCleanup(cleanupJob, mockProgress);
+      expect(mockStore.add).toHaveBeenNthCalledWith(1, { calendars: [{ year: 2024, events: [calendarEvent] }] });
+      expect(mockStore.add).toHaveBeenNthCalledWith(2, {
+        events: [expect.objectContaining({ eventPath, category: '1 - 12', official: true, visualCodes: [FIRST_CODE] })],
+      });
+    });
+
+    describe('modern calendar', () => {
+      const yearJob = { data: { year: 2026, runCleanup: false } } as Job<TournamentScrapeYearJobData>;
+      const modernCleanupJob = { data: { year: 2026 } } as Job<TournamentScrapeYearCleanupJobData>;
+      const eventUrl = `https://badvla.tournamentsoftware.com/tournament/${FIRST_CODE}`;
+      const tournament = { visualCode: FIRST_CODE, eventUrl, eventName: 'Tournament & Club', category: '1 - 12' };
+      const storedTournament = { ...tournament, official: true };
+
+      it('stores every offered year from one request, final only once the year is over', async () => {
+        jest.useFakeTimers({ now: new Date(2027, 0, 1, 3) });
+        mockFetch.mockResolvedValue(new Response(createCalendar(createRow(2026, FIRST_CODE, '1 - 12') + createRow(2027, SECOND_CODE, 'Jeugd'))));
+        await service.processScrapeYear({ data: { year: 2027, runCleanup: false } } as Job<TournamentScrapeYearJobData>, mockProgress);
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+        expect(mockStore.add).toHaveBeenCalledWith({
+          modernCalendars: {
+            2026: { isFinal: true, tournaments: [storedTournament] },
+            2027: { isFinal: false, tournaments: [expect.objectContaining({ visualCode: SECOND_CODE, official: false })] },
+          },
+        });
+      });
+
+      it('processes a final year without any web request', async () => {
+        mockStore.findModernCalendar.mockResolvedValue({ isFinal: true, tournaments: [storedTournament] });
+        await service.processScrapeYear(yearJob, mockProgress);
+        await service.processScrapeYearCleanup(modernCleanupJob, mockProgress);
+        expect(mockFetch).not.toHaveBeenCalled();
+        expect(mockAdd).toHaveBeenCalledWith(JOB_TYPES.TOURNAMENT_SCRAPE_EVENT, expect.objectContaining(tournament));
+        expect(TournamentEvent.find).toHaveBeenCalledTimes(1);
+      });
+
+      it('refreshes a year that is not final', async () => {
+        mockStore.findModernCalendar.mockResolvedValue({ isFinal: false, tournaments: [storedTournament] });
+        mockFetch.mockResolvedValue(new Response(createCalendar(createRow(2026, SECOND_CODE, '1 - 12'))));
+        await service.processScrapeYear(yearJob, mockProgress);
+        expect(mockAdd).toHaveBeenCalledTimes(1);
+        expect(mockAdd).toHaveBeenCalledWith(JOB_TYPES.TOURNAMENT_SCRAPE_EVENT, expect.objectContaining({ visualCode: SECOND_CODE }));
+      });
+
+      it('uses the last stored version of a dropped year for scraping but not for cleanup', async () => {
+        mockStore.findModernCalendar.mockResolvedValue({ isFinal: false, tournaments: [storedTournament] });
+        mockFetch.mockImplementation(
+          async (): Promise<Response> => new Response('<select class="tornooi-year"><option value="2028">2028</option></select>'),
+        );
+        await service.processScrapeYear(yearJob, mockProgress);
+        expect(mockAdd).toHaveBeenCalledWith(JOB_TYPES.TOURNAMENT_SCRAPE_EVENT, expect.objectContaining(tournament));
+        await expect(service.processScrapeYearCleanup(modernCleanupJob, mockProgress)).rejects.toThrow('does not offer year 2026');
+        expect(TournamentEvent.find).not.toHaveBeenCalled();
+      });
+
+      it('uses a stored web archive calendar for 2025 without visiting the modern site', async () => {
+        mockStore.findCalendar.mockResolvedValue([calendarEvent]);
+        await service.processScrapeYear({ data: { year: 2025 } } as Job<TournamentScrapeYearJobData>, mockProgress);
+        expect(mockFetch).not.toHaveBeenCalled();
+      });
+    });
+
+    it('stores the official status of every calendar event', async () => {
+      const inputRows: string =
+        createArchivedRow('<a href="../../calendarevent/123/Official">Official</a>', '3 - 12') +
+        createArchivedRow('<a href="../../calendarevent/456/Youth">Youth</a>', '-11 -13');
+      mockFetch.mockResolvedValue(new Response(createArchivedCalendar(2024, inputRows)));
+      await service.processScrapeYear({ data: { year: 2024, runCleanup: false } } as Job<TournamentScrapeYearJobData>, mockProgress);
+      expect(mockStore.add.mock.calls[0][0].calendars[0].events).toEqual([
+        expect.objectContaining({ eventName: 'Official', official: true }),
+        expect.objectContaining({ eventName: 'Youth', official: false }),
+      ]);
+    });
+
+    it('stores an event page that has no tournament link', async () => {
+      mockFetch.mockResolvedValue(new Response('<time itemprop="startDate" datetime="2024-01-06">6 januari 2024</time>'));
+      await service.processScrapeEvent(eventJob, mockProgress);
+      expect(mockStore.add).toHaveBeenCalledWith({
+        events: [expect.objectContaining({ eventPath, startDate: '2024-01-06', endDate: '2024-01-06', visualCodes: [] })],
+      });
+    });
+
+    it('does not store unrecognized pages', async () => {
+      mockFetch.mockResolvedValue(new Response('<html>Archive error</html>'));
+      await service.processScrapeEvent(eventJob, mockProgress);
+      expect(mockStore.add).not.toHaveBeenCalled();
+    });
+
+    it('still processes the event when the archive file is unusable', async () => {
+      mockStore.findEvent.mockRejectedValue(new Error('Invalid tournament archive'));
+      mockStore.add.mockRejectedValue(new Error('Read-only file system'));
+      mockFetch.mockResolvedValue(new Response(createArchivedEvent()));
+      await service.processScrapeEvent(eventJob, mockProgress);
+      expect(TournamentEvent.findOne).toHaveBeenCalledWith({ where: { visualCode: FIRST_CODE } });
+    });
   });
 });

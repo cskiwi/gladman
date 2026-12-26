@@ -24,6 +24,7 @@ import {
   RankingCalcService,
   RankingSyncProcessor,
   RankingSyncService,
+  TournamentArchiveStore,
   TournamentDrawSyncService,
   TournamentEntrySyncService,
   TournamentEventProcessor,
@@ -142,6 +143,7 @@ import { SyncService } from './services/sync.service';
     TournamentEntrySyncService,
     TournamentRankingRecalcService,
     TournamentScrapeService,
+    TournamentArchiveStore,
     TournamentStandingSyncService,
     TournamentPlanningService,
     // Shared sync services

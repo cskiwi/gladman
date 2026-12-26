@@ -11,6 +11,9 @@ import {
   TournamentScrapeYearJobData,
 } from '../../queues/sync.queue';
 import { SyncService } from '../../services/sync.service';
+import { TournamentArchiveParser } from './tournament-archive.parser';
+import { TournamentArchiveStore } from './tournament-archive.store';
+import { ArchivedCalendarEvent, ArchivedEvent, ModernCalendar, ModernTournament, TournamentArchiveAdditions } from './tournament-archive.types';
 
 const BASE_URL = 'https://badminton.vlaanderen';
 const CALENDAR_PATH = '/competitie/tornooien/';
@@ -45,11 +48,13 @@ interface ScrapedEventDetails {
 @Injectable()
 export class TournamentScrapeService {
   private readonly logger = new Logger(TournamentScrapeService.name);
+  private readonly archiveParser = new TournamentArchiveParser();
 
   constructor(
     @InjectQueue(TOURNAMENT_DISCOVERY_QUEUE)
     private readonly discoveryQueue: Queue,
     private readonly syncService: SyncService,
+    private readonly archiveStore: TournamentArchiveStore,
   ) {}
 
   async processScrapeYear(job: Job<TournamentScrapeYearJobData>, updateProgress: (progress: number) => Promise<void>): Promise<void> {
@@ -61,7 +66,8 @@ export class TournamentScrapeService {
     const events: (CalendarEvent | CalendarTournament)[] = await this.fetchCalendarEvents(year);
     this.logger.log(`Found ${events.length} calendar events for ${year}`);
     const eventsToQueue = events.filter(
-      (event: CalendarEvent | CalendarTournament): boolean => 'visualCode' in event || this.parseOfficialCategory(event.category).official,
+      (event: CalendarEvent | CalendarTournament): boolean =>
+        'visualCode' in event || this.archiveParser.parseOfficialCategory(event.category).official,
     );
 
     await updateProgress(10);
@@ -110,7 +116,7 @@ export class TournamentScrapeService {
       return;
     }
 
-    const { official, levelMin, levelMax } = this.parseOfficialCategory(category);
+    const { official, levelMin, levelMax } = this.archiveParser.parseOfficialCategory(category);
     const levelDescription: string = official ? ` (levels ${levelMin}-${levelMax})` : '';
 
     this.logger.log(`Event "${eventName}" (${year}): ${visualCodes.length} tournament(s), official=${official}${levelDescription}`);
@@ -169,12 +175,12 @@ export class TournamentScrapeService {
 
   private async fetchEventDetails(data: TournamentScrapeEventJobData): Promise<ScrapedEventDetails> {
     const { eventUrl, eventName, category, visualCode } = data;
-    const visualCodes: string[] = visualCode ? [visualCode.toUpperCase()] : this.extractTournamentIds(eventUrl);
+    const visualCodes: string[] = visualCode ? [visualCode.toUpperCase()] : this.archiveParser.extractTournamentIds(eventUrl);
     if (category !== undefined) {
       if (visualCodes.length > 0) {
         return { visualCodes, category };
       }
-      const details: ScrapedEventDetails = await this.fetchLegacyEventDetails(eventUrl, false);
+      const details: ScrapedEventDetails = await this.fetchLegacyEventDetails(eventUrl, category);
       return { visualCodes: details.visualCodes, category };
     }
     if (visualCodes.length > 0) {
@@ -183,21 +189,46 @@ export class TournamentScrapeService {
     return this.fetchLegacyEventDetails(eventUrl);
   }
 
-  private async fetchLegacyEventDetails(eventUrl: string, includeCategory = true): Promise<ScrapedEventDetails> {
+  private async fetchLegacyEventDetails(eventUrl: string, calendarCategory?: string): Promise<ScrapedEventDetails> {
+    const eventPath: string = this.archiveParser.parseEventPath(eventUrl);
+    const storedEvent: ArchivedEvent | undefined = await this.readArchive(() => this.archiveStore.findEvent(eventPath));
+    const storedCategory: string | null = calendarCategory ?? storedEvent?.category ?? null;
+    if (storedEvent && storedCategory !== null) {
+      this.logger.debug(`Using stored archive event: ${eventPath}`);
+      return { visualCodes: storedEvent.visualCodes, category: storedCategory };
+    }
     await new Promise((resolve) => setTimeout(resolve, 300));
-    const archivedUrl: string = this.createArchivedEventUrl(eventUrl);
+    const archivedUrl: string = this.createArchivedUrl(eventPath);
     const html: string | null = await this.fetchPage(archivedUrl);
     if (!html) {
       throw new Error(`Could not fetch archived event page: ${archivedUrl}`);
     }
-    const category: string | null = includeCategory ? this.extractFieldValue(html, 'Categorie') : null;
-    if (includeCategory && category === null) {
+    const event: ArchivedEvent | null = this.archiveParser.parseEvent(html, eventPath, calendarCategory);
+    if (event) {
+      await this.saveArchive({ events: [event] });
+    }
+    const category: string | null = calendarCategory ?? event?.category ?? null;
+    if (category === null) {
       throw new Error(`Missing category on archived event page: ${archivedUrl}`);
     }
-    return {
-      visualCodes: this.extractTournamentIds(html),
-      category,
-    };
+    return { visualCodes: event?.visualCodes ?? [], category };
+  }
+
+  private async readArchive<T>(read: () => Promise<T | undefined>): Promise<T | undefined> {
+    try {
+      return await read();
+    } catch (err) {
+      this.logger.warn(`Could not read tournament archive, fetching from the web: ${err instanceof Error ? err.message : err}`);
+      return undefined;
+    }
+  }
+
+  private async saveArchive(additions: TournamentArchiveAdditions): Promise<void> {
+    try {
+      await this.archiveStore.add(additions);
+    } catch (err) {
+      this.logger.warn(`Could not update tournament archive: ${err instanceof Error ? err.message : err}`);
+    }
   }
 
   private async updateTournamentOfficialStatus(visualCode: string, official: boolean, eventName: string): Promise<void> {
@@ -265,32 +296,78 @@ export class TournamentScrapeService {
     return retryIndex === 0 ? FIRST_RATE_LIMIT_RETRY_DELAY_MS : SECOND_RATE_LIMIT_RETRY_DELAY_MS;
   }
 
-  private async fetchCalendarEvents(year: number): Promise<(CalendarEvent | CalendarTournament)[]> {
+  private async fetchCalendarEvents(year: number, allowSnapshot = true): Promise<(CalendarEvent | CalendarTournament)[]> {
     if (year < FIRST_MODERN_CALENDAR_YEAR) {
+      return this.fetchArchivedCalendarEvents(year);
+    }
+    const storedCalendar: ModernCalendar | undefined = await this.readArchive(() => this.archiveStore.findModernCalendar(year));
+    if (storedCalendar?.isFinal) {
+      this.logger.log(`Using stored calendar for year ${year}`);
+      return this.convertStoredTournaments(storedCalendar);
+    }
+    if (year === FIRST_MODERN_CALENDAR_YEAR && (await this.readArchive(() => this.archiveStore.findCalendar(year)))) {
       return this.fetchArchivedCalendarEvents(year);
     }
     const html: string | null = await this.fetchPage(`${BASE_URL}${CALENDAR_PATH}`);
     if (!html) {
       throw new Error(`Failed to fetch calendar page for year ${year}`);
     }
-    if (year === FIRST_MODERN_CALENDAR_YEAR && !this.hasCalendarYear(html, year)) {
-      return this.fetchArchivedCalendarEvents(year);
+    await this.saveModernCalendars(html);
+    if (!this.hasCalendarYear(html, year)) {
+      if (year === FIRST_MODERN_CALENDAR_YEAR) {
+        return this.fetchArchivedCalendarEvents(year);
+      }
+      if (storedCalendar && allowSnapshot) {
+        this.logger.warn(`Calendar no longer offers year ${year}; using the last stored version, which may miss late additions`);
+        return this.convertStoredTournaments(storedCalendar);
+      }
     }
     return this.extractCalendarTournaments(html, year);
   }
 
+  private convertStoredTournaments({ tournaments }: ModernCalendar): CalendarTournament[] {
+    return tournaments.map(({ eventUrl, visualCode, eventName, category }: ModernTournament): CalendarTournament => ({
+      eventUrl,
+      visualCode,
+      eventName,
+      category,
+    }));
+  }
+
+  /** The page lists every year at once, so all of them are stored: this also captures the final state of the previous year. */
+  private async saveModernCalendars(html: string): Promise<void> {
+    const currentYear: number = new Date().getFullYear();
+    const modernCalendars: Record<string, ModernCalendar> = {};
+    for (const year of this.extractCalendarYears(html)) {
+      try {
+        const tournaments: ModernTournament[] = this.extractCalendarTournaments(html, year).map(
+          (tournament: CalendarTournament): ModernTournament => ({
+            ...tournament,
+            official: this.archiveParser.parseOfficialCategory(tournament.category).official,
+          }),
+        );
+        modernCalendars[year] = { isFinal: year < currentYear, tournaments };
+      } catch (err) {
+        this.logger.warn(`Not storing calendar for year ${year}: ${err instanceof Error ? err.message : err}`);
+      }
+    }
+    if (Object.keys(modernCalendars).length > 0) {
+      await this.saveArchive({ modernCalendars });
+    }
+  }
+
   private async fetchCalendarVisualCodes(year: number): Promise<Set<string>> {
-    const events: (CalendarEvent | CalendarTournament)[] = await this.fetchCalendarEvents(year);
+    const events: (CalendarEvent | CalendarTournament)[] = await this.fetchCalendarEvents(year, false);
     const visualCodes: Set<string> = new Set();
     for (const event of events) {
       if ('visualCode' in event) {
         visualCodes.add(event.visualCode);
         continue;
       }
-      if (!this.parseOfficialCategory(event.category).official) {
+      if (!this.archiveParser.parseOfficialCategory(event.category).official) {
         continue;
       }
-      const details: ScrapedEventDetails = await this.fetchLegacyEventDetails(event.eventUrl, false);
+      const details: ScrapedEventDetails = await this.fetchLegacyEventDetails(event.eventUrl, event.category);
       for (const visualCode of details.visualCodes) {
         visualCodes.add(visualCode);
       }
@@ -302,74 +379,29 @@ export class TournamentScrapeService {
   }
 
   private async fetchArchivedCalendarEvents(year: number): Promise<CalendarEvent[]> {
-    const calendarUrl = `${ARCHIVE_BASE_URL}/${LEGACY_BASE_URL}${LEGACY_CALENDAR_PATH}?year=${year}`;
+    const storedEvents: ArchivedCalendarEvent[] | undefined = await this.readArchive(() => this.archiveStore.findCalendar(year));
+    const events: ArchivedCalendarEvent[] = storedEvents ?? (await this.fetchArchivedCalendar(year));
+    return events.map(({ eventPath, eventName, category }: ArchivedCalendarEvent): CalendarEvent => ({
+      eventUrl: this.createArchivedUrl(eventPath),
+      eventName,
+      category,
+    }));
+  }
+
+  private async fetchArchivedCalendar(year: number): Promise<ArchivedCalendarEvent[]> {
+    const calendarUrl: string = this.createArchivedUrl(`${LEGACY_CALENDAR_PATH}?year=${year}`);
     this.logger.log(`Using archived calendar for year ${year}: ${calendarUrl}`);
     const html: string | null = await this.fetchPage(calendarUrl);
     if (!html) {
       throw new Error(`Failed to fetch archived calendar for year ${year}`);
     }
-    return this.extractArchivedCalendarEvents(html, year);
+    const events: ArchivedCalendarEvent[] = this.archiveParser.parseCalendar(html, year);
+    await this.saveArchive({ calendars: [{ year, events }] });
+    return events;
   }
 
-  private extractArchivedCalendarEvents(html: string, year: number): CalendarEvent[] {
-    this.ensureArchivedCalendarYear(html, year);
-    const calendarTable: string | undefined = /<table\b[^>]*\bid=["']tblEvents["'][^>]*>([\s\S]*?)<\/table>/i.exec(html)?.[1];
-    if (!calendarTable) {
-      throw new Error(`Missing event table on archived calendar for year ${year}`);
-    }
-    const tableRows: string[] = [...calendarTable.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((match: RegExpExecArray): string => match[1]);
-    const rowCells: string[][] = tableRows.map((row: string): string[] =>
-      [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((match: RegExpExecArray): string => match[1]),
-    );
-    const categoryHeader: string[] | undefined = rowCells.find((cells: string[]): boolean =>
-      cells.some((cell: string): boolean => this.extractCalendarText(cell).replace(/:$/, '').toLowerCase() === 'categorie'),
-    );
-    const categoryColumnIndex: number =
-      categoryHeader?.findIndex((cell: string): boolean => this.extractCalendarText(cell).replace(/:$/, '').toLowerCase() === 'categorie') ?? -1;
-    if (categoryColumnIndex < 0) {
-      throw new Error(`Missing category column on archived calendar for year ${year}`);
-    }
-    const eventPattern = /<a\b[^>]*href=["']([^"']*\/calendarevent\/\d+\/[^"']*)["'][^>]*>([\s\S]*?)<\/a>/i;
-    const events: Map<string, CalendarEvent> = new Map();
-    for (const [index, row] of tableRows.entries()) {
-      const match: RegExpExecArray | null = eventPattern.exec(row);
-      if (!match) {
-        continue;
-      }
-      const categoryCell: string | undefined = rowCells[index][categoryColumnIndex];
-      if (categoryCell === undefined) {
-        throw new Error(`Missing event category on archived calendar for year ${year}`);
-      }
-      const eventUrl: string = this.createArchivedEventUrl(match[1]);
-      const eventName: string = this.extractCalendarText(match[2]);
-      const category: string = this.extractCalendarText(categoryCell);
-      const previousEvent: CalendarEvent | undefined = events.get(eventUrl);
-      if (previousEvent && previousEvent.category !== category) {
-        throw new Error(`Conflicting categories for archived event ${eventUrl}`);
-      }
-      events.set(eventUrl, { eventUrl, eventName, category });
-    }
-    if (events.size === 0) {
-      throw new Error(`No events found on archived calendar for year ${year}`);
-    }
-    return [...events.values()];
-  }
-
-  private ensureArchivedCalendarYear(html: string, year: number): void {
-    const yearSelector: string | undefined = /<select\b[^>]*\bid=["']ddlYear["'][^>]*>([\s\S]*?)<\/select>/i.exec(html)?.[1];
-    const selectedOption: string | undefined = /<option\b([^>]*\bselected\b[^>]*)>/i.exec(yearSelector ?? '')?.[1];
-    const selectedYear: string | undefined = /\bvalue=["'](\d{4})["']/i.exec(selectedOption ?? '')?.[1];
-    if (selectedYear !== String(year)) {
-      throw new Error(`Archived calendar does not show requested year ${year}; refusing to process an incomplete calendar`);
-    }
-  }
-
-  private createArchivedEventUrl(eventUrl: string): string {
-    const eventPath: string | undefined = /\/calendarevent\/\d+\/[^"'?#\s<>]+/i.exec(eventUrl)?.[0];
-    if (!eventPath) {
-      throw new Error(`Unrecognized calendar event URL: ${eventUrl}`);
-    }
-    return `${ARCHIVE_BASE_URL}/${LEGACY_BASE_URL}${eventPath}`;
+  private createArchivedUrl(path: string): string {
+    return `${ARCHIVE_BASE_URL}/${LEGACY_BASE_URL}${path}`;
   }
 
   private extractCalendarTournaments(html: string, year: number): CalendarTournament[] {
@@ -399,9 +431,12 @@ export class TournamentScrapeService {
   }
 
   private hasCalendarYear(html: string, year: number): boolean {
-    const yearSelector: string | undefined = /<select\b[^>]*class=["'][^"']*\btornooi-year\b[^"']*["'][^>]*>([\s\S]*?)<\/select>/i.exec(html)?.[1];
-    const yearOptionPattern = new RegExp(String.raw`<option\b[^>]*value=["']${year}["']`);
-    return yearSelector !== undefined && yearOptionPattern.test(yearSelector);
+    return this.extractCalendarYears(html).includes(year);
+  }
+
+  private extractCalendarYears(html: string): number[] {
+    const yearSelector: string = /<select\b[^>]*class=["'][^"']*\btornooi-year\b[^"']*["'][^>]*>([\s\S]*?)<\/select>/i.exec(html)?.[1] ?? '';
+    return [...yearSelector.matchAll(/<option\b[^>]*value=["'](\d{4})["']/g)].map((match: RegExpExecArray): number => Number(match[1]));
   }
 
   private extractCalendarRows(html: string, year: number): CalendarRow[] {
@@ -432,7 +467,7 @@ export class TournamentScrapeService {
     if (!eventUrl || !new URL(eventUrl).hostname.endsWith('.tournamentsoftware.com')) {
       return null;
     }
-    const visualCode: string | undefined = this.extractTournamentIds(eventUrl)[0];
+    const visualCode: string | undefined = this.archiveParser.extractTournamentIds(eventUrl)[0];
     if (!visualCode) {
       throw new Error(`Unrecognized tournament link: ${eventUrl}`);
     }
@@ -440,61 +475,8 @@ export class TournamentScrapeService {
     return {
       eventUrl,
       visualCode,
-      eventName: this.extractCalendarText(nameColumn),
-      category: this.extractCalendarText(categoryColumn),
+      eventName: this.archiveParser.extractCalendarText(nameColumn),
+      category: this.archiveParser.extractCalendarText(categoryColumn),
     };
-  }
-
-  private extractCalendarText(html: string): string {
-    return html
-      .replace(/<span\b[^>]*class=["'][^"']*\blabel\b[^"']*["'][^>]*>[\s\S]*?<\/span>/gi, '')
-      .replace(/<[^<>]*>/g, '')
-      .replace(/&#(x[\da-f]+|\d+);/gi, (_entity: string, code: string): string =>
-        String.fromCodePoint(code.toLowerCase().startsWith('x') ? Number.parseInt(code.slice(1), 16) : Number(code)),
-      )
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&quot;/gi, '"')
-      .replace(/&apos;/gi, "'")
-      .replace(/&lt;/gi, '<')
-      .replace(/&gt;/gi, '>')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  private extractTournamentIds(html: string): string[] {
-    const pattern =
-      /(?:sport\/(?:tournament|league)\?id=|(?:tournament|league)\/)([A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12})(?![A-F0-9-])/gi;
-    const ids: string[] = [];
-    let match: RegExpExecArray | null;
-
-    while ((match = pattern.exec(html)) !== null) {
-      ids.push(match[1].toUpperCase());
-    }
-
-    return [...new Set(ids)];
-  }
-
-  private extractFieldValue(html: string, fieldName: string): string | null {
-    const pattern = new RegExp(String.raw`<strong>${fieldName}:?[^<]*<\/strong>\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>`, 'i');
-    const match = pattern.exec(html);
-    return match ? this.extractCalendarText(match[1]) : null;
-  }
-
-  private parseOfficialCategory(category: string | null): {
-    official: boolean;
-    levelMin: number | null;
-    levelMax: number | null;
-  } {
-    if (!category) return { official: false, levelMin: null, levelMax: null };
-
-    // Youth (-11, -13) and veteran (+35, +40) categories — not official
-    if (/(?:^|\s)[+-]\d/.test(category)) return { official: false, levelMin: null, levelMax: null };
-
-    const levels: number[] = [...category.matchAll(/\d+/g)].map((match: RegExpExecArray): number => Number(match[0]));
-    const hasInvalidLevel: boolean = levels.some((level: number): boolean => level < 1 || level > 12);
-    if (levels.length === 0 || hasInvalidLevel) return { official: false, levelMin: null, levelMax: null };
-
-    return { official: true, levelMin: Math.min(...levels), levelMax: Math.max(...levels) };
   }
 }

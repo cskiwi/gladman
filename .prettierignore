@@ -5,3 +5,6 @@
 .angular
 
 /.nx/workspace-data
+
+# Written by the sync worker
+/data/tournament-archive.json

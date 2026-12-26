@@ -15,6 +15,12 @@
         "main": "libs/backend/sync/src/index.ts",
         "assets": ["libs/backend/sync/*.md"]
       }
+    },
+    "import-tournament-archive": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node --project libs/backend/sync/tsconfig.lib.json libs/backend/sync/src/scripts/import-tournament-archive.ts"
+      }
     }
   }
 }

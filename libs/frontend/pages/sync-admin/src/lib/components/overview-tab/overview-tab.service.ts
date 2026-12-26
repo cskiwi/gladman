@@ -1,4 +1,6 @@
-import { computed, effect, inject, signal } from '@angular/core';
+import { computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@app/frontend-modules-auth/service';
 import { SyncJob } from '../../models/sync.models';
 import { SyncApiService } from '../../services';
@@ -8,8 +10,11 @@ export class OverviewTabService {
   private readonly auth = inject(AuthService);
   private readonly syncApiService = inject(SyncApiService);
   readonly webSocketService = inject(WebSocketSyncService);
+  private readonly destroyRef = inject(DestroyRef);
+  private statsRequest?: Subscription;
 
   private _flatJobsList = signal<SyncJob[]>([]);
+  readonly allJobs = this._flatJobsList.asReadonly();
   private _expansionStates = signal<Map<string, boolean>>(new Map());
 
   private _hierarchicalJobs = computed(() => {
@@ -60,6 +65,25 @@ export class OverviewTabService {
   }
 
   private loadInitialData(): void {
+    this.statsRequest?.unsubscribe();
+    const previousStats = this.queueStats();
+    this.webSocketService.setQueueStatsLoading(!previousStats);
+    this.statsRequest = this.syncApiService
+      .getStatus()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.webSocketService.setQueueStatsLoading(false)),
+      )
+      .subscribe({
+        next: ({ queues }) => {
+          // A live update received during the request takes precedence.
+          if (this.queueStats() === previousStats) {
+            this.webSocketService.setInitialQueueStats(queues);
+          }
+        },
+        error: (error) => console.error('Failed to load queue statistics', error),
+      });
+
     this.webSocketService.setRecentJobsLoading(true);
     this.syncApiService.getRecentJobs().subscribe({
       next: (jobs) => {

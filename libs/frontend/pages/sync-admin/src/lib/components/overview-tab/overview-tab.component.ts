@@ -18,7 +18,7 @@ import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { SyncJob } from '../../models';
+import { QueueStats, SyncJob } from '../../models';
 import { SyncApiService } from '../../services';
 import { OverviewTabService } from './overview-tab.service';
 
@@ -59,10 +59,21 @@ export class OverviewTabComponent implements OnDestroy {
   recentJobs = this.overviewService.recentJobs;
   loadingJobs = this.overviewService.recentJobsLoading;
   jobSearchQuery = signal('');
+  readonly statuses = ['waiting', 'active', 'completed', 'failed'] as const;
+  readonly selectedStatus = signal<keyof QueueStats | null>(null);
+  readonly firstJob = signal(0);
+
+  /** Select a single status or restore the unfiltered job hierarchy. */
+  toggleStatus(status: keyof QueueStats): void {
+    this.selectedStatus.update((current) => (current === status ? null : status));
+    this.firstJob.set(0);
+  }
 
   displayJobs = computed(() => {
-    const jobs = this.recentJobs();
-    const flat = this.overviewService.flattenJobsForDisplay(jobs);
+    const status = this.selectedStatus();
+    const flat = status
+      ? this.overviewService.allJobs().filter((job) => job.status === status)
+      : this.overviewService.flattenJobsForDisplay(this.recentJobs());
     const query = this.jobSearchQuery().trim().toLowerCase();
     if (!query) return flat;
     return flat.filter(

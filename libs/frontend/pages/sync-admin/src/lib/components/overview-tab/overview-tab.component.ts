@@ -63,6 +63,9 @@ export class OverviewTabComponent implements OnDestroy {
   readonly selectedStatus = signal<keyof QueueStats | null>(null);
   readonly firstJob = signal(0);
 
+  /** Keep row controls mounted when live updates rebuild the job tree. */
+  readonly trackJob = (_index: number, job: SyncJob) => job.id;
+
   /** Select a single status or restore the unfiltered job hierarchy. */
   toggleStatus(status: keyof QueueStats): void {
     this.selectedStatus.update((current) => (current === status ? null : status));

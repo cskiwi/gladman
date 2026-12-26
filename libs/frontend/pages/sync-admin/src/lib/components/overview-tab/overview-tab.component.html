@@ -93,7 +93,7 @@
         class="w-full"
       />
     </div>
-    <p-table [value]="displayJobs()" [loading]="loadingJobs()" [paginator]="true" [rows]="20" [(first)]="firstJob">
+    <p-table [value]="displayJobs()" [rowTrackBy]="trackJob" [loading]="loadingJobs()" [paginator]="true" [rows]="20" [(first)]="firstJob">
       <ng-template #header>
         <tr>
           <th style="width: 3rem"></th>

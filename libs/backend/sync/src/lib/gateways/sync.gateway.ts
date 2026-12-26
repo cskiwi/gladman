@@ -19,6 +19,7 @@ interface QueueStats {
 
 interface SyncJob {
   id: string;
+  queueName: string;
   name: string;
   data: string;
   progress: number;

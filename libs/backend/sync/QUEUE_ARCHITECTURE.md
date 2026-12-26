@@ -88,6 +88,15 @@ Jobs are now routed to the appropriate queue based on their type:
 - Tournament structure/game sync → `tournamentEventQueue`
 - Team matching jobs → `teamMatchingQueue`
 
+### Sync job identity
+
+BullMQ assigns numeric IDs per queue to both roots and children. A re-sync starts a new tree without removing the
+previous run. Workers route by job name; the dashboard shows `metadata.displayName`, such as `Event: Spring Open`.
+
+Use `Queue.add` and `Queue.addBulk` with the actual parent ID and qualified queue name for dynamic children.
+Duplicate API codes are filtered within each batch. The dashboard uses `(queueName, id)` for rows and live
+updates, and resolves `parentId` within the same queue.
+
 ### Event Listeners
 
 Each queue has its own event listener:

@@ -2,10 +2,10 @@ import { TournamentApiClient } from '@app/backend-tournament-api';
 import { CompetitionSubEvent, CompetitionEvent } from '@app/models';
 import { SubEventTypeEnum } from '@app/models-enum';
 import { Injectable, Logger } from '@nestjs/common';
-import { InjectFlowProducer } from '@nestjs/bullmq';
-import { FlowProducer, Job, WaitingChildrenError } from 'bullmq';
-import { COMPETITION_EVENT_QUEUE } from '../../queues/sync.queue';
-import { generateJobId } from '../../utils/job.utils';
+import { InjectQueue } from '@nestjs/bullmq';
+import { Job, Queue, WaitingChildrenError } from 'bullmq';
+import { COMPETITION_EVENT_QUEUE, JOB_TYPES } from '../../queues/sync.queue';
+import { childJobOptions, uniqueByCode } from '../../utils/job.utils';
 import { CompetitionPlanningService, CompetitionWorkPlan } from './competition-planning.service';
 
 interface SubEventContext {
@@ -36,7 +36,7 @@ export class CompetitionSubEventSyncService {
   constructor(
     private readonly tournamentApiClient: TournamentApiClient,
     private readonly competitionPlanningService: CompetitionPlanningService,
-    @InjectFlowProducer(COMPETITION_EVENT_QUEUE) private readonly competitionSyncFlow: FlowProducer,
+    @InjectQueue(COMPETITION_EVENT_QUEUE) private readonly competitionEventQueue: Queue,
   ) {}
 
   async processSubEventSync(
@@ -81,11 +81,9 @@ export class CompetitionSubEventSyncService {
 
         // Create child jobs using parent context format (tournamentCode + subEventId + drawCode)
         // The child draw sync will handle finding or creating the draw
-        const children = apiDraws.map((apiDraw) => {
-          const drawJobId = generateJobId('competition', 'draw', tournamentCode, eventCode, apiDraw.Code);
+        const children = uniqueByCode(apiDraws).map((apiDraw) => {
           return {
-            name: drawJobId,
-            queueName: COMPETITION_EVENT_QUEUE,
+            name: JOB_TYPES.COMPETITION_DRAW_SYNC,
             data: {
               // Parent job trigger format: tournamentCode + subEventId + drawCode
               tournamentCode,
@@ -98,27 +96,11 @@ export class CompetitionSubEventSyncService {
                 description: `Draw synchronization for ${apiDraw.Name || apiDraw.Code}`,
               },
             },
-            opts: {
-              jobId: drawJobId,
-              failParentOnFailure: true,
-              parent: {
-                id: job.id!,
-                queue: job.queueQualifiedName,
-              },
-            },
+            opts: childJobOptions(job),
           };
         });
 
-        const validChildren = children;
-
-        try {
-          await this.competitionSyncFlow.addBulk(validChildren);
-          this.logger.log(`Added ${validChildren.length} child draw jobs to flow`);
-        } catch (err: unknown) {
-          // Children may already exist from a previous attempt - log actual error
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for draw children returned error: ${errMsg}`);
-        }
+        await this.competitionEventQueue.addBulk(children);
 
         await job.updateData({
           ...job.data,
@@ -128,7 +110,7 @@ export class CompetitionSubEventSyncService {
         const shouldWait = await job.moveToWaitingChildren(token!);
         this.logger.log(`moveToWaitingChildren returned shouldWait=${shouldWait} for job ${job.id}`);
         if (shouldWait) {
-          this.logger.log(`Releasing job to wait for ${validChildren.length} draw children (will be resumed by any available worker)`);
+          this.logger.log(`Releasing job to wait for ${children.length} draw children (will be resumed by any available worker)`);
           throw new WaitingChildrenError();
         }
 
@@ -147,7 +129,6 @@ export class CompetitionSubEventSyncService {
 
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to process competition sub-event sync: ${errorMessage}`, error);
-      await job.moveToFailed(error instanceof Error ? error : new Error(errorMessage), token);
       throw error;
     }
   }

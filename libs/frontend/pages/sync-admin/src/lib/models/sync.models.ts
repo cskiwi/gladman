@@ -7,6 +7,7 @@ export interface QueueStats {
 
 export interface SyncJob {
   id: string;
+  queueName: string;
   name: string;
   data: string;
   progress: number;
@@ -19,6 +20,11 @@ export interface SyncJob {
   parentId?: string;
   children?: SyncJob[];
   expanded?: boolean; // For UI state management
+}
+
+/** BullMQ numbers jobs per queue. Sync children run on their parent's queue. */
+export function getJobKey(job: SyncJob, id = job.id): string {
+  return `${job.queueName}:${id}`;
 }
 
 export interface SyncStatus {

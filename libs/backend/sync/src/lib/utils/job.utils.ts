@@ -1,4 +1,4 @@
-import { Job } from 'bullmq';
+import { BulkJobOptions, Job } from 'bullmq';
 
 /**
  * Extract parentId from job data
@@ -43,18 +43,20 @@ export function extractParentId(job: Job | any): string | undefined {
   return undefined;
 }
 
-/**
- * Generate a deterministic job identifier using tournament/competition type and specific identifiers.
- * The ID is deterministic (no random/timestamp component) so that BullMQ can detect
- * duplicate jobs and prevent re-creation of the same logical job.
- */
-export function generateJobId(type: 'tournament' | 'competition', component: string, ...identifiers: string[]): string {
-  // Clean and format identifiers (remove special characters, limit length to 8)
-  const cleanIdentifiers = identifiers.filter((id) => id && id.trim()).map((id) => id.replace(/[^a-zA-Z0-9-]/g, '').substring(0, 8));
+/** Link children to this run, leaving job numbering to BullMQ. */
+export function childJobOptions(parent: Pick<Job, 'id' | 'queueQualifiedName'>): BulkJobOptions {
+  if (!parent.id) {
+    throw new Error('Cannot create child job without a parent ID');
+  }
+  return {
+    parent: { id: parent.id, queue: parent.queueQualifiedName },
+    failParentOnFailure: true,
+  };
+}
 
-  // Create the standardized job ID: {type}-{component}-{identifiers}
-  const parts = [type, component, ...cleanIdentifiers];
-  return parts.join('-').toLowerCase();
+/** BullMQ disallows deduplication options on child jobs, so filter duplicate API rows per batch. */
+export function uniqueByCode<T extends { Code: string }>(items: T[]): T[] {
+  return Array.from(new Map(items.map((item) => [item.Code, item])).values());
 }
 
 /**

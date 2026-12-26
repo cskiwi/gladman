@@ -1,10 +1,10 @@
 import { TournamentApiClient } from '@app/backend-tournament-api';
 import { TournamentDraw as TournamentDrawModel, TournamentSubEvent, TournamentEvent } from '@app/models';
-import { InjectFlowProducer } from '@nestjs/bullmq';
+import { InjectQueue } from '@nestjs/bullmq';
 import { Injectable, Logger } from '@nestjs/common';
-import { FlowProducer, Job, WaitingChildrenError } from 'bullmq';
+import { Job, Queue, WaitingChildrenError } from 'bullmq';
 import { TOURNAMENT_EVENT_QUEUE } from '../../queues/sync.queue';
-import { generateJobId } from '../../utils/job.utils';
+import { childJobOptions } from '../../utils/job.utils';
 import { TournamentPlanningService, TournamentWorkPlan } from './tournament-planning.service';
 
 interface DrawContext {
@@ -38,7 +38,7 @@ export class TournamentDrawSyncService {
   constructor(
     private readonly tournamentApiClient: TournamentApiClient,
     private readonly tournamentPlanningService: TournamentPlanningService,
-    @InjectFlowProducer(TOURNAMENT_EVENT_QUEUE) private readonly tournamentSyncFlow: FlowProducer,
+    @InjectQueue(TOURNAMENT_EVENT_QUEUE) private readonly tournamentEventQueue: Queue,
   ) {}
 
   async processDrawSync(job: Job<TournamentDrawSyncData>, updateProgress: (progress: number) => Promise<void>, token: string): Promise<void> {
@@ -75,13 +75,9 @@ export class TournamentDrawSyncService {
       // entry sync (which deletes/recreates Entries with new UUIDs) and produce
       // FK violations on the Standings table (FK_8e23443cc2621bd06c7e3cbb44b).
       if (includeSubComponents && !childJobsCreated) {
-        const gameJobName = generateJobId('tournament', 'game', tournamentCode, drawCode);
-        const entryJobName = generateJobId('tournament', 'entry', tournamentCode, drawCode);
-
         const children = [
           {
-            name: gameJobName,
-            queueName: TOURNAMENT_EVENT_QUEUE,
+            name: 'tournament-game-sync',
             data: {
               drawId: draw.id, // Pass internal ID
               metadata: {
@@ -90,18 +86,10 @@ export class TournamentDrawSyncService {
                 description: `Game synchronization for draw ${drawName}`,
               },
             },
-            opts: {
-              jobId: gameJobName,
-              failParentOnFailure: true,
-              parent: {
-                id: job.id!,
-                queue: job.queueQualifiedName,
-              },
-            },
+            opts: childJobOptions(job),
           },
           {
-            name: entryJobName,
-            queueName: TOURNAMENT_EVENT_QUEUE,
+            name: 'tournament-entry-sync',
             data: {
               drawId: draw.id, // Pass internal ID
               metadata: {
@@ -110,24 +98,11 @@ export class TournamentDrawSyncService {
                 description: `Entry synchronization for draw ${drawName}`,
               },
             },
-            opts: {
-              jobId: entryJobName,
-              failParentOnFailure: true,
-              parent: {
-                id: job.id!,
-                queue: job.queueQualifiedName,
-              },
-            },
+            opts: childJobOptions(job),
           },
         ];
 
-        try {
-          await this.tournamentSyncFlow.addBulk(children);
-          this.logger.log(`Added game + entry jobs for draw ${drawName}`);
-        } catch (err: unknown) {
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for draw children returned error: ${errMsg}`);
-        }
+        await this.tournamentEventQueue.addBulk(children);
 
         await job.updateData({
           ...job.data,
@@ -147,36 +122,18 @@ export class TournamentDrawSyncService {
       // calculated and inserted, avoiding FK violations.
       if (includeSubComponents && !job.data.standingJobCreated) {
         this.logger.log(`Game + entry completed, creating standing job`);
-        const standingJobName = generateJobId('tournament', 'standing', tournamentCode, drawCode);
-
-        try {
-          await this.tournamentSyncFlow.addBulk([
-            {
-              name: standingJobName,
-              queueName: TOURNAMENT_EVENT_QUEUE,
-              data: {
-                drawId: draw.id, // Pass internal ID
-                metadata: {
-                  displayName: `Standing: ${drawName}`,
-                  drawName: drawName,
-                  description: `Standing synchronization for draw ${drawName}`,
-                },
-              },
-              opts: {
-                jobId: standingJobName,
-                failParentOnFailure: true,
-                parent: {
-                  id: job.id!,
-                  queue: job.queueQualifiedName,
-                },
-              },
+        await this.tournamentEventQueue.add(
+          'tournament-standing-sync',
+          {
+            drawId: draw.id,
+            metadata: {
+              displayName: `Standing: ${drawName}`,
+              drawName,
+              description: `Standing synchronization for draw ${drawName}`,
             },
-          ]);
-          this.logger.log(`Added standing job for draw ${drawName}`);
-        } catch (err: unknown) {
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for standing returned error: ${errMsg}`);
-        }
+          },
+          childJobOptions(job),
+        );
 
         await job.updateData({
           ...job.data,
@@ -205,7 +162,6 @@ export class TournamentDrawSyncService {
 
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to process tournament draw sync: ${errorMessage}`, error);
-      await job.moveToFailed(error instanceof Error ? error : new Error(errorMessage), token);
       throw error;
     }
   }

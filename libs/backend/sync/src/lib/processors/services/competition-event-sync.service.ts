@@ -1,10 +1,10 @@
 import { TournamentApiClient } from '@app/backend-tournament-api';
 import { CompetitionEvent } from '@app/models';
-import { InjectFlowProducer } from '@nestjs/bullmq';
+import { InjectQueue } from '@nestjs/bullmq';
 import { Injectable, Logger } from '@nestjs/common';
-import { FlowProducer, Job, WaitingChildrenError } from 'bullmq';
-import { COMPETITION_EVENT_QUEUE } from '../../queues/sync.queue';
-import { generateJobId } from '../../utils/job.utils';
+import { Job, Queue, WaitingChildrenError } from 'bullmq';
+import { COMPETITION_EVENT_QUEUE, JOB_TYPES } from '../../queues/sync.queue';
+import { childJobOptions, uniqueByCode } from '../../utils/job.utils';
 import { CompetitionPlanningService, CompetitionWorkPlan } from './competition-planning.service';
 
 export interface CompetitionEventSyncData {
@@ -21,7 +21,7 @@ export class CompetitionEventSyncService {
   constructor(
     private readonly tournamentApiClient: TournamentApiClient,
     private readonly competitionPlanningService: CompetitionPlanningService,
-    @InjectFlowProducer(COMPETITION_EVENT_QUEUE) private readonly competitionSyncFlow: FlowProducer,
+    @InjectQueue(COMPETITION_EVENT_QUEUE) private readonly competitionEventQueue: Queue,
   ) {}
 
   async processEventSync(job: Job<CompetitionEventSyncData>, updateProgress: (progress: number) => Promise<void>, token: string): Promise<void> {
@@ -78,11 +78,9 @@ export class CompetitionEventSyncService {
 
         // Create child jobs using parent context format (tournamentCode + eventId + eventCode)
         // The child sub-event sync will handle finding or creating the sub-event
-        const children = subEventList.map((apiSubEvent) => {
-          const subEventJobId = generateJobId('competition', 'subevent', tournamentCode, apiSubEvent.Code);
+        const children = uniqueByCode(subEventList).map((apiSubEvent) => {
           return {
-            name: subEventJobId,
-            queueName: COMPETITION_EVENT_QUEUE,
+            name: JOB_TYPES.COMPETITION_SUBEVENT_SYNC,
             data: {
               // Parent job trigger format: tournamentCode + eventId + eventCode
               tournamentCode,
@@ -95,27 +93,11 @@ export class CompetitionEventSyncService {
                 description: `Sub-event synchronization for ${apiSubEvent.Name || apiSubEvent.Code}`,
               },
             },
-            opts: {
-              jobId: subEventJobId,
-              failParentOnFailure: true,
-              parent: {
-                id: job.id!,
-                queue: job.queueQualifiedName,
-              },
-            },
+            opts: childJobOptions(job),
           };
         });
 
-        const validChildren = children;
-
-        try {
-          await this.competitionSyncFlow.addBulk(validChildren);
-          this.logger.log(`Added ${validChildren.length} child sub-event jobs to flow`);
-        } catch (err: unknown) {
-          // Children may already exist from a previous attempt - log actual error
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for sub-event children returned error: ${errMsg}`);
-        }
+        await this.competitionEventQueue.addBulk(children);
 
         await job.updateData({
           ...job.data,
@@ -125,7 +107,7 @@ export class CompetitionEventSyncService {
         const shouldWait = await job.moveToWaitingChildren(token);
         this.logger.log(`moveToWaitingChildren returned shouldWait=${shouldWait} for job ${job.id}`);
         if (shouldWait) {
-          this.logger.log(`Releasing job to wait for ${validChildren.length} sub-event children (will be resumed by any available worker)`);
+          this.logger.log(`Releasing job to wait for ${children.length} sub-event children (will be resumed by any available worker)`);
           throw new WaitingChildrenError();
         }
 
@@ -144,7 +126,6 @@ export class CompetitionEventSyncService {
 
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to process competition event sync: ${errorMessage}`, error);
-      await job.moveToFailed(error instanceof Error ? error : new Error(errorMessage), token);
       throw error;
     }
   }

@@ -2,10 +2,10 @@ import { TournamentApiClient } from '@app/backend-tournament-api';
 import { CompetitionDraw, CompetitionEncounter, CompetitionSubEvent, CompetitionEvent } from '@app/models';
 import { DrawType } from '@app/models-enum';
 import { Injectable, Logger } from '@nestjs/common';
-import { InjectFlowProducer } from '@nestjs/bullmq';
-import { FlowProducer, Job, WaitingChildrenError } from 'bullmq';
-import { COMPETITION_EVENT_QUEUE } from '../../queues/sync.queue';
-import { generateJobId } from '../../utils/job.utils';
+import { InjectQueue } from '@nestjs/bullmq';
+import { Job, Queue, WaitingChildrenError } from 'bullmq';
+import { COMPETITION_EVENT_QUEUE, JOB_TYPES } from '../../queues/sync.queue';
+import { childJobOptions, uniqueByCode } from '../../utils/job.utils';
 
 interface DrawContext {
   draw: CompetitionDraw;
@@ -39,7 +39,7 @@ export class CompetitionDrawSyncService {
 
   constructor(
     private readonly tournamentApiClient: TournamentApiClient,
-    @InjectFlowProducer(COMPETITION_EVENT_QUEUE) private readonly competitionSyncFlow: FlowProducer,
+    @InjectQueue(COMPETITION_EVENT_QUEUE) private readonly competitionEventQueue: Queue,
   ) {}
 
   async processDrawSync(job: Job<CompetitionDrawSyncData>, updateProgress: (progress: number) => Promise<void>, token: string): Promise<void> {
@@ -67,10 +67,8 @@ export class CompetitionDrawSyncService {
         // Create entry child
         const children = [];
 
-        const entryJobName = generateJobId('competition', 'entry', tournamentCode, drawCode);
         children.push({
-          name: entryJobName,
-          queueName: COMPETITION_EVENT_QUEUE,
+          name: 'competition-entry-sync',
           data: {
             drawId: draw.id, // Pass internal ID
             metadata: {
@@ -79,20 +77,13 @@ export class CompetitionDrawSyncService {
               description: `Entry synchronization for draw ${drawName}`,
             },
           },
-          opts: {
-            jobId: entryJobName,
-            failParentOnFailure: true,
-            parent: {
-              id: job.id!,
-              queue: job.queueQualifiedName,
-            },
-          },
+          opts: childJobOptions(job),
         });
 
         // Create individual encounter children (one per encounter)
         if (includeSubComponents) {
           const encounters = await this.tournamentApiClient.getEncountersByDraw(tournamentCode, drawCode);
-          const validEncounters = encounters?.filter((e) => e != null) || [];
+          const validEncounters = uniqueByCode(encounters?.filter((e) => e != null) || []);
           this.logger.log(`Found ${validEncounters.length} encounters to sync for draw ${drawCode}`);
 
           // Remove encounters that are no longer present in the API (full sync cleanup)
@@ -105,10 +96,8 @@ export class CompetitionDrawSyncService {
           }
 
           for (const encounter of validEncounters) {
-            const encounterJobName = generateJobId('competition', 'encounter', tournamentCode, drawCode, encounter.Code);
             children.push({
-              name: encounterJobName,
-              queueName: COMPETITION_EVENT_QUEUE,
+              name: JOB_TYPES.COMPETITION_ENCOUNTER_SYNC,
               data: {
                 // Parent job trigger format: tournamentCode + drawId + encounterCode
                 tournamentCode,
@@ -120,26 +109,12 @@ export class CompetitionDrawSyncService {
                   description: `Encounter ${encounter.Code} for draw ${drawName}`,
                 },
               },
-              opts: {
-                jobId: encounterJobName,
-                failParentOnFailure: true,
-                parent: {
-                  id: job.id!,
-                  queue: job.queueQualifiedName,
-                },
-              },
+              opts: childJobOptions(job),
             });
           }
         }
 
-        try {
-          await this.competitionSyncFlow.addBulk(children);
-          this.logger.log(`Added ${children.length} child jobs (entry + ${children.length - 1} encounters)`);
-        } catch (err: unknown) {
-          // Children may already exist from a previous attempt - log actual error
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for draw children returned error: ${errMsg}`);
-        }
+        await this.competitionEventQueue.addBulk(children);
 
         await job.updateData({
           ...job.data,
@@ -160,36 +135,18 @@ export class CompetitionDrawSyncService {
         this.logger.log(`Entry + encounters completed, creating standing job`);
         await updateProgress(70);
 
-        const standingJobName = generateJobId('competition', 'standing', tournamentCode, drawCode);
-        try {
-          await this.competitionSyncFlow.addBulk([
-            {
-              name: standingJobName,
-              queueName: COMPETITION_EVENT_QUEUE,
-              data: {
-                drawId: draw.id, // Pass internal ID
-                metadata: {
-                  displayName: `Standing: ${drawName}`,
-                  drawName: drawName,
-                  description: `Standing synchronization for draw ${drawName}`,
-                },
-              },
-              opts: {
-                jobId: standingJobName,
-                failParentOnFailure: true,
-                parent: {
-                  id: job.id!,
-                  queue: job.queueQualifiedName,
-                },
-              },
+        await this.competitionEventQueue.add(
+          'competition-standing-sync',
+          {
+            drawId: draw.id,
+            metadata: {
+              displayName: `Standing: ${drawName}`,
+              drawName,
+              description: `Standing synchronization for draw ${drawName}`,
             },
-          ]);
-          this.logger.log(`Added standing job for draw ${drawName}`);
-        } catch (err: unknown) {
-          // Standing job may already exist from a previous resume - log actual error
-          const errMsg = err instanceof Error ? err.message : String(err);
-          this.logger.warn(`addBulk for standing returned error: ${errMsg}`);
-        }
+          },
+          childJobOptions(job),
+        );
 
         await job.updateData({
           ...job.data,
@@ -214,7 +171,6 @@ export class CompetitionDrawSyncService {
 
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       this.logger.error(`Failed to process competition draw sync: ${errorMessage}`, error);
-      await job.moveToFailed(error instanceof Error ? error : new Error(errorMessage), token);
       throw error;
     }
   }

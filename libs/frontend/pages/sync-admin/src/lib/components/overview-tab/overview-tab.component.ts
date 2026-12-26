@@ -18,7 +18,7 @@ import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { QueueStats, SyncJob } from '../../models';
+import { getJobKey, QueueStats, SyncJob } from '../../models';
 import { SyncApiService } from '../../services';
 import { OverviewTabService } from './overview-tab.service';
 
@@ -64,7 +64,7 @@ export class OverviewTabComponent implements OnDestroy {
   readonly firstJob = signal(0);
 
   /** Keep row controls mounted when live updates rebuild the job tree. */
-  readonly trackJob = (_index: number, job: SyncJob) => job.id;
+  readonly trackJob = (_index: number, job: SyncJob) => getJobKey(job);
 
   /** Select a single status or restore the unfiltered job hierarchy. */
   toggleStatus(status: keyof QueueStats): void {
@@ -236,7 +236,7 @@ export class OverviewTabComponent implements OnDestroy {
 
   toggleJobExpansion(job: SyncJob): void {
     if (job.children && job.children.length > 0) {
-      this.overviewService.toggleJobExpansion(job.id);
+      this.overviewService.toggleJobExpansion(job);
     }
   }
 

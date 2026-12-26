@@ -28,6 +28,12 @@ export const JOB_TYPES = {
   // Structure sync jobs (events, draws, entries)
   TOURNAMENT_STRUCTURE_SYNC: 'tournament-structure-sync',
   COMPETITION_STRUCTURE_SYNC: 'competition-structure-sync',
+  TOURNAMENT_EVENT_SYNC: 'tournament-event-sync',
+  COMPETITION_EVENT_SYNC: 'competition-event-sync',
+  TOURNAMENT_SUBEVENT_SYNC: 'tournament-subevent-sync',
+  COMPETITION_SUBEVENT_SYNC: 'competition-subevent-sync',
+  TOURNAMENT_DRAW_SYNC: 'tournament-draw-sync',
+  COMPETITION_DRAW_SYNC: 'competition-draw-sync',
   // Game sync jobs
   TOURNAMENT_GAME_SYNC: 'tournament-games-sync',
   COMPETITION_GAME_SYNC: 'competition-games-sync',

@@ -37,7 +37,7 @@ import {
   TournamentSyncService,
   TournamentSubEventSyncService,
 } from './processors';
-import { ALL_SYNC_QUEUES, COMPETITION_EVENT_QUEUE, RANKING_CALC_QUEUE, RANKING_SYNC_QUEUE, TOURNAMENT_EVENT_QUEUE } from './queues/sync.queue';
+import { ALL_SYNC_QUEUES, RANKING_CALC_QUEUE, RANKING_SYNC_QUEUE } from './queues/sync.queue';
 import { SyncService } from './services/sync.service';
 
 @Module({
@@ -79,13 +79,6 @@ import { SyncService } from './services/sync.service';
         },
       }),
     ),
-    // Register flow producers for sub-option sync capabilities
-    BullModule.registerFlowProducer({
-      name: TOURNAMENT_EVENT_QUEUE,
-    }),
-    BullModule.registerFlowProducer({
-      name: COMPETITION_EVENT_QUEUE,
-    }),
     BullModule.registerFlowProducer({
       name: RANKING_SYNC_QUEUE,
     }),

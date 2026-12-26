@@ -18,6 +18,7 @@ export interface SyncStatusResponse {
 
 export interface SyncJobResponse {
   id: string;
+  queueName: string;
   name: string;
   data: string;
   progress: number;
@@ -64,8 +65,9 @@ export class SyncController {
 
     const jobs = await this.syncService.getRecentJobs(limit, status);
 
-    return jobs.map((job: any) => ({
+    return jobs.map((job) => ({
       id: job.id?.toString() || '',
+      queueName: job.queueName,
       name: job.name || '',
       data: JSON.stringify(job.data || {}),
       progress: job.progress || 0,

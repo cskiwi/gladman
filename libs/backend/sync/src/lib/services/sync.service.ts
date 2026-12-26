@@ -1,9 +1,9 @@
-import { InjectQueue, InjectFlowProducer } from '@nestjs/bullmq';
+import { InjectQueue } from '@nestjs/bullmq';
 import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { SchedulerRegistry } from '@nestjs/schedule';
 import { CronJob as NestCronJob } from 'cron';
 import { CRON_TIMEZONE } from '@app/utils/comp';
-import { Queue, FlowProducer } from 'bullmq';
+import { Queue } from 'bullmq';
 import {
   TournamentEvent,
   CompetitionEvent,
@@ -14,7 +14,7 @@ import {
   CompetitionEncounter,
   CronJob,
 } from '@app/models';
-import { extractParentId, generateJobId } from '../utils/job.utils';
+import { extractParentId } from '../utils/job.utils';
 import {
   GameSyncJobData,
   JOB_TYPES,
@@ -68,12 +68,6 @@ export class SyncService implements OnModuleInit {
 
     @InjectQueue(RANKING_CALC_QUEUE)
     private readonly rankingCalcQueue: Queue,
-
-    @InjectFlowProducer(COMPETITION_EVENT_QUEUE)
-    private readonly competitionSyncFlow: FlowProducer,
-
-    @InjectFlowProducer(TOURNAMENT_EVENT_QUEUE)
-    private readonly tournamentSyncFlow: FlowProducer,
 
     private readonly schedulerRegistry: SchedulerRegistry,
   ) {
@@ -497,29 +491,6 @@ export class SyncService implements OnModuleInit {
   }
 
   /**
-   * Remove any existing job with the same ID to allow re-queueing.
-   * This handles stale jobs stuck in waiting-children state from previous runs,
-   * which would otherwise silently block new jobs with the same deterministic ID.
-   */
-  private async cleanupExistingJob(queue: Queue, jobId: string): Promise<void> {
-    try {
-      const existingJob = await queue.getJob(jobId);
-      if (existingJob) {
-        const state = await existingJob.getState();
-        if (state === 'active') {
-          this.logger.warn(`Cannot remove active job ${jobId}, skipping cleanup`);
-          return;
-        }
-        await existingJob.remove({ removeChildren: true });
-        this.logger.log(`Removed stale ${state} job ${jobId} (with children) to allow re-queueing`);
-      }
-    } catch (error) {
-      // Job removal can fail if children are locked - log and continue
-      this.logger.warn(`Failed to cleanup existing job ${jobId}: ${error instanceof Error ? error.message : error}`);
-    }
-  }
-
-  /**
    * Queue sync for a specific event by its internal ID
    */
   async queueEventSync(eventId: string, includeSubComponents = false): Promise<void> {
@@ -532,29 +503,9 @@ export class SyncService implements OnModuleInit {
       throw new NotFoundException(`Event with id ${eventId} not found`);
     }
 
-    const eventType = tournamentEvent ? 'tournament' : 'competition';
-    // Only pass internal ID - the service will load visual codes from the model
-    const data = { eventId, includeSubComponents };
-    const jobId = generateJobId(eventType, 'event', eventId);
-    const jobName = jobId;
-
-    // Clean up any stale job with the same ID (e.g., stuck in waiting-children from a previous run)
-    const queue = eventType === 'competition' ? this.competitionEventQueue : this.tournamentEventQueue;
-    await this.cleanupExistingJob(queue, jobId);
-
-    if (includeSubComponents) {
-      if (eventType === 'competition') {
-        await this.competitionSyncFlow.add({ name: jobName, queueName: COMPETITION_EVENT_QUEUE, data, opts: { jobId, priority: 4 } });
-      } else {
-        await this.tournamentSyncFlow.add({ name: jobName, queueName: TOURNAMENT_EVENT_QUEUE, data, opts: { jobId, priority: 4 } });
-      }
-    } else {
-      if (eventType === 'competition') {
-        await this.competitionEventQueue.add(jobName, data, { jobId, priority: 4 });
-      } else {
-        await this.tournamentEventQueue.add(jobName, data, { jobId, priority: 4 });
-      }
-    }
+    const queue = tournamentEvent ? this.tournamentEventQueue : this.competitionEventQueue;
+    const data = { eventId, includeSubComponents, metadata: { displayName: `Event: ${event.name || event.visualCode || eventId}` } };
+    await queue.add(tournamentEvent ? JOB_TYPES.TOURNAMENT_EVENT_SYNC : JOB_TYPES.COMPETITION_EVENT_SYNC, data, { priority: 4 });
   }
 
   /**
@@ -567,25 +518,13 @@ export class SyncService implements OnModuleInit {
     });
     const competitionSubEvent = !tournamentSubEvent ? await CompetitionSubEvent.findOne({ where: { id: subEventId } }) : null;
 
-    if (tournamentSubEvent) {
-      // Only pass internal ID - the service will load visual codes from the model
-      const data = { subEventId, includeSubComponents };
-      const jobId = generateJobId('tournament', 'subevent', subEventId);
-      await this.cleanupExistingJob(this.tournamentEventQueue, jobId);
-      await (includeSubComponents
-        ? this.tournamentSyncFlow.add({ name: jobId, queueName: TOURNAMENT_EVENT_QUEUE, data, opts: { jobId, priority: 5 } })
-        : this.tournamentEventQueue.add(jobId, data, { jobId, priority: 5 }));
-    } else if (competitionSubEvent) {
-      // Only pass internal ID - the service will load visual codes from the model
-      const data = { subEventId, includeSubComponents };
-      const jobId = generateJobId('competition', 'subevent', subEventId);
-      await this.cleanupExistingJob(this.competitionEventQueue, jobId);
-      await (includeSubComponents
-        ? this.competitionSyncFlow.add({ name: jobId, queueName: COMPETITION_EVENT_QUEUE, data, opts: { jobId, priority: 5 } })
-        : this.competitionEventQueue.add(jobId, data, { jobId, priority: 5 }));
-    } else {
+    const subEvent = tournamentSubEvent || competitionSubEvent;
+    if (!subEvent) {
       throw new NotFoundException(`Sub-event with id ${subEventId} not found`);
     }
+    const queue = tournamentSubEvent ? this.tournamentEventQueue : this.competitionEventQueue;
+    const data = { subEventId, includeSubComponents, metadata: { displayName: `Sub-Event: ${subEvent.name || subEvent.visualCode || subEventId}` } };
+    await queue.add(tournamentSubEvent ? JOB_TYPES.TOURNAMENT_SUBEVENT_SYNC : JOB_TYPES.COMPETITION_SUBEVENT_SYNC, data, { priority: 5 });
   }
 
   /**
@@ -598,25 +537,13 @@ export class SyncService implements OnModuleInit {
     });
     const competitionDraw = !tournamentDraw ? await CompetitionDraw.findOne({ where: { id: drawId } }) : null;
 
-    if (tournamentDraw) {
-      // Only pass internal ID - the service will load visual codes from the model
-      const data = { drawId, includeSubComponents };
-      const jobId = generateJobId('tournament', 'draw', drawId);
-      await this.cleanupExistingJob(this.tournamentEventQueue, jobId);
-      await (includeSubComponents
-        ? this.tournamentSyncFlow.add({ name: jobId, queueName: TOURNAMENT_EVENT_QUEUE, data, opts: { jobId, priority: 6 } })
-        : this.tournamentEventQueue.add(jobId, data, { jobId, priority: 6 }));
-    } else if (competitionDraw) {
-      // Only pass internal ID - the service will load visual codes from the model
-      const data = { drawId, includeSubComponents };
-      const jobId = generateJobId('competition', 'draw', drawId);
-      await this.cleanupExistingJob(this.competitionEventQueue, jobId);
-      await (includeSubComponents
-        ? this.competitionSyncFlow.add({ name: jobId, queueName: COMPETITION_EVENT_QUEUE, data, opts: { jobId, priority: 6 } })
-        : this.competitionEventQueue.add(jobId, data, { jobId, priority: 6 }));
-    } else {
+    const draw = tournamentDraw || competitionDraw;
+    if (!draw) {
       throw new NotFoundException(`Draw with id ${drawId} not found`);
     }
+    const queue = tournamentDraw ? this.tournamentEventQueue : this.competitionEventQueue;
+    const data = { drawId, includeSubComponents, metadata: { displayName: `Draw: ${draw.name || draw.visualCode || drawId}` } };
+    await queue.add(tournamentDraw ? JOB_TYPES.TOURNAMENT_DRAW_SYNC : JOB_TYPES.COMPETITION_DRAW_SYNC, data, { priority: 6 });
   }
 
   /**
@@ -670,10 +597,10 @@ export class SyncService implements OnModuleInit {
       drawCode: draw.visualCode!,
       drawId: draw.id,
       encounterCode: encounter.visualCode,
+      metadata: { displayName: `Encounter: ${encounter.visualCode}` },
     };
 
-    const jobId = generateJobId('competition', 'encounter', encounterId);
-    await this.competitionEventQueue.add(jobId, data, { jobId, priority: 7 });
+    await this.competitionEventQueue.add(JOB_TYPES.COMPETITION_ENCOUNTER_SYNC, data, { priority: 7 });
   }
 
   /**
@@ -765,6 +692,7 @@ export class SyncService implements OnModuleInit {
 
     const result = jobs.slice(0, limit ?? jobs.length).map((job) => ({
       id: job.id,
+      queueName: job.queueName,
       name: job.name,
       data: job.data,
       opts: job.opts,

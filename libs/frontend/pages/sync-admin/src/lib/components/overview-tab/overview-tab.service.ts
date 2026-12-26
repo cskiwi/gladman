@@ -2,7 +2,7 @@ import { computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@app/frontend-modules-auth/service';
-import { SyncJob } from '../../models/sync.models';
+import { getJobKey, SyncJob } from '../../models/sync.models';
 import { SyncApiService } from '../../services';
 import { WebSocketSyncService } from '../../services/websocket-sync.service';
 
@@ -46,10 +46,11 @@ export class OverviewTabService {
     this.loadInitialData();
   }
 
-  toggleJobExpansion(jobId: string): void {
+  toggleJobExpansion(job: SyncJob): void {
+    const key = getJobKey(job);
     const currentStates = this._expansionStates();
     const newStates = new Map(currentStates);
-    newStates.set(jobId, !(newStates.get(jobId) ?? false));
+    newStates.set(key, !(newStates.get(key) ?? false));
     this._expansionStates.set(newStates);
   }
 
@@ -98,7 +99,7 @@ export class OverviewTabService {
 
   private handleJobUpdate(job: SyncJob): void {
     const currentJobs = [...this._flatJobsList()];
-    const existingIndex = currentJobs.findIndex((j) => j.id === job.id);
+    const existingIndex = currentJobs.findIndex((j) => j.queueName === job.queueName && j.id === job.id);
     if (existingIndex >= 0) {
       currentJobs[existingIndex] = { ...currentJobs[existingIndex], ...job };
     } else {
@@ -112,15 +113,16 @@ export class OverviewTabService {
     const rootJobs: SyncJob[] = [];
 
     for (const job of jobs) {
-      jobMap.set(job.id, { ...job, children: [], expanded: expansionStates.get(job.id) ?? false });
+      const key = getJobKey(job);
+      jobMap.set(key, { ...job, children: [], expanded: expansionStates.get(key) ?? false });
     }
 
-    for (const job of jobs) {
-      const enrichedJob = jobMap.get(job.id)!;
-      if (job.parentId && jobMap.has(job.parentId)) {
-        jobMap.get(job.parentId)!.children!.push(enrichedJob);
+    for (const job of jobMap.values()) {
+      const parent = job.parentId ? jobMap.get(getJobKey(job, job.parentId)) : undefined;
+      if (parent?.children) {
+        parent.children.push(job);
       } else {
-        rootJobs.push(enrichedJob);
+        rootJobs.push(job);
       }
     }
 

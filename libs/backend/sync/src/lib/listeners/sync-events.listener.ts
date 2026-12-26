@@ -98,6 +98,7 @@ abstract class BaseQueueEventsListener extends QueueEventsHost {
   protected formatJobForWebSocket(job: Job) {
     return {
       id: job.id?.toString() || '',
+      queueName: job.queueName,
       name: job.name || '',
       data: JSON.stringify(job.data || {}),
       progress: typeof job.progress === 'function' ? job.progress() : job.progress || 0,
